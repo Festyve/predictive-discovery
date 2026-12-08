@@ -1,0 +1,46 @@
+{
+  "qwen7": {
+    "repo": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+    "sha": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+    "files": {
+      "added_tokens.json": [
+        605,
+        "482ced4679301bf287ebb310bdd1790eb4514232"
+      ],
+      "config.json": [
+        787,
+        "f9dd0a512675c68d5d8d18f7e44d9f29141af60d"
+      ],
+      "model.safetensors": [
+        4284346255,
+        "86110f368236b53cf4c2336f991a85703b17bcc60bb75f292b4002ec0219f071"
+      ],
+      "model.safetensors.index.json": [
+        51711,
+        "669ba50dd3bc0e1ed5f31cd939a54d5dd37c3c85"
+      ],
+      "special_tokens_map.json": [
+        613,
+        "ac23c0aaa2434523c494330aeb79c58395378103"
+      ],
+      "tokenizer.json": [
+        7031673,
+        "d24314ef7f0afd1b678c2e24c767e19f24f86b0e"
+      ],
+      "tokenizer_config.json": [
+        7280,
+        "816372d7ae55ff163ebec9e9d2286c6b462539be"
+      ]
+    }
+  },
+  "pop": {
+    "repo": "akariasai/PopQA",
+    "sha": "098765c79ea10a2cb19c828324e33281b8336ec0",
+    "files": {
+      "test.tsv": [
+        5205200,
+        "0ad1a9bbe0c198f511131c011d71dacefee41001"
+      ]
+    }
+  }
+}
