@@ -1,0 +1,86 @@
+"""Build the readable evidence ledger directly from archived JSON summaries."""
+import json
+from .core import ROOT, PILOT, SCALE, EDITS, MODELS
+
+
+def read(p):
+    return json.loads(p.read_text())
+
+
+def interval(d):
+    return f"{d['mean']:+.3f} [{d['lo']:+.3f}, {d['hi']:+.3f}]"
+
+
+def render():
+    data = PILOT / "data"
+    qa = read(data / "qa_summary.json")
+    bank = read(data / "search_summary.json")
+    qa["qwen7"] = read(SCALE / "qa_summary.json")
+    bank.update(read(SCALE / "search_summary.json"))
+    names = dict(qwen="Qwen2.5 0.5B", smol="SmolLM2 360M", qwen7="Qwen2.5 7B", both="Original paired pilot")
+    lines = ["# Evidence ledger", "",
+             "These tables distinguish the original paired pilot from the later same-family replication. "
+             "All quality scores are on a 0–100 scale. Task averages use equal weights. Intervals are paired 95% bootstrap intervals conditional on the fitted model and observed proposal bank.",
+             "", "## Before the answer", "",
+             "Held-out discrimination for answer-key misses. Each model answered the same 600 held-out questions. The relation column uses the training prevalence. Macro averages within-relation AUROC where both labels occur.",
+             "", "| Model | Misses | Probe AUROC [95% interval] | Entropy | Relation | Macro |",
+             "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for m in MODELS:
+        g, r = qa[m], qa[m]["all"]
+        lo, hi = g["intervals"]["probe"]
+        lines.append(f"| {names[m]} | {r['errors']} | {r['probe']:.3f} [{lo:.3f}, {hi:.3f}] | "
+                     f"{r['entropy']:.3f} | {r['relation']:.3f} | {g['macro_auc']['probe']:.3f} |")
+    lines += ["", "## Fixed-budget branch choice", "",
+              "High-risk minus the exact average of 220 random branch subsets. Each policy uses nine proposals. "
+              "The pooled pilot averages only the two original models before resampling. The 7B model is evaluated separately.",
+              "", "| Model | High risk | Random | Difference [95% interval] | High risk minus entropy |",
+              "| --- | ---: | ---: | ---: | ---: |"]
+    for m in ("both", *MODELS):
+        g = bank[m + "_all"]
+        d = g["methods"]
+        lines.append(f"| {names[m]} | {d['high']['quality']:.3f} | {d['random']['quality']:.3f} | "
+                     f"{interval(g['delta']['high'])} | {interval(g['comparisons']['high_vs_entropy'])} |")
+    lines += ["", "### Replication breakdown", "",
+              "| Task | Gain over random | Gain over entropy | Fixed hand rule | Validation-chosen library |",
+              "| --- | ---: | ---: | ---: | ---: |"]
+    for t, title in (("schedule", "Scheduling"), ("pack", "Packing"), ("all", "Average")):
+        g = bank["qwen7_" + t]
+        v = g["diagnostics"]
+        lines.append(f"| {title} | {interval(g['delta']['high'])} | {interval(g['comparisons']['high_vs_entropy'])} | "
+                     f"{v['fixed']:.3f} | {v['reference_set']:.3f} |")
+    s = bank["qwen7_all"]
+    ok = (s["delta"]["high"]["mean"] >= 1 and s["delta"]["high"]["lo"] > 0
+          and s["comparisons"]["high_vs_entropy"]["mean"] > 0
+          and all(bank["qwen7_" + t]["delta"]["high"]["mean"] > 0 for t in ["schedule", "pack"]))
+    lines += ["", "The 7B result " + ("meets" if ok else "does not meet") +
+              " the [pre-run decision rule](../docs/scale-protocol.md). The same settings across models make this a paired scaling check. External generalization remains open.",
+              "", "### All 7B selectors and controls", "",
+              "| Policy | Test quality | Difference from random |",
+              "| --- | ---: | ---: |"]
+    for key, v in s["methods"].items():
+        lines.append(f"| {key.replace('_',' ')} | {v['quality']:.3f} | {interval(s['delta'][key])} |")
+    opp = read(ROOT / "results/opportunity.json")
+    lines += ["", "## Exploratory branch diagnostics", "",
+              "Mean gains over random on the second half of each task's settings. The first half supplies historical validation targets. "
+              "Full validation uses four times the candidate budget. The subset oracle has access to test answers.",
+              "", "| Model | Risk | Learned hidden | Learned symbols | Full validation | Subset oracle |",
+              "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for m in MODELS:
+        g = opp[m]["vs_random"]
+        cells = [f"{g[k]['mean']:+.3f}" for k in ("high", "trained_hidden", "trained_symbols", "full_validation", "subset_oracle")]
+        lines.append("| " + names[m] + " | " + " | ".join(cells) + " |")
+    bounds = read(EDITS / "headroom.json")["all_fresh"]
+    lines += ["", "## Separate one-edit diagnostic", "",
+              f"With a strong incumbent, {bounds['settings_with_improvement']} of 64 settings had a validation-accepted edit that improved on 1,024 fresh instances. "
+              f"The hindsight gain relative to the incumbent was bounded by {bounds['oracle_with_fallback']:.4f} points on average. "
+              f"The maximum replacement effect versus random substitutions at the same position was {bounds['replacement_upper']:.4f} points. "
+              "See the [per-setting data](edits/headroom.csv).",
+              "", "## Reading the evidence", "",
+              "The primary statistic is the predeclared high-risk comparison. Additional policies and diagnostics are exploratory. "
+              "The conditionally generated formulas describe a narrow, simulated search task. No human creativity score, general hallucination rate or claim of a new algorithm follows from them.",
+              "", "[Reproduction instructions](../docs/reproduction.md) · [Prospective study plan](../docs/next-study.md)"]
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    (ROOT / "results/README.md").write_text(render())
