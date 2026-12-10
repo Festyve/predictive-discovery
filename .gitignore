@@ -18,3 +18,5 @@ scratch/
 *.synctex.gz
 *.bbl
 *.blg
+
+.torch/
