@@ -1,0 +1,166 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2027}
+\icmltitlerunning{Error Forecasts and Algorithm Search}
+\begin{document}
+\twocolumn[
+\icmltitle{Can Factual Error Forecasts Guide Algorithm Search?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{draft}
+\end{icmlauthorlist}
+\icmlaffiliation{draft}{Private research draft, December 2026}
+\icmlcorrespondingauthor{Authors}{contact withheld}
+\icmlkeywords{Language models, uncertainty, discrete search, empirical evaluation}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+When a language model is likely to make a factual mistake, should a search algorithm spend more of its budget exploring that prompt?
+We trained predictors of answer-key mismatches using only pre-answer activations and tested their ability to select branches of a heuristic search.
+In a two-model pilot, the predictors ranked mismatches with AUROCs of 0.869 and 0.822, yet selecting high-risk branches changed solution quality by $-0.007$ points on a 100-point scale compared with random selection (paired 95\% interval $[-0.53,0.51]$).
+We separate the available improvement in a search space from the ability to identify it, and derive a bound on how much a model can add over random substitutions at the same position.
+These experiments concern two simulated scheduling and packing problems and do not establish a general relationship between factuality and creativity.
+\end{abstract}
+
+\section{Introduction}
+A language model asked to copy a priority rule once returned a different expression. The new expression gave urgent jobs more weight and reduced tardiness on a fresh set of jobs. If we could anticipate such departures, would it be worth allocating more search effort to prompts at high risk of error?
+
+This question requires two comparisons. First, a predictor must distinguish errors from successes before the answer is available. Second, its ranking must produce a better objective value than simpler ways to spend the same search budget. A single useful mistake supplies neither comparison.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{effects.pdf}
+\caption{Test gain from choosing high-risk parents over a uniform choice of parents. Bars show paired 95\% bootstrap intervals across problem settings. Only the first two models enter the pooled pilot estimate.}
+\label{fig:effects}
+\end{figure}
+
+We study a restricted case in which proposed rules can be evaluated automatically. We distinguish three events throughout. A \emph{QA miss} is a failure to match an accepted alias. A \emph{copy violation} departs from a documented string under an explicit instruction to reproduce it. A \emph{proposal} is a candidate solution. An unusual proposal need not assert anything false. Calling all three hallucinations would obscure the decision we wish to study.
+
+Our first experiment transfers a factual predictor into a fixed-budget search. We then examine copying errors directly. Finally, we ask how much benefit any selection rule could extract from the available alternatives. This last question matters when moving to larger models. More capable models cannot select an improvement that the search space excludes.
+
+\section{Related work}
+\citet{alnuhait2025} study factual error detection before generation. \citet{glazer2026} examine shared components and activation directions associated with creativity and hallucinations. Their Appendix B.5 already evaluates steering on divergent thinking. \citet{yuan2025} study association control in multimodal models. \citet{yan2026} characterize novel concepts with uncertain verifiability. Our question concerns the decision value of a frozen score when every proposal can be evaluated against a specified objective.
+
+Program search and evolutionary heuristic design provide stronger discovery settings \citep{romera2024,liu2024}. \citet{wang2026} examine quality and diversity under a validation budget. Here we deliberately enumerate a small set of branch choices to measure how much a selector could gain. We do not run these full search systems or claim improvements over them.
+
+\section{From errors to branch choices}
+\subsection{Factual prediction}
+The pilot used SmolLM2-360M-Instruct at 6-bit precision and Qwen2.5-0.5B-Instruct at 4-bit precision in MLX. For each model, we used the same 300 questions in each of six relations from PopQA \citep{mallen2023}. We used an internal split of 1,200 training and 600 evaluation questions with disjoint subject IDs and normalized subject names. Half of each relation consisted of its most popular eligible subjects. The remainder was sampled from other eligible subjects. These numbers are internal estimates on a subset of the dataset.
+
+The model greedily produced up to 12 tokens. A hit required a normalized whole alias to occur in that string. This procedure treats omissions as errors and can credit a negated answer. One question about the capital of Georgia illustrates the ambiguity. The key expected Atlanta, while the model answered Tbilisi. An answer-key miss need not be a fabricated fact.
+
+For a prompt, let $h$ denote the residual vector at its final token after three quarters of the transformer layers. Normalize it to unit length, subtract the training mean, then divide by the training root mean squared distance from that mean to form $z$. We fit ridge regression to the binary miss label $y$ with penalty 1 and intercept $\bar{y}$. The resulting score $r(z)$ serves as a ranking statistic. No proposal quality enters this fit. We compare it with uncertainty in the first-token distribution and the empirical training miss rate of each relation.
+
+\begin{table}[t]
+\caption{Held-out factual prediction. There are 600 evaluation questions per model. H denotes first-token entropy and Rel denotes relation prevalence. Macro averages the probe AUROC within relations with both outcomes.}
+\label{tab:qa}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Misses & Probe & H & Rel & Macro\\
+\midrule
+\input{qa.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Search objective}
+Each distribution specifies 18 to 30 jobs or items. We use 32 distributions apiece for two tasks. In scheduling, a priority rule orders jobs on one machine. With weight $w_i$, completion time $C_i$, due date $d_i$ and total processing time $P$, the score is
+\[
+100\left(1-\frac{\sum_i w_i\max(C_i-d_i,0)}
+                       {P\sum_i w_i}\right).
+\]
+In packing, the rule orders items with two resource demands. We greedily accept any item that fits both remaining capacities, each initialized at 35\% of the corresponding total demand. The score is the percentage of total available profit collected. Neither metric estimates percentage of optimum.
+
+A rule has four operands drawn from five positive features and three operations drawn from addition, subtraction, multiplication and division. Ordinary precedence applies. The 40,000 strings include many behaviorally equivalent rules. We round priority values to nine decimal places and break ties by input order. We never evaluate model-written source code.
+
+\subsection{A fixed decision budget}
+Each setting starts with twelve parent rules screened for distinct orderings on three separate instances. The model sees one parent per prompt. We score each prompt before decoding. For each parent we sample three proposals with temperature 1, masking to the legal symbols at each step. The offline bank permits every policy to use the same sampled proposals.
+
+Let $S$ contain three parent indices. Choose the proposal with highest mean quality on 24 validation instances among its nine proposals. Break ties by canonical candidate order. Denote its mean score on 64 separate test instances by $V(S)$. Our primary statistic within a setting is
+\[
+V(S_{\mathrm{risk}})-\frac{1}{220}\sum_{|S|=3}V(S),
+\]
+where $S_{\mathrm{risk}}$ contains the three largest factual scores. The average is the exact expectation for uniform selection from the realized bank.
+
+This design matches the number of validated proposals. It does not equalize training cost, inference time or prompt processing. The two pilot models share settings. We average their differences within each setting, then average tasks equally. Paired percentile intervals use 10,000 resamples of settings within each task. These intervals condition on the models, probes, sampled proposals and task families.
+
+\section{Results}
+\subsection{Strong QA ranking, little search gain}
+The apparent strength of the pilot probes depends on the comparison (Table~\ref{tab:qa}). SmolLM2 missed all 100 director questions. Dropping that undefined within-relation AUROC yields a macro average of 0.695. The relation-only baseline accounts for substantial pooled discrimination. This is one way that a score can rank questions effectively yet vary little among parents within a single problem.
+
+The pilot selected high-risk branches with an average score of 62.992, compared with 62.999 for uniform selection. The interval in Figure~\ref{fig:effects} excludes the one-point mean improvement set as the pilot's threshold for further development. The standard deviation of the risk score across starting rules averaged only 3.6\% and 5.2\% of its held-out QA standard deviation in the two models. Low dispersion alone cannot explain the result because arbitrarily small differences can rank well.
+
+\begin{table}[t]
+\caption{Mean test quality. Risk and Rand select three parents. H selects by entropy. Gram samples legal formulas uniformly. Fixed uses a hand rule without search.}
+\label{tab:search}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Risk & Rand & H & Gram & Fixed\\
+\midrule
+\input{scores.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across both pilot models, increasing temperature to 1.5 scored 63.110. Adding the training error-minus-correct mean activation difference during generation scored 63.048. Both use the same validation budget. The steering intervention adapts the directional idea and does not reproduce a prior implementation. Permuting training labels within relation led to a score of 62.881.
+
+\subsection{Was a better choice possible?}
+In an exploratory internal split we used settings 0--15 of each task to train a selector and 16--31 to evaluate it. For branch $b$, its training target was the mean validation score of the winner over subsets containing $b$, minus the overall mean validation winner score. A ridge model used centered pre-answer states. It had access to 1,152 historical proposal evaluations per model, a substantial additional cost.
+
+On that split of the original two-model pilot, the best subset chosen in hindsight would gain 2.13 points over random. Evaluating all 36 proposals on validation gained 2.10 at four times the evaluation budget. The downstream predictor gained 0.37 points with interval $[-0.17,0.92]$. The frozen factual predictor lost 0.31 points. The subset result shows available variation. Its use of test outcomes prevents deployment.
+
+\section{What can a copying error add?}
+\subsection{Observed departures}
+In a separate exploratory study on 64 additional distributions we showed each pilot model a short catalogue and asked it to copy a specified rule. Among 1,152 attempts, 972 departed from the requested string. Of 656 distinct behaviors outside the reference library, 32 beat the starting rule on test instances. Of these, 29 still won on 1,024 fresh instances per setting. The same budget of random one-symbol changes yielded 121 initial improvements, with 115 persisting on the fresh instances. A behavior is counted once per model, setting and method. Repeated wins within one distribution do not establish distinct scientific discoveries.
+
+The example in the introduction replaced $A/B+C-C$ with $A+D-B-C$. Here $A$ is weight, $B$ duration, $C$ relative due date and $D=1-C$. On fresh jobs the score increased from 94.05 to 95.89. At the policy level, however, random single edits beat copying by 0.205 points. When random replacements were restricted to exactly those positions the model changed, the estimated copying advantage was $-0.029$ points, with interval $[-0.086,0.024]$.
+
+\subsection{Separating position from replacement}
+A model may change a promising part of a rule, choose a promising replacement, or both. We can separate these effects without additional model sampling. Fix one incumbent and all 25 alternatives at Hamming distance one. For edit $i$ let $g_i$ be its test gain if it beats the incumbent on validation, and zero otherwise. An accepted edit can have negative gain. Write $j(i)$ for the position changed and $\bar{g}_j$ for the mean gain of alternatives at position $j$.
+
+Let $p_i$ be any distribution on the 25 alternatives, for example a model distribution conditional on exactly one changed symbol. A matched control draws a position from the model's marginal, then draws a legal replacement uniformly. Its expected gain is $\sum_i p_i\bar{g}_{j(i)}$. The advantage over uniform choice of an edit is exactly
+\begin{align*}
+\sum_i p_i g_i-\bar{g}
+&=\underbrace{\sum_i p_i(\bar{g}_{j(i)}-\bar{g})}_{\text{position}}\\
+&\quad+\underbrace{\sum_i p_i(g_i-\bar{g}_{j(i)})}_{\text{replacement}}.
+\end{align*}
+The replacement effect is a convex combination. Its largest attainable value is $\max_i(g_i-\bar{g}_{j(i)})$, reached by putting all probability on a maximizing edit. This finite bound holds independently of model capacity. Conditioning can conceal a tiny probability of making one edit, so an operational policy also needs the mass of that event.
+
+\subsection{A limit imposed by the search space}
+We selected a stronger incumbent from six rules per task on 128 independent instances for each of 64 new distributions. We scored all 25 alternatives, using 24 validation instances to decide whether to accept each alternative. We evaluated the same decisions on 64 test instances and 1,024 fresh instances per distribution.
+
+\begin{table}[t]
+\caption{One-edit opportunity on fresh instances. Any counts settings with a beneficial validation-accepted alternative. Best is the gain attainable with test foresight and fallback. Bound is the upper limit on the replacement effect against a position-matched control.}
+\label{tab:bounds}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Task & Any & Best & Bound\\
+\midrule
+Scheduling & 8/32 & 0.025 & 0.020\\
+Packing & 14/32 & 0.088 & 0.102\\
+Pooled & 22/64 & 0.056 & 0.061\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:bounds} exposes a different failure mode from the original branch search. Even choosing the best accepted edit with access to fresh test scores and allowing a fallback yields only 0.056 points on average over the incumbent. The replacement bound can exceed that gain because the matched comparator may lose quality. Both bounds describe the realized finite instances.
+
+\section{Limitations and next test}
+The two comparisons separate two reasons a decision rule can fail. A selector may miss good opportunities, or its search space may rarely contain them. To distinguish these explanations on harder tasks, first measure the attainable gain using a separate development bank. Then freeze the candidate family, controller and budget before evaluating new problem families. Compare risk with ordinary uncertainty, outcome-trained selectors, direct improvement prompts and competitive evolutionary search. Match inference and evaluation costs separately.
+
+These studies used quantized models, simulated instances, and a short arithmetic grammar. A copy violation can reflect decoding noise. The original settings recur in the scale comparison. The validation-selected solutions have no claim to global optimality. We have no independent human creativity ratings, independent replication, or evidence that the results generalize to open-ended scientific work.
+
+\section*{Impact Statement}
+Treating an unsupported statement as an established fact can propagate misinformation. Our experiments use isolated arithmetic proposals and explicit objective checks. A creative system should maintain the distinction between a candidate to be tested and a supported statement. Our findings give no reason to increase factual errors in user-facing answers.
+
+\section*{AI Disclosure Statement}
+ChatGPT and Codex assisted with literature exploration, design, code generation, experimental execution, statistical analysis, interpretation, drafting and typesetting. The local language models supplied the experimental activations and outputs described in the methods. Software checks used additional code written by the same assistant. Independent author verification and external replication remain outstanding in this research draft.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+\end{document}
