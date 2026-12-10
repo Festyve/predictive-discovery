@@ -10,3 +10,7 @@ For each setting, consider all 220 subsets of three branches, keeping the valida
 - The best test score among the 220 validation winners. This is a ceiling that sees test answers. It is distinct from the unconstrained best test score over 36 candidates.
 
 Only settings 16 through 31 in each task contribute to this diagnostic. The split is internal. The pilot used these problems already. The downstream selectors use 1,152 historical validation results per model, so a deployment comparison needs to account for their training cost. Use paired bootstrap intervals stratified by task with fitted selectors fixed. Disclose all signs. This test distinguishes available improvement from a predictive feature's capacity to identify it. Even a good downstream predictor here would say little about generalization to new domains.
+
+## Later analysis
+
+After viewing the 7B outcome-trained selector's gain relative to random, we added paired comparisons of that selector with the frozen risk score, entropy, one-hot parent symbols and the trained scalar risk feature. These are exploratory contrasts on the same 32 internally held-out settings. All estimates are included in the summary, with no correction for multiple comparisons.
