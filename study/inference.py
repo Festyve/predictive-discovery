@@ -11,6 +11,11 @@ from generate_rules import KVCache, one_token, extend, create_attention_mask
 
 
 def load(folder, name):
+    # Process-local MLX setting, below the device limit. Restored on exit.
+    mx.set_cache_limit(96 * 1024**2)
+    info = mx.device_info()
+    if name == "qwen7" and info.get("max_recommended_working_set_size", 0) > 4_360_000_000:
+        mx.set_wired_limit(4_360_000_000)
     model, _ = load_model(folder / name)
     tok = Tokenizer.from_file(str(folder / name / "tokenizer.json"))
     assert model.args.model_type in ("qwen2", "llama")
