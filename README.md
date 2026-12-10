@@ -1,7 +1,38 @@
-# Predictive discovery
+# Can factual error forecasts guide algorithm search?
 
-Can an error forecast help a language model find a better algorithm under a fixed evaluation budget?
+A research project on predicting language model errors and testing when they can help solve a new problem. The central outcome is **verified improvement at a fixed search budget**. Each candidate is an arithmetic rule whose performance can be measured on unseen cases.
 
-The [first pilot](pilot/README.md) found an estimated advantage of −0.007 points on a 100-point scale. Its 95% paired bootstrap interval was [−0.53, +0.51]. These exploratory results motivate a larger-model replication and a test that separates error frequency from error usefulness.
+[Research draft](docs/research-draft.pdf) · [Pilot report](docs/pilot-report.pdf) · [Reproduction guide](docs/reproduction.md) · [Model and compute choices](docs/compute.md) · [ICML review audit](docs/review.md)
 
-[Read the five-page report](docs/pilot-report.pdf) or [reproduce the original experiment](pilot/README.md#reproduce-without-downloading-a-model). The private research workspace contains unverified model answers and numerical features. It excludes model weights, credentials, and the complete source dataset.
+## What the first experiments say
+
+The original two-model pilot scored **62.992** when prioritizing high predicted factual error and **62.999** with uniform branch selection. The paired 95% interval for the difference was **[−0.53, +0.51]** points. A separate copying test yielded useful mistakes, but uniform single-symbol edits yielded more. Neither outcome establishes general facts about creativity.
+
+| Research question | Design | Record |
+| --- | --- | --- |
+| Can we predict answer-key mismatches? | Pre-answer activations from 1,200 training and 600 held-out factual prompts per model | [Original pilot](pilot/README.md) |
+| Does the score guide a search? | 64 settings per model, nine validations per choice and the exact average of 220 random subsets | [7B replication plan](docs/scale-protocol.md) |
+| Was there room to improve? | Internal split, opportunity bound and trained selectors | [Diagnostic](docs/opportunity-protocol.md) |
+| Do substitutions add value once their position is controlled? | Enumerate all 25 single-symbol alternatives around a strong starting rule | [Edit design](docs/edit-protocol.md) and [finite bounds](results/edits/headroom.json) |
+
+The best accepted edit on 1,024 fresh instances per setting could improve the incumbent by only **0.056 points** on average, even with access to those answers. This ceiling applies to the constrained one-edit test. A stronger benchmark should demonstrate room for improvement on development cases before a large model sweep.
+
+## Reproduce on a CPU
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+make PYTHON=.venv/bin/python check
+make PYTHON=.venv/bin/python replay
+```
+
+Replay uses the included answers, numerical features and sampled candidate banks. It does not need a GPU, model download, API key or cloud account. The [reproduction guide](docs/reproduction.md) documents optional inference and the manuscript build.
+
+## Research decisions
+
+1. Separate factual mismatches, source-copy errors and speculative proposals. Each needs its own evaluation.
+2. Preserve the failed pilot and compare the 7B model using the same scoring and budget. Record later diagnostics separately.
+3. Check opportunity, competitive baselines, validation cost and generalization before scaling. Follow the [next study plan](docs/next-study.md).
+4. Keep this repository private. Prepare an independently checked, anonymized artifact only if the evidence supports submission.
+
+The [review record](docs/review.md) explains the open scientific questions, AI assistance, and the work that still requires human verification. The private repository contains unverified model answers. Model weights, original dataset files, personal paths and Git credentials are excluded.
