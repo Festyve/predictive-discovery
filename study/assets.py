@@ -18,8 +18,8 @@ def check(path, size, digest):
         raise ValueError(f"Hash mismatch for {path}")
 
 
-def verify(folder, fetch=False):
-    manifest = json.loads(Path(__file__).with_name("assets.json").read_text())
+def verify(folder, fetch=False, torch_assets=False):
+    manifest = json.loads(Path(__file__).with_name("torch-assets.json" if torch_assets else "assets.json").read_text())
     for key, entry in manifest.items():
         base = "https://huggingface.co/" + ("datasets/" if key == "pop" else "")
         base += entry["repo"] + "/resolve/" + entry["sha"] + "/"
@@ -44,5 +44,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--fetch", action="store_true")
+    p.add_argument("--torch", action="store_true", help="Use the separate upstream BF16 artifact manifest.")
     a = p.parse_args()
-    verify(a.folder, a.fetch)
+    verify(a.folder, a.fetch, a.torch)
