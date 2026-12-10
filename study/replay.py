@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import edits, headroom, opportunity, scale
+from . import edits, headroom, opportunity, planning, scale
 from .core import EDITS, MODELS, PILOT, ROOT, SCALE
 
 
@@ -53,6 +53,9 @@ def run():
         if (ROOT / "results/opportunity.json").exists():
             opportunity.analyze(tmp / "scale", tmp)
             check(ROOT / "results", tmp, "opportunity.json")
+        if (ROOT / "results/planning.json").exists():
+            planning.run(tmp, tmp / "scale")
+            check(ROOT / "results", tmp, "planning.json")
         if (EDITS / "summary.json").exists():
             models = json.loads((EDITS / "summary.json").read_text())["models"]
             edits.analyze(EDITS, SCALE, tmp / "edits", models)
