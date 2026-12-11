@@ -2,7 +2,19 @@
 
 A research project on predicting language model errors and testing when they can help solve a new problem. The central outcome is **verified improvement at a fixed search budget**. Each candidate is an arithmetic rule whose performance can be measured on unseen cases.
 
-[Research draft](docs/research-draft.pdf) · [Pilot report](docs/pilot-report.pdf) · [Reproduction guide](docs/reproduction.md) · [Model and compute choices](docs/compute.md) · [ICML review audit](docs/review.md)
+[Research draft](docs/research-draft.pdf) · [All results](results/README.md) · [Pilot report](docs/pilot-report.pdf) · [Reproduction guide](docs/reproduction.md) · [Model and compute choices](docs/compute.md) · [ICML review audit](docs/review.md)
+
+## Main result
+
+The 7B model improved the factual ranking measure, while the search result fell short of the [decision rule](docs/scale-protocol.md). This project is exploratory and unsuitable for a positive claim about using hallucinations for discovery.
+
+| Instruction model | Answer-mismatch AUROC | High risk minus random, 95% interval |
+| --- | ---: | ---: |
+| SmolLM2 360M, 6-bit | 0.822 | −0.003 [−0.612, +0.549] |
+| Qwen2.5 0.5B, 4-bit | 0.869 | −0.011 [−0.725, +0.705] |
+| Qwen2.5 7B, 4-bit | 0.922 | −0.576 [−1.330, +0.181] |
+
+The 7B effect changed direction by task. Scheduling gained 0.424 points while packing lost 1.575. In an exploratory split, a selector trained on historical validation rewards gained 1.50 points over random. Its gains over first-token entropy and parent symbols alone were inconclusive. That comparison used extra historical evaluations. [See the paired contrasts](results/opportunity.json).
 
 ## What the first experiments say
 
