@@ -59,3 +59,13 @@ make PYTHON=.analysis/bin/python paper
 ```
 
 The build uses the preprint option and a descriptive anonymous byline. It draws the comparison chart and fills the measurement tables from the summaries. Narrative text must be reviewed when results change. Inspect the final PDF before sharing. Use the submission setting and the latest official template only when the paper is actually ready to submit. Never distribute an identifying repository link in an anonymous submission.
+
+## Prepare a local replication archive
+
+From a clean checkout, use the command below to package the tracked code, numeric arrays, responses, summary tables, paper sources and selected documentation. The output path must be new. Optionally provide an --exclude-identifier argument for each author handle or identifier. The checker refuses to build if a provided identifier occurs in text.
+
+```sh
+python -m study.bundle replication.zip
+```
+
+This exports no Git metadata, hosted workflows, model weights, credentials, private paths, or original PopQA file. Files have standardized dates and permissions. The archive can run the CPU checks after extraction without Git. The builder checks for common path and credential patterns but cannot certify anonymity or redistribution rights. Human review of personal identifiers, data terms and documentation is required before external distribution. No archive is submitted automatically.
