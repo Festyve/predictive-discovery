@@ -21,7 +21,7 @@ When a language model is likely to make a factual mistake, should a search algor
 We trained predictors of answer-key mismatches using only pre-answer activations and tested their ability to select branches of a heuristic search.
 In a two-model pilot, the predictors ranked mismatches with AUROCs of 0.869 and 0.822, yet selecting high-risk branches changed solution quality by $-0.007$ points on a 100-point scale compared with random selection (paired 95\% interval $[-0.53,0.51]$).
 We separate the available improvement in a search space from the ability to identify it, and derive a bound on how much a model can add over random substitutions at the same position.
-A 7B replication improved factual discrimination to 0.922, but the search effect was $-0.576$ points with interval $[-1.330,0.181]$. The results distinguish error prediction from the value of exploring a branch in two simulated tasks.
+A 7B replication yielded an AUROC of 0.922, but the search effect was $-0.576$ points with interval $[-1.330,0.181]$. The results distinguish error prediction from the value of exploring a branch in two simulated tasks.
 \end{abstract}
 
 \section{Introduction}
@@ -123,7 +123,7 @@ On that split of the original two-model pilot, the best subset chosen in hindsig
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{opportunity.pdf}
-\caption{Exploratory 7B study on the same 32 evaluation settings for every row. Gains are relative to uniform selection. Learned policies use the same historical validation targets and different inputs. Error bars are paired 95\% intervals.}
+\caption{Exploratory 7B study on the same 32 evaluation settings for every row. Gains are relative to uniform selection. Learned policies use the same historical validation targets. Their inputs are the factual score, parent symbols or pre-answer state. Error bars are paired 95\% intervals.}
 \label{fig:opp}
 \end{figure}
 
@@ -164,6 +164,26 @@ Task & Any & Best & Bound\\
 
 Table~\ref{tab:bounds} exposes a different failure mode from the original branch search. Even choosing the best accepted edit with access to fresh test scores and allowing a fallback yields only 0.056 points on average over the incumbent. The replacement bound can exceed that gain because the matched comparator may lose quality. Both bounds describe the realized finite instances.
 
+\subsection{Conditioning on actual deviations}
+For each new setting we constructed three catalogues, placing the incumbent in each of the three positions in turn, with two distractors. We asked for an exact copy or a deliberate one-symbol improvement. For each prompt, teacher forcing gives the conditional log probability of each symbol of the target and its 25 neighbors. We normalized over the valid alphabet at every position and accumulated the seven conditional log probabilities. We evaluated 29,952 paths across 1,152 prompts and three models. Enumerating the conditional distribution removes Monte Carlo noise from the choice of edit. Uncertainty across settings remains.
+
+\begin{table}[t]
+\caption{One is the probability in percent of exactly one error under a copy prompt. Other columns are expected gains in test points conditional on one edit. Match preserves position and randomizes replacement. Intent uses the deliberate prompt.}
+\label{tab:edit}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & One (\%) & Copy & Match & Intent\\
+\midrule
+\input{edit-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Averaging first over catalogues and models within each setting, the replacement effect was $+0.00121$ points with interval $[-0.00057,0.00308]$. The position effect was $-0.00076$. On 1,024 fresh instances per setting the replacement effect was $+0.00021$ with interval $[-0.00092,0.00149]$. Choosing the catalogue with the highest factual risk instead of a uniform catalogue changed conditional gain by $-0.00024$ points with interval $[-0.00095,0.00044]$. No single edit reproduced a distractor exactly.
+
+The conditional experiment is deliberately favorable to rare errors. In the 7B model, 98.57\% of the probability mass on average went to an exact copy (Table~\ref{tab:edit}). When we keep only single errors and assign zero gain to all other events, the average expected gain across models is about 0.00003 points. These results concern the seven-symbol distribution under the specified prompts. They give no estimate of the rate of fabricated claims in conversation.
+
 \section{Limitations and next test}
 The two comparisons separate two reasons a decision rule can fail. A selector may miss good opportunities, or its search space may rarely contain them. To distinguish these explanations on harder tasks, first measure the attainable gain using a separate development bank. Then freeze the candidate family, controller and budget before evaluating new problem families. Compare risk with ordinary uncertainty, outcome-trained selectors, direct improvement prompts and competitive evolutionary search. Match inference and evaluation costs separately.
 
@@ -177,4 +197,26 @@ ChatGPT and Codex assisted with literature exploration, design, code generation,
 
 \bibliography{references}
 \bibliographystyle{icml2027}
+
+\appendix
+\section{Reproduction details}
+\subsection{Provenance and decision rule}
+The two small models formed the initial pilot. We recorded the primary design locally before looking at their outputs. We then examined direct copying on separate settings. The opportunity analysis, the matched-edit analysis and the larger model study followed the pilot. We fixed the 7B comparison in a private version-controlled protocol before sampling its answers and preserved its outcomes. None of these studies has a public registration.
+
+The primary decision rule required at least one point of mean improvement over random selection, a positive lower interval bound, an advantage over entropy and the same positive direction in both tasks. The one-point threshold reflects an internal decision about additional computation. It has no demonstrated economic meaning. Supplementary contrasts have no multiplicity adjustment and should be treated as exploratory.
+
+\subsection{Inputs and generation}
+The six factual relations are capital, country, director, author, place of birth and sport. Sampling uses seed 9011. For each relation, every third record enters the evaluation set, including equal counts of popular and other subjects. The question prompt requests a name without explanation. The search prompt describes the distribution, defines each feature and asks for a modification to a specified parent.
+
+The pilot and the larger Qwen model share the same grammar and the same random numbers for corresponding Qwen proposal draws. Sampling adds independent standard Gumbel noise to temperature-scaled legal logits. The standard, temperature and steering arms share noise for a given model, parent and replicate. The uniform grammar comparator samples all legal symbols independently. For the shuffled-label diagnostic we permute training outcomes within each relation and refit the probe. A positive class direction compares normalized class means.
+
+\subsection{Evaluation and accounting}
+Each primary model has 768 parent prompts. There are 2,304 standard proposals, 2,304 temperature variants and 2,304 steered variants. The 2,304 uniform grammar strings require no model inference. Ordinary selectors share the standard bank. The denominators for the 95\% intervals are independent problem settings within each of two fixed families. No additional independent settings arise from reusing a proposal across policies.
+
+For the one-edit analysis we select an incumbent on a separate training stream. We order the 25 alternatives by the changed position and then by legal symbol. There are four replacement options per operand and three per operator. We compute probabilities by normalizing each legal conditional distribution before multiplying along the path. Averaging conditional payoffs gives each prompt equal weight. An operational contribution with all other events discarded instead weights each prompt's conditional gain by its own probability of a single change.
+
+\subsection{Resources and checks}
+The Apple Silicon implementation uses MLX and quantized checkpoints. On an M4 with 16~GB of memory, the completed 7B loops took about 25.1 minutes for factual inference, 16.8 for branch sampling and 15.2 for edit scoring. The largest reported MLX peak allocation was 5.20~GB. Times exclude downloads, loading, an interrupted initial attempt and analysis. Other activity on the same computer varied during measurement.
+
+The supplement includes prompt-final activations, record identifiers, model responses, formula strings, log probabilities, hashes and analysis code. A CPU replay recomputes the tables from stored experimental outputs. A separate scalar evaluator checks selected scores. A small randomly initialized network tests the optional PyTorch implementation. No result in the paper depends on that implementation. Direct replication on independent hardware remains open.
 \end{document}
