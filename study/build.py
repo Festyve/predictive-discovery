@@ -42,31 +42,31 @@ def chart(rows, path="effects.pdf", heading="Experiment", title="Factual-risk se
     ink, sub, green = "#142E42", "#465E70", "#006A62"
     bound = max(1, max(abs(q[key]) for _, q in rows for key in ("lo", "hi")))
     bound = int(bound + .9999)
-    x = lambda v: 174 + 60 * v / bound
+    x = lambda v: 166 + 55 * v / bound
     c.setFillColor(HexColor(sub))
-    c.setFont("Helvetica-Bold", 9.5)
+    c.setFont("Helvetica-Bold", 10.8)
     c.drawString(2, h - 10, heading)
-    c.drawCentredString(174, h - 10, "Gain in points")
+    c.drawCentredString(166, h - 10, "Gain in points")
     c.drawRightString(w - 1, h - 10, "Mean [95% interval]")
     for tick in (-bound, 0, bound):
         c.setStrokeColor(HexColor("#B9C9D0" if tick else "#586C79"))
         c.setLineWidth(.8 if tick else 1)
         c.line(x(tick), 19, x(tick), h - 17)
-        c.setFont("Helvetica", 9.5)
+        c.setFont("Helvetica", 10.8)
         c.drawCentredString(x(tick), 5, f"{tick:+d}" if tick else "0")
     for i, (name, stat) in enumerate(rows):
         y = h - 28 - 21*i
         color = HexColor(green if i == 0 or name.endswith("7B") or name == "Learned states" else ink)
         c.setFillColor(color)
         c.setStrokeColor(color)
-        c.setFont("Helvetica-Bold" if i == 0 else "Helvetica", 10.5)
+        c.setFont("Helvetica-Bold" if i == 0 else "Helvetica", 11.5)
         c.drawString(2, y - 3.5, name)
         c.setLineWidth(1.4)
         c.line(x(stat["lo"]), y, x(stat["hi"]), y)
         for k in ("lo", "hi"):
             c.line(x(stat[k]), y - 3, x(stat[k]), y + 3)
         c.circle(x(stat["mean"]), y, 3, fill=1, stroke=0)
-        c.setFont("Helvetica", 9.5)
+        c.setFont("Helvetica", 10.8)
         c.drawRightString(w - 1, y - 3.5, "{mean:+.3f} [{lo:+.2f}, {hi:+.2f}]".format(**stat))
     c.save()
 
