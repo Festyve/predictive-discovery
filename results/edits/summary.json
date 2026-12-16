@@ -1,0 +1,1965 @@
+{
+  "models": [
+    "qwen",
+    "smol",
+    "qwen7"
+  ],
+  "estimates": {
+    "pooled_all": {
+      "mean": {
+        "risk": 0.6425990665974495,
+        "entropy": 2.8301088807758505,
+        "prob_exact": 0.4407614531603961,
+        "prob_one": 0.01795750466928158,
+        "prob_many": 0.5412810421703221,
+        "deliberate_mass": 0.10926367540256517,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0014340271263929168,
+        "matched": 0.0002236159567040436,
+        "uniform": 0.0009873646854138812,
+        "deliberate": 0.0009410280629733199,
+        "location": -0.0007637487287098369,
+        "replacement": 0.0012104111696888728,
+        "total": 0.00044666244097903694,
+        "vs_deliberate": 0.0004929990634195964,
+        "unconditioned_single": 3.133015851270894e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 66.15361831411883,
+        "best_validation": 0.016244201651699486,
+        "oracle": 0.11058818088064637,
+        "improved_share": 0.014591704286661112,
+        "harmed_share": 0.004190652684670076,
+        "positive_options": 1.109375,
+        "fresh_copy": 0.001369543755975179,
+        "fresh_matched": 0.0011579235605161486,
+        "fresh_uniform": 0.0014098659382989398,
+        "fresh_deliberate": 0.00038643922236221976,
+        "fresh_location": -0.0002519423777827914,
+        "fresh_replacement": 0.00021162019545903064,
+        "fresh_total": -4.0322182323760674e-05,
+        "fresh_vs_deliberate": 0.000983104533612959,
+        "fresh_unconditioned_single": 3.8382482095617244e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 66.15872694065035,
+        "fresh_best_validation": 0.02461933201449118,
+        "fresh_oracle": 0.06336719247451106,
+        "fresh_improved_share": 0.011925842605391446,
+        "fresh_harmed_share": 0.006856514365939739,
+        "fresh_positive_options": 0.953125,
+        "risk_vs_random_catalogue": -0.00023595939166057848,
+        "fresh_risk_vs_random_catalogue": -0.00020167429590053408,
+        "entropy_vs_random_catalogue": -0.00025528289234629756,
+        "fresh_entropy_vs_random_catalogue": 0.00011776613645193471,
+        "departure_vs_random_catalogue": 9.630477925403255e-05,
+        "fresh_departure_vs_random_catalogue": 0.0004821079722959723
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.001210411169688873,
+          "lo": -0.0005693442047071605,
+          "hi": 0.003078584353708374,
+          "pos": 19,
+          "neg": 16,
+          "ties": 29
+        },
+        "total": {
+          "mean": 0.0004466624409790376,
+          "lo": -0.004927140013792087,
+          "hi": 0.0061818901206762205,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "location": {
+          "mean": -0.0007637487287098371,
+          "lo": -0.005427399984479812,
+          "hi": 0.004312909082179884,
+          "pos": 13,
+          "neg": 22,
+          "ties": 29
+        },
+        "vs_deliberate": {
+          "mean": 0.000492999063419597,
+          "lo": -0.0021222078908722944,
+          "hi": 0.0031356021576000757,
+          "pos": 13,
+          "neg": 22,
+          "ties": 29
+        },
+        "risk_vs_random_catalogue": {
+          "mean": -0.00023595939166057856,
+          "lo": -0.000948263607276075,
+          "hi": 0.00043886310059792626,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": -0.00025528289234629745,
+          "lo": -0.0009732877720664303,
+          "hi": 0.00043386745976719426,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "departure_vs_random_catalogue": {
+          "mean": 9.630477925403258e-05,
+          "lo": -0.0005769212182235148,
+          "hi": 0.000716553115877022,
+          "pos": 23,
+          "neg": 12,
+          "ties": 29
+        },
+        "fresh_replacement": {
+          "mean": 0.00021162019545903073,
+          "lo": -0.0009204913506365007,
+          "hi": 0.0014888565792967195,
+          "pos": 16,
+          "neg": 19,
+          "ties": 29
+        },
+        "fresh_total": {
+          "mean": -4.032218232376066e-05,
+          "lo": -0.003923352279109171,
+          "hi": 0.004569954311055158,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "fresh_location": {
+          "mean": -0.0002519423777827915,
+          "lo": -0.003816039102390447,
+          "hi": 0.003531980893558169,
+          "pos": 17,
+          "neg": 18,
+          "ties": 29
+        },
+        "fresh_vs_deliberate": {
+          "mean": 0.0009831045336129594,
+          "lo": -0.001655684005834155,
+          "hi": 0.003723540622616489,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": -0.0002016742959005341,
+          "lo": -0.001010248973345402,
+          "hi": 0.0005138747268294054,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 0.00011776613645193466,
+          "lo": -0.0006638061400578369,
+          "hi": 0.0009960672494713088,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": 0.0004821079722959723,
+          "lo": -0.0001291469487613672,
+          "hi": 0.001264104625528016,
+          "pos": 24,
+          "neg": 11,
+          "ties": 29
+        }
+      }
+    },
+    "pooled_schedule": {
+      "mean": {
+        "risk": 0.6512834691190156,
+        "entropy": 2.8651854608882186,
+        "prob_exact": 0.4906040462983998,
+        "prob_one": 0.025457784633351646,
+        "prob_many": 0.4839381690682485,
+        "deliberate_mass": 0.12350989059658726,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0009255525184359056,
+        "matched": 0.0004351340919327587,
+        "uniform": 0.0020345641552122367,
+        "deliberate": 0.00048875530294395,
+        "location": -0.0015994300632794784,
+        "replacement": 0.000490418426503147,
+        "total": -0.0011090116367763316,
+        "vs_deliberate": 0.00043679721549195555,
+        "unconditioned_single": 3.0014036341218267e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 89.25326896665585,
+        "best_validation": 0.021813795288759597,
+        "oracle": 0.02748199885763425,
+        "improved_share": 0.015596400109424148,
+        "harmed_share": 0.005028206821565211,
+        "positive_options": 0.65625,
+        "fresh_copy": 0.0015076417311511677,
+        "fresh_matched": 0.0007673119603500642,
+        "fresh_uniform": 0.0024609070225289817,
+        "fresh_deliberate": 0.0011353116766207806,
+        "fresh_location": -0.0016935950621789178,
+        "fresh_replacement": 0.0007403297708011034,
+        "fresh_total": -0.0009532652913778143,
+        "fresh_vs_deliberate": 0.00037233005453038697,
+        "fresh_unconditioned_single": 4.672817393392509e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 89.26472314389576,
+        "fresh_best_validation": 0.02396511262131984,
+        "fresh_oracle": 0.028469644691839324,
+        "fresh_improved_share": 0.014190990524548483,
+        "fresh_harmed_share": 0.006433616406440876,
+        "fresh_positive_options": 0.5625,
+        "risk_vs_random_catalogue": -0.0002810619687349921,
+        "fresh_risk_vs_random_catalogue": -0.0006182433855545995,
+        "entropy_vs_random_catalogue": 0.0005476823457681963,
+        "fresh_entropy_vs_random_catalogue": 0.0007954385951379655,
+        "departure_vs_random_catalogue": -0.00010086005864767293,
+        "fresh_departure_vs_random_catalogue": -0.0002308087582588241
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.000490418426503147,
+          "lo": -0.000434699674357647,
+          "hi": 0.001393771262821692,
+          "pos": 6,
+          "neg": 4,
+          "ties": 22
+        },
+        "total": {
+          "mean": -0.0011090116367763318,
+          "lo": -0.002188915454902495,
+          "hi": -0.0002689101655314827,
+          "pos": 1,
+          "neg": 9,
+          "ties": 22
+        },
+        "location": {
+          "mean": -0.0015994300632794789,
+          "lo": -0.003276468350560325,
+          "hi": -0.0002030422803799466,
+          "pos": 1,
+          "neg": 9,
+          "ties": 22
+        },
+        "vs_deliberate": {
+          "mean": 0.0004367972154919555,
+          "lo": -9.569094404024521e-05,
+          "hi": 0.001265827621865516,
+          "pos": 3,
+          "neg": 7,
+          "ties": 22
+        },
+        "risk_vs_random_catalogue": {
+          "mean": -0.0002810619687349921,
+          "lo": -0.0012929865023031937,
+          "hi": 0.000702073455727128,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": 0.0005476823457681964,
+          "lo": -0.00017748309462759198,
+          "hi": 0.0014875236087720713,
+          "pos": 7,
+          "neg": 3,
+          "ties": 22
+        },
+        "departure_vs_random_catalogue": {
+          "mean": -0.0001008600586476729,
+          "lo": -0.0005379245828439264,
+          "hi": 0.00024082932529727744,
+          "pos": 7,
+          "neg": 3,
+          "ties": 22
+        },
+        "fresh_replacement": {
+          "mean": 0.0007403297708011035,
+          "lo": -0.0001532116646499434,
+          "hi": 0.0018488788122150185,
+          "pos": 5,
+          "neg": 5,
+          "ties": 22
+        },
+        "fresh_total": {
+          "mean": -0.0009532652913778143,
+          "lo": -0.0021133794991156905,
+          "hi": -5.795216283702293e-05,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "fresh_location": {
+          "mean": -0.0016935950621789178,
+          "lo": -0.0034904263554759434,
+          "hi": -0.0002482730210479165,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "fresh_vs_deliberate": {
+          "mean": 0.00037233005453038697,
+          "lo": -7.419639077945092e-05,
+          "hi": 0.0009446030771637162,
+          "pos": 4,
+          "neg": 6,
+          "ties": 22
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": -0.0006182433855545994,
+          "lo": -0.001895837788644026,
+          "hi": 0.00035862749221207804,
+          "pos": 3,
+          "neg": 7,
+          "ties": 22
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 0.0007954385951379654,
+          "lo": -0.0001181962760679728,
+          "hi": 0.002245157849345482,
+          "pos": 8,
+          "neg": 2,
+          "ties": 22
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": -0.0002308087582588241,
+          "lo": -0.0006936420467728538,
+          "hi": 9.312935360264717e-05,
+          "pos": 6,
+          "neg": 4,
+          "ties": 22
+        }
+      }
+    },
+    "pooled_pack": {
+      "mean": {
+        "risk": 0.6339146640758827,
+        "entropy": 2.7950323006634825,
+        "prob_exact": 0.3909188600223926,
+        "prob_one": 0.010457224705211514,
+        "prob_many": 0.5986239152723959,
+        "deliberate_mass": 0.09501746020854311,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0019425017343499284,
+        "matched": 1.20978214753286e-05,
+        "uniform": -5.9834784384475486e-05,
+        "deliberate": 0.0013933008230026895,
+        "location": 7.193260585980495e-05,
+        "replacement": 0.0019304039128745989,
+        "total": 0.002002336518734405,
+        "vs_deliberate": 0.0005492009113472378,
+        "unconditioned_single": 3.2646280684199616e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 43.05396766158183,
+        "best_validation": 0.010674608014639375,
+        "oracle": 0.1936943629036585,
+        "improved_share": 0.013587008463898074,
+        "harmed_share": 0.0033530985477749392,
+        "positive_options": 1.5625,
+        "fresh_copy": 0.0012314457807991903,
+        "fresh_matched": 0.0015485351606822327,
+        "fresh_uniform": 0.0003588248540688984,
+        "fresh_deliberate": -0.00036243323189634154,
+        "fresh_location": 0.0011897103066133348,
+        "fresh_replacement": -0.0003170893798830422,
+        "fresh_total": 0.0008726209267302928,
+        "fresh_vs_deliberate": 0.001593879012695532,
+        "fresh_unconditioned_single": 3.00367902573094e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 43.05273073740495,
+        "fresh_best_validation": 0.02527355140766252,
+        "fresh_oracle": 0.09826474025718279,
+        "fresh_improved_share": 0.009660694686234416,
+        "fresh_harmed_share": 0.007279412325438601,
+        "fresh_positive_options": 1.34375,
+        "risk_vs_random_catalogue": -0.000190856814586165,
+        "fresh_risk_vs_random_catalogue": 0.00021489479375353128,
+        "entropy_vs_random_catalogue": -0.0010582481304607914,
+        "fresh_entropy_vs_random_catalogue": -0.0005599063222340961,
+        "departure_vs_random_catalogue": 0.0002934696171557381,
+        "fresh_departure_vs_random_catalogue": 0.0011950247028507685
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.0019304039128745995,
+          "lo": -0.0015893849727896883,
+          "hi": 0.00562616926050152,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "total": {
+          "mean": 0.0020023365187344065,
+          "lo": -0.008839857904424613,
+          "hi": 0.013593329521181844,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "location": {
+          "mean": 7.193260585980528e-05,
+          "lo": -0.009352737160956935,
+          "hi": 0.010230654976371711,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "vs_deliberate": {
+          "mean": 0.0005492009113472382,
+          "lo": -0.004662422728583487,
+          "hi": 0.005795817329661904,
+          "pos": 10,
+          "neg": 15,
+          "ties": 7
+        },
+        "risk_vs_random_catalogue": {
+          "mean": -0.000190856814586165,
+          "lo": -0.0012174885641849677,
+          "hi": 0.0007611721140806468,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": -0.0010582481304607914,
+          "lo": -0.002270806601422749,
+          "hi": -4.4427111464091e-05,
+          "pos": 8,
+          "neg": 17,
+          "ties": 7
+        },
+        "departure_vs_random_catalogue": {
+          "mean": 0.00029346961715573817,
+          "lo": -0.0010128423033781394,
+          "hi": 0.00150976602638358,
+          "pos": 16,
+          "neg": 9,
+          "ties": 7
+        },
+        "fresh_replacement": {
+          "mean": -0.0003170893798830419,
+          "lo": -0.002372325107212397,
+          "hi": 0.002020480841280671,
+          "pos": 11,
+          "neg": 14,
+          "ties": 7
+        },
+        "fresh_total": {
+          "mean": 0.0008726209267302925,
+          "lo": -0.006902576722429439,
+          "hi": 0.010219437254228648,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "fresh_location": {
+          "mean": 0.001189710306613335,
+          "lo": -0.005848155133159998,
+          "hi": 0.008785450121844845,
+          "pos": 15,
+          "neg": 10,
+          "ties": 7
+        },
+        "fresh_vs_deliberate": {
+          "mean": 0.0015938790126955324,
+          "lo": -0.003677325733842972,
+          "hi": 0.006953792981696326,
+          "pos": 11,
+          "neg": 14,
+          "ties": 7
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": 0.0002148947937535313,
+          "lo": -0.0008132243240516232,
+          "hi": 0.0012164449100839328,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": -0.000559906322234096,
+          "lo": -0.0017716961537929702,
+          "hi": 0.0005530020313943245,
+          "pos": 6,
+          "neg": 19,
+          "ties": 7
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": 0.0011950247028507687,
+          "lo": 0.00010562900325579364,
+          "hi": 0.002679715273743167,
+          "pos": 18,
+          "neg": 7,
+          "ties": 7
+        }
+      }
+    },
+    "qwen_all": {
+      "mean": {
+        "risk": 0.8574806795318852,
+        "entropy": 3.176882278174163,
+        "prob_exact": 0.1951853244593378,
+        "prob_one": 0.020573456067710518,
+        "prob_many": 0.7842412194729514,
+        "deliberate_mass": 0.04831088239281534,
+        "copy_foil_mass": 0.0,
+        "copy": 0.00035723388379919993,
+        "matched": -0.0012310452317422062,
+        "uniform": 0.0009873646854138812,
+        "deliberate": 0.0011561745020519008,
+        "location": -0.002218409917156085,
+        "replacement": 0.0015882791155414056,
+        "total": -0.0006301308016146805,
+        "vs_deliberate": -0.0007989406182527012,
+        "unconditioned_single": 2.116485129425054e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 66.15361831411883,
+        "best_validation": 0.016244201651699486,
+        "oracle": 0.11058818088064637,
+        "improved_share": 0.014106385457360619,
+        "harmed_share": 0.008117266871026974,
+        "positive_options": 1.109375,
+        "fresh_copy": 0.0011151702459537896,
+        "fresh_matched": 0.0012846308043771193,
+        "fresh_uniform": 0.0014098659382989398,
+        "fresh_deliberate": 0.002227355727290354,
+        "fresh_location": -0.0001252351339218208,
+        "fresh_replacement": -0.00016946055842332938,
+        "fresh_total": -0.00029469569234514994,
+        "fresh_vs_deliberate": -0.0011121854813365647,
+        "fresh_unconditioned_single": 3.955014515051419e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 66.15872694065035,
+        "fresh_best_validation": 0.02461933201449118,
+        "fresh_oracle": 0.06336719247451106,
+        "fresh_improved_share": 0.013471292736904372,
+        "fresh_harmed_share": 0.00875235959148322,
+        "fresh_positive_options": 0.953125,
+        "risk_vs_random_catalogue": 0.0005216578778300564,
+        "fresh_risk_vs_random_catalogue": 8.072001254128373e-05,
+        "entropy_vs_random_catalogue": 0.00013457158672247694,
+        "fresh_entropy_vs_random_catalogue": 0.0003776137197309754,
+        "departure_vs_random_catalogue": -0.00025543982634024855,
+        "fresh_departure_vs_random_catalogue": -0.000611766587893782
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.0015882791155414052,
+          "lo": -0.0014251703377332833,
+          "hi": 0.0048181823340895024,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        },
+        "total": {
+          "mean": -0.0006301308016146805,
+          "lo": -0.006217999614575761,
+          "hi": 0.005210858922838006,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "location": {
+          "mean": -0.0022184099171560856,
+          "lo": -0.007057622480684731,
+          "hi": 0.002959594795579651,
+          "pos": 13,
+          "neg": 22,
+          "ties": 29
+        },
+        "vs_deliberate": {
+          "mean": -0.0007989406182527011,
+          "lo": -0.0026987561591704165,
+          "hi": 0.0006725091739153605,
+          "pos": 13,
+          "neg": 22,
+          "ties": 29
+        },
+        "risk_vs_random_catalogue": {
+          "mean": 0.0005216578778300565,
+          "lo": -0.0003864070195563503,
+          "hi": 0.001648133973568845,
+          "pos": 17,
+          "neg": 18,
+          "ties": 29
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": 0.000134571586722477,
+          "lo": -0.0008277239880059048,
+          "hi": 0.0011213808514671981,
+          "pos": 16,
+          "neg": 19,
+          "ties": 29
+        },
+        "departure_vs_random_catalogue": {
+          "mean": -0.0002554398263402485,
+          "lo": -0.001087917594946507,
+          "hi": 0.0005094032304679222,
+          "pos": 16,
+          "neg": 19,
+          "ties": 29
+        },
+        "fresh_replacement": {
+          "mean": -0.00016946055842332946,
+          "lo": -0.002332944915448895,
+          "hi": 0.0019974173463236855,
+          "pos": 17,
+          "neg": 18,
+          "ties": 29
+        },
+        "fresh_total": {
+          "mean": -0.0002946956923451504,
+          "lo": -0.004524415982056088,
+          "hi": 0.004459216142741277,
+          "pos": 16,
+          "neg": 19,
+          "ties": 29
+        },
+        "fresh_location": {
+          "mean": -0.00012523513392182062,
+          "lo": -0.0037900509414567638,
+          "hi": 0.0036443297353398784,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        },
+        "fresh_vs_deliberate": {
+          "mean": -0.0011121854813365647,
+          "lo": -0.002858355877692756,
+          "hi": 0.00010627052003062735,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": 8.072001254128371e-05,
+          "lo": -0.000735339565280123,
+          "hi": 0.0009361036392361688,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 0.0003776137197309754,
+          "lo": -0.0006013954001053391,
+          "hi": 0.0015692250175003873,
+          "pos": 20,
+          "neg": 15,
+          "ties": 29
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": -0.0006117665878937819,
+          "lo": -0.0013723407535646934,
+          "hi": 2.345299340335793e-05,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        }
+      }
+    },
+    "qwen_schedule": {
+      "mean": {
+        "risk": 0.8323301518646223,
+        "entropy": 2.882339584330718,
+        "prob_exact": 0.3654052600766215,
+        "prob_one": 0.03724704552635475,
+        "prob_many": 0.5973476943970237,
+        "deliberate_mass": 0.07693219310401735,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0002249984814593812,
+        "matched": 7.294280424143432e-05,
+        "uniform": 0.0020345641552122367,
+        "deliberate": 0.000245505632311502,
+        "location": -0.001961621350970803,
+        "replacement": 0.00015205567721794736,
+        "total": -0.0018095656737528558,
+        "vs_deliberate": -2.050715085212075e-05,
+        "unconditioned_single": 3.6860607211012295e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 89.25326896665585,
+        "best_validation": 0.021813795288759597,
+        "oracle": 0.02748199885763425,
+        "improved_share": 0.02152696297850896,
+        "harmed_share": 0.012956664040717616,
+        "positive_options": 0.65625,
+        "fresh_copy": 0.0014225184099795935,
+        "fresh_matched": 0.0007379057975877165,
+        "fresh_uniform": 0.0024609070225289817,
+        "fresh_deliberate": 0.0014895775392599483,
+        "fresh_location": -0.0017230012249412653,
+        "fresh_replacement": 0.0006846126123918769,
+        "fresh_total": -0.0010383886125493885,
+        "fresh_vs_deliberate": -6.705912928035452e-05,
+        "fresh_unconditioned_single": 7.287293602580236e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 89.26472314389576,
+        "fresh_best_validation": 0.02396511262131984,
+        "fresh_oracle": 0.028469644691839324,
+        "fresh_improved_share": 0.02044739693173515,
+        "fresh_harmed_share": 0.014036230087491426,
+        "fresh_positive_options": 0.5625,
+        "risk_vs_random_catalogue": 0.0006836139501403493,
+        "fresh_risk_vs_random_catalogue": 7.127081669190864e-05,
+        "entropy_vs_random_catalogue": 0.0005316878442233425,
+        "fresh_entropy_vs_random_catalogue": 0.0008225016192737416,
+        "departure_vs_random_catalogue": -0.0006499509138827251,
+        "fresh_departure_vs_random_catalogue": -0.0009968626644141522
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.0001520556772179472,
+          "lo": -0.0020780951762735416,
+          "hi": 0.00177648278684961,
+          "pos": 6,
+          "neg": 4,
+          "ties": 22
+        },
+        "total": {
+          "mean": -0.0018095656737528555,
+          "lo": -0.004956005987950649,
+          "hi": 6.32334623729386e-05,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "location": {
+          "mean": -0.001961621350970803,
+          "lo": -0.0036155117962719755,
+          "hi": -0.0006368071147976351,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "vs_deliberate": {
+          "mean": -2.050715085212075e-05,
+          "lo": -0.0006021610915685576,
+          "hi": 0.000730353426970186,
+          "pos": 3,
+          "neg": 7,
+          "ties": 22
+        },
+        "risk_vs_random_catalogue": {
+          "mean": 0.0006836139501403496,
+          "lo": -0.0009124419012606121,
+          "hi": 0.0028329131625637713,
+          "pos": 3,
+          "neg": 7,
+          "ties": 22
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": 0.0005316878442233427,
+          "lo": -0.001024727431839055,
+          "hi": 0.002155566715832821,
+          "pos": 6,
+          "neg": 4,
+          "ties": 22
+        },
+        "departure_vs_random_catalogue": {
+          "mean": -0.0006499509138827251,
+          "lo": -0.001981422733764153,
+          "hi": 0.0005376364375460919,
+          "pos": 4,
+          "neg": 6,
+          "ties": 22
+        },
+        "fresh_replacement": {
+          "mean": 0.0006846126123918768,
+          "lo": -0.0009246487489460595,
+          "hi": 0.002305541824052588,
+          "pos": 5,
+          "neg": 5,
+          "ties": 22
+        },
+        "fresh_total": {
+          "mean": -0.0010383886125493887,
+          "lo": -0.0030803309437367104,
+          "hi": 0.00035065730795214614,
+          "pos": 3,
+          "neg": 7,
+          "ties": 22
+        },
+        "fresh_location": {
+          "mean": -0.0017230012249412653,
+          "lo": -0.0032824613930366657,
+          "hi": -0.0004231963315338064,
+          "pos": 3,
+          "neg": 7,
+          "ties": 22
+        },
+        "fresh_vs_deliberate": {
+          "mean": -6.705912928035452e-05,
+          "lo": -0.0004786744867011923,
+          "hi": 0.00037092604343560087,
+          "pos": 4,
+          "neg": 6,
+          "ties": 22
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": 7.127081669190878e-05,
+          "lo": -0.001496457746877475,
+          "hi": 0.0017188099124043241,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 0.0008225016192737416,
+          "lo": -0.000983945443254268,
+          "hi": 0.0030894133295817252,
+          "pos": 7,
+          "neg": 3,
+          "ties": 22
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": -0.0009968626644141524,
+          "lo": -0.0024440304658064397,
+          "hi": 0.0001497502760826792,
+          "pos": 5,
+          "neg": 5,
+          "ties": 22
+        }
+      }
+    },
+    "qwen_pack": {
+      "mean": {
+        "risk": 0.8826312071991483,
+        "entropy": 3.471424972017606,
+        "prob_exact": 0.024965388842054053,
+        "prob_one": 0.003899866609066271,
+        "prob_many": 0.9711347445488798,
+        "deliberate_mass": 0.019689571681613362,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0004894692861390186,
+        "matched": -0.0025350332677258457,
+        "uniform": -5.9834784384475486e-05,
+        "deliberate": 0.0020668433717922997,
+        "location": -0.0024751984833413674,
+        "replacement": 0.0030245025538648634,
+        "total": 0.0005493040705234946,
+        "vs_deliberate": -0.0015773740856532819,
+        "unconditioned_single": 5.46909537748877e-06,
+        "foil_contribution": 0.0,
+        "incumbent": 43.05396766158183,
+        "best_validation": 0.010674608014639375,
+        "oracle": 0.1936943629036585,
+        "improved_share": 0.006685807936212273,
+        "harmed_share": 0.003277869701336335,
+        "positive_options": 1.5625,
+        "fresh_copy": 0.0008078220819279857,
+        "fresh_matched": 0.0018313558111665215,
+        "fresh_uniform": 0.0003588248540688984,
+        "fresh_deliberate": 0.0029651339153207606,
+        "fresh_location": 0.001472530957097624,
+        "fresh_replacement": -0.001023533729238536,
+        "fresh_total": 0.0004489972278590875,
+        "fresh_vs_deliberate": -0.002157311833392775,
+        "fresh_unconditioned_single": 6.227354275226027e-06,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 43.05273073740495,
+        "fresh_best_validation": 0.02527355140766252,
+        "fresh_oracle": 0.09826474025718279,
+        "fresh_improved_share": 0.006495188542073591,
+        "fresh_harmed_share": 0.0034684890954750176,
+        "fresh_positive_options": 1.34375,
+        "risk_vs_random_catalogue": 0.0003597018055197635,
+        "fresh_risk_vs_random_catalogue": 9.01692083906588e-05,
+        "entropy_vs_random_catalogue": -0.00026254467077838864,
+        "fresh_entropy_vs_random_catalogue": -6.727417981179067e-05,
+        "departure_vs_random_catalogue": 0.00013907126120222808,
+        "fresh_departure_vs_random_catalogue": -0.00022667051137341125
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.003024502553864862,
+          "lo": -0.002723849831611867,
+          "hi": 0.009265934116603102,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "total": {
+          "mean": 0.0005493040705234938,
+          "lo": -0.010293324729254618,
+          "hi": 0.012152817158429037,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "location": {
+          "mean": -0.0024751984833413674,
+          "lo": -0.012242372676699979,
+          "hi": 0.00767951060923471,
+          "pos": 11,
+          "neg": 14,
+          "ties": 7
+        },
+        "vs_deliberate": {
+          "mean": -0.0015773740856532814,
+          "lo": -0.00537589922868512,
+          "hi": 0.0012523059419712176,
+          "pos": 10,
+          "neg": 15,
+          "ties": 7
+        },
+        "risk_vs_random_catalogue": {
+          "mean": 0.00035970180551976344,
+          "lo": -0.00035577415530907154,
+          "hi": 0.0011458684695999028,
+          "pos": 14,
+          "neg": 11,
+          "ties": 7
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": -0.0002625446707783886,
+          "lo": -0.0014434634452336705,
+          "hi": 0.0009697558764658945,
+          "pos": 10,
+          "neg": 15,
+          "ties": 7
+        },
+        "departure_vs_random_catalogue": {
+          "mean": 0.0001390712612022281,
+          "lo": -0.000867216259049163,
+          "hi": 0.0011675205878463129,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_replacement": {
+          "mean": -0.0010235337292385357,
+          "lo": -0.005093643573200047,
+          "hi": 0.003087721095304749,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_total": {
+          "mean": 0.00044899722785908796,
+          "lo": -0.00786146095863086,
+          "hi": 0.009991783171088809,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "fresh_location": {
+          "mean": 0.0014725309570976237,
+          "lo": -0.005996849652487737,
+          "hi": 0.008817717480789244,
+          "pos": 15,
+          "neg": 10,
+          "ties": 7
+        },
+        "fresh_vs_deliberate": {
+          "mean": -0.002157311833392775,
+          "lo": -0.005639667878216395,
+          "hi": 0.00022619865830698715,
+          "pos": 11,
+          "neg": 14,
+          "ties": 7
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": 9.016920839065881e-05,
+          "lo": -0.0003894304565263406,
+          "hi": 0.0005688527033663819,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": -6.727417981179071e-05,
+          "lo": -0.0008187550964530927,
+          "hi": 0.0007195972628348217,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": -0.0002266705113734112,
+          "lo": -0.0007644141842047271,
+          "hi": 0.00026553260850041777,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        }
+      }
+    },
+    "smol_all": {
+      "mean": {
+        "risk": 0.6210141788166058,
+        "entropy": 5.147196362415948,
+        "prob_exact": 0.14135199487367725,
+        "prob_one": 0.025862558075794115,
+        "prob_many": 0.8327854470505288,
+        "deliberate_mass": 0.0232041508557861,
+        "copy_foil_mass": 0.0,
+        "copy": 0.00335878071208878,
+        "matched": 0.0018932644944843972,
+        "uniform": 0.0009873646854138812,
+        "deliberate": 0.003321318817539292,
+        "location": 0.0009058998090705158,
+        "replacement": 0.0014655162176043833,
+        "total": 0.002371416026674901,
+        "vs_deliberate": 3.746189454948858e-05,
+        "unconditioned_single": 7.282281288224694e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 66.15361831411883,
+        "best_validation": 0.016244201651699486,
+        "oracle": 0.11058818088064637,
+        "improved_share": 0.025590837358343336,
+        "harmed_share": 0.003969891318925765,
+        "positive_options": 1.109375,
+        "fresh_copy": 0.0035619648792479535,
+        "fresh_matched": 0.001972869349380902,
+        "fresh_uniform": 0.0014098659382989398,
+        "fresh_deliberate": 0.0035110023212305487,
+        "fresh_location": 0.0005630034110819625,
+        "fresh_replacement": 0.0015890955298670508,
+        "fresh_total": 0.002152098940949014,
+        "fresh_vs_deliberate": 5.0962558017404695e-05,
+        "fresh_unconditioned_single": 7.559546301589281e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 66.15872694065035,
+        "fresh_best_validation": 0.02461933201449118,
+        "fresh_oracle": 0.06336719247451106,
+        "fresh_improved_share": 0.021797818574763123,
+        "fresh_harmed_share": 0.007762910102505975,
+        "fresh_positive_options": 0.953125,
+        "risk_vs_random_catalogue": -0.0006962068805904872,
+        "fresh_risk_vs_random_catalogue": -0.0012196963912565362,
+        "entropy_vs_random_catalogue": -0.0003078679028699345,
+        "fresh_entropy_vs_random_catalogue": -0.00059418764020493,
+        "departure_vs_random_catalogue": 0.001117177888349461,
+        "fresh_departure_vs_random_catalogue": 0.00148674437667344
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.0014655162176043833,
+          "lo": -0.0010511768414960853,
+          "hi": 0.003937461163362479,
+          "pos": 20,
+          "neg": 15,
+          "ties": 29
+        },
+        "total": {
+          "mean": 0.0023714160266749005,
+          "lo": -0.003063921176614558,
+          "hi": 0.008082921531745087,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        },
+        "location": {
+          "mean": 0.0009058998090705167,
+          "lo": -0.0032603374328926222,
+          "hi": 0.005524175608725795,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "vs_deliberate": {
+          "mean": 3.74618945494886e-05,
+          "lo": -0.0007928021584942565,
+          "hi": 0.0007727143322477914,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        },
+        "risk_vs_random_catalogue": {
+          "mean": -0.0006962068805904876,
+          "lo": -0.0020935321800507026,
+          "hi": 0.0006835902354916344,
+          "pos": 13,
+          "neg": 22,
+          "ties": 29
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": -0.0003078679028699346,
+          "lo": -0.0018219825625332613,
+          "hi": 0.0009611271116689303,
+          "pos": 19,
+          "neg": 16,
+          "ties": 29
+        },
+        "departure_vs_random_catalogue": {
+          "mean": 0.0011171778883494608,
+          "lo": 0.00013200790083113593,
+          "hi": 0.0024795552735282765,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        },
+        "fresh_replacement": {
+          "mean": 0.0015890955298670508,
+          "lo": -4.851834240638435e-05,
+          "hi": 0.0035764935052748663,
+          "pos": 17,
+          "neg": 18,
+          "ties": 29
+        },
+        "fresh_total": {
+          "mean": 0.002152098940949013,
+          "lo": -0.0017826849106376283,
+          "hi": 0.006612356423331046,
+          "pos": 19,
+          "neg": 16,
+          "ties": 29
+        },
+        "fresh_location": {
+          "mean": 0.0005630034110819624,
+          "lo": -0.0023818024473381415,
+          "hi": 0.003760858167979384,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "fresh_vs_deliberate": {
+          "mean": 5.0962558017404735e-05,
+          "lo": -0.0008011730294700172,
+          "hi": 0.0008971630086388787,
+          "pos": 19,
+          "neg": 16,
+          "ties": 29
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": -0.0012196963912565364,
+          "lo": -0.0029510489457041226,
+          "hi": 0.0002370954848133281,
+          "pos": 13,
+          "neg": 22,
+          "ties": 29
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": -0.00059418764020493,
+          "lo": -0.0022946667159165434,
+          "hi": 0.0009427302010274506,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": 0.0014867443766734397,
+          "lo": 0.00023360443012226807,
+          "hi": 0.0034771941136355687,
+          "pos": 22,
+          "neg": 13,
+          "ties": 29
+        }
+      }
+    },
+    "smol_schedule": {
+      "mean": {
+        "risk": 0.6612371978667666,
+        "entropy": 5.435747171441713,
+        "prob_exact": 0.12602926728981093,
+        "prob_one": 0.027357450651429308,
+        "prob_many": 0.8466132820587597,
+        "deliberate_mass": 0.02626680089860733,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0025307942364912626,
+        "matched": 0.0012221562745527322,
+        "uniform": 0.0020345641552122367,
+        "deliberate": 0.0018212900926444168,
+        "location": -0.0008124078806595052,
+        "replacement": 0.0013086379619385306,
+        "total": 0.0004962300812790255,
+        "vs_deliberate": 0.0007095041438468459,
+        "unconditioned_single": 5.31791427166207e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 89.25326896665585,
+        "best_validation": 0.021813795288759597,
+        "oracle": 0.02748199885763425,
+        "improved_share": 0.02500205119339849,
+        "harmed_share": 0.0021260495505850767,
+        "positive_options": 0.65625,
+        "fresh_copy": 0.0030779545745905934,
+        "fresh_matched": 0.0015535038786574078,
+        "fresh_uniform": 0.0024609070225289817,
+        "fresh_deliberate": 0.0022390591609008463,
+        "fresh_location": -0.0009074031438715744,
+        "fresh_replacement": 0.0015244506959331858,
+        "fresh_total": 0.0006170475520616112,
+        "fresh_vs_deliberate": 0.0008388954136897466,
+        "fresh_unconditioned_single": 6.730889355678974e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 89.26472314389576,
+        "fresh_best_validation": 0.02396511262131984,
+        "fresh_oracle": 0.028469644691839324,
+        "fresh_improved_share": 0.021868599537532327,
+        "fresh_harmed_share": 0.00525950120645124,
+        "fresh_positive_options": 0.5625,
+        "risk_vs_random_catalogue": -0.0015525612711728472,
+        "fresh_risk_vs_random_catalogue": -0.00195336636789408,
+        "entropy_vs_random_catalogue": 0.001081735429975627,
+        "fresh_entropy_vs_random_catalogue": 0.0015316423712814638,
+        "departure_vs_random_catalogue": 0.00036139822242898113,
+        "fresh_departure_vs_random_catalogue": 0.0003186122370705303
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.0013086379619385306,
+          "lo": 0.0003229501389282456,
+          "hi": 0.002571974847588244,
+          "pos": 7,
+          "neg": 3,
+          "ties": 22
+        },
+        "total": {
+          "mean": 0.0004962300812790255,
+          "lo": -0.000716738789936561,
+          "hi": 0.001983549230290111,
+          "pos": 4,
+          "neg": 6,
+          "ties": 22
+        },
+        "location": {
+          "mean": -0.0008124078806595052,
+          "lo": -0.0023567404060839637,
+          "hi": 0.0006717335952422329,
+          "pos": 1,
+          "neg": 9,
+          "ties": 22
+        },
+        "vs_deliberate": {
+          "mean": 0.0007095041438468459,
+          "lo": 4.036335259938987e-05,
+          "hi": 0.0016283287889745602,
+          "pos": 7,
+          "neg": 3,
+          "ties": 22
+        },
+        "risk_vs_random_catalogue": {
+          "mean": -0.001552561271172847,
+          "lo": -0.0033300671707312004,
+          "hi": -0.00021433655520063086,
+          "pos": 1,
+          "neg": 9,
+          "ties": 22
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": 0.001081735429975627,
+          "lo": 3.638564777105251e-05,
+          "hi": 0.0024287345564922196,
+          "pos": 9,
+          "neg": 1,
+          "ties": 22
+        },
+        "departure_vs_random_catalogue": {
+          "mean": 0.0003613982224289812,
+          "lo": -0.0006289220465307458,
+          "hi": 0.0013533772109183288,
+          "pos": 6,
+          "neg": 4,
+          "ties": 22
+        },
+        "fresh_replacement": {
+          "mean": 0.0015244506959331855,
+          "lo": 0.00017175400321781055,
+          "hi": 0.0033566493389278226,
+          "pos": 6,
+          "neg": 4,
+          "ties": 22
+        },
+        "fresh_total": {
+          "mean": 0.0006170475520616113,
+          "lo": -0.0006952540841758517,
+          "hi": 0.0023913425854968865,
+          "pos": 5,
+          "neg": 5,
+          "ties": 22
+        },
+        "fresh_location": {
+          "mean": -0.0009074031438715744,
+          "lo": -0.0023091047518215228,
+          "hi": 0.00019757662890970663,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "fresh_vs_deliberate": {
+          "mean": 0.0008388954136897464,
+          "lo": -9.5335610961849e-06,
+          "hi": 0.002063791156638288,
+          "pos": 6,
+          "neg": 4,
+          "ties": 22
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": -0.00195336636789408,
+          "lo": -0.004488709799373624,
+          "hi": -0.00011172214097481056,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 0.0015316423712814636,
+          "lo": 0.00021688085546362528,
+          "hi": 0.0036540632930269342,
+          "pos": 10,
+          "neg": 0,
+          "ties": 22
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": 0.00031861223707053027,
+          "lo": -0.0003284595122936973,
+          "hi": 0.001157238889494734,
+          "pos": 5,
+          "neg": 5,
+          "ties": 22
+        }
+      }
+    },
+    "smol_pack": {
+      "mean": {
+        "risk": 0.5807911597664454,
+        "entropy": 4.8586455533901844,
+        "prob_exact": 0.15667472245754357,
+        "prob_one": 0.024367665500158918,
+        "prob_many": 0.8189576120422973,
+        "deliberate_mass": 0.02014150081296488,
+        "copy_foil_mass": 0.0,
+        "copy": 0.004186767187686298,
+        "matched": 0.002564372714416062,
+        "uniform": -5.9834784384475486e-05,
+        "deliberate": 0.004821347542434168,
+        "location": 0.0026242074988005364,
+        "replacement": 0.0016223944732702365,
+        "total": 0.004246601972070777,
+        "vs_deliberate": -0.0006345803547478687,
+        "unconditioned_single": 9.246648304787318e-05,
+        "foil_contribution": 0.0,
+        "incumbent": 43.05396766158183,
+        "best_validation": 0.010674608014639375,
+        "oracle": 0.1936943629036585,
+        "improved_share": 0.026179623523288176,
+        "harmed_share": 0.005813733087266453,
+        "positive_options": 1.5625,
+        "fresh_copy": 0.004045975183905313,
+        "fresh_matched": 0.0023922348201043967,
+        "fresh_uniform": 0.0003588248540688984,
+        "fresh_deliberate": 0.00478294548156025,
+        "fresh_location": 0.002033409966035499,
+        "fresh_replacement": 0.0016537403638009162,
+        "fresh_total": 0.003687150329836415,
+        "fresh_vs_deliberate": -0.000736970297654937,
+        "fresh_unconditioned_single": 8.388203247499584e-05,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 43.05273073740495,
+        "fresh_best_validation": 0.02527355140766252,
+        "fresh_oracle": 0.09826474025718279,
+        "fresh_improved_share": 0.021727037611993922,
+        "fresh_harmed_share": 0.01026631899856071,
+        "fresh_positive_options": 1.34375,
+        "risk_vs_random_catalogue": 0.000160147509991872,
+        "fresh_risk_vs_random_catalogue": -0.0004860264146189929,
+        "entropy_vs_random_catalogue": -0.001697471235715496,
+        "fresh_entropy_vs_random_catalogue": -0.0027200176516913232,
+        "departure_vs_random_catalogue": 0.0018729575542699409,
+        "fresh_departure_vs_random_catalogue": 0.0026548765162763494
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.001622394473270236,
+          "lo": -0.0032523823273067558,
+          "hi": 0.006555076370723774,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "total": {
+          "mean": 0.0042466019720707755,
+          "lo": -0.006708738278948335,
+          "hi": 0.015958798306093005,
+          "pos": 14,
+          "neg": 11,
+          "ties": 7
+        },
+        "location": {
+          "mean": 0.0026242074988005377,
+          "lo": -0.005751057026907399,
+          "hi": 0.011785738312104223,
+          "pos": 14,
+          "neg": 11,
+          "ties": 7
+        },
+        "vs_deliberate": {
+          "mean": -0.0006345803547478687,
+          "lo": -0.0021544886372666656,
+          "hi": 0.0005064324234314231,
+          "pos": 11,
+          "neg": 14,
+          "ties": 7
+        },
+        "risk_vs_random_catalogue": {
+          "mean": 0.0001601475099918719,
+          "lo": -0.00197452342369635,
+          "hi": 0.0026195286835812887,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": -0.001697471235715496,
+          "lo": -0.00452086160433295,
+          "hi": 0.0004026398901155803,
+          "pos": 10,
+          "neg": 15,
+          "ties": 7
+        },
+        "departure_vs_random_catalogue": {
+          "mean": 0.0018729575542699407,
+          "lo": 0.00020900660767106657,
+          "hi": 0.00442870587558711,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_replacement": {
+          "mean": 0.0016537403638009157,
+          "lo": -0.0011788848837333537,
+          "hi": 0.005319489091405626,
+          "pos": 11,
+          "neg": 14,
+          "ties": 7
+        },
+        "fresh_total": {
+          "mean": 0.003687150329836415,
+          "lo": -0.004016792604079112,
+          "hi": 0.01284324169155284,
+          "pos": 14,
+          "neg": 11,
+          "ties": 7
+        },
+        "fresh_location": {
+          "mean": 0.002033409966035499,
+          "lo": -0.0036943701117450917,
+          "hi": 0.008428852239613767,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "fresh_vs_deliberate": {
+          "mean": -0.000736970297654937,
+          "lo": -0.0022111659436519935,
+          "hi": 0.00039511137087294376,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": -0.0004860264146189931,
+          "lo": -0.0029649009906564426,
+          "hi": 0.001706241519345007,
+          "pos": 11,
+          "neg": 14,
+          "ties": 7
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": -0.002720017651691324,
+          "lo": -0.005731918478503621,
+          "hi": -0.0004992489695045399,
+          "pos": 8,
+          "neg": 17,
+          "ties": 7
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": 0.0026548765162763494,
+          "lo": 0.00035259849013830085,
+          "hi": 0.006467143836337277,
+          "pos": 17,
+          "neg": 8,
+          "ties": 7
+        }
+      }
+    },
+    "qwen7_all": {
+      "mean": {
+        "risk": 0.4493023414438562,
+        "entropy": 0.16624800173743984,
+        "prob_exact": 0.9857470401481734,
+        "prob_one": 0.007436499864340115,
+        "prob_many": 0.006816459987486403,
+        "deliberate_mass": 0.2562759929590941,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0005860667832907702,
+        "matched": 8.628607369938734e-06,
+        "uniform": 0.0009873646854138812,
+        "deliberate": -0.0016544091306712337,
+        "location": -0.000978736078043942,
+        "replacement": 0.0005774381759208315,
+        "total": -0.0004012979021231106,
+        "vs_deliberate": 0.0022404759139620033,
+        "unconditioned_single": 2.8113616293511477e-09,
+        "foil_contribution": 0.0,
+        "incumbent": 66.15361831411883,
+        "best_validation": 0.016244201651699486,
+        "oracle": 0.11058818088064637,
+        "improved_share": 0.004077890044279382,
+        "harmed_share": 0.00048479986405748475,
+        "positive_options": 1.109375,
+        "fresh_copy": -0.0005685038572762054,
+        "fresh_matched": 0.00021627052779042387,
+        "fresh_uniform": 0.0014098659382989398,
+        "fresh_deliberate": -0.004579040381434243,
+        "fresh_location": -0.0011935954105085163,
+        "fresh_replacement": -0.0007847743850666291,
+        "fresh_total": -0.0019783697955751455,
+        "fresh_vs_deliberate": 0.0040105365241580385,
+        "fresh_unconditioned_single": 1.83812044473523e-09,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 66.15872694065035,
+        "fresh_best_validation": 0.02461933201449118,
+        "fresh_oracle": 0.06336719247451106,
+        "fresh_improved_share": 0.0005084165045068504,
+        "fresh_harmed_share": 0.004054273403830016,
+        "fresh_positive_options": 0.953125,
+        "risk_vs_random_catalogue": -0.0005333291722213042,
+        "fresh_risk_vs_random_catalogue": 0.0005339534910136505,
+        "entropy_vs_random_catalogue": -0.0005925523608914347,
+        "fresh_entropy_vs_random_catalogue": 0.000569872329829759,
+        "departure_vs_random_catalogue": -0.0005728237242471147,
+        "fresh_departure_vs_random_catalogue": 0.000571346128108259
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.0005774381759208313,
+          "lo": -0.0006666859799199133,
+          "hi": 0.001990730878413994,
+          "pos": 20,
+          "neg": 15,
+          "ties": 29
+        },
+        "total": {
+          "mean": -0.0004012979021231105,
+          "lo": -0.0065723081503570955,
+          "hi": 0.005991585764431609,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "location": {
+          "mean": -0.0009787360780439413,
+          "lo": -0.006686460450393705,
+          "hi": 0.005062515531318301,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "vs_deliberate": {
+          "mean": 0.0022404759139620033,
+          "lo": -0.0032044658195952503,
+          "hi": 0.008795496632766877,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        },
+        "risk_vs_random_catalogue": {
+          "mean": -0.0005333291722213043,
+          "lo": -0.0017857901593007646,
+          "hi": 0.00016371634564331267,
+          "pos": 21,
+          "neg": 14,
+          "ties": 29
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": -0.0005925523608914348,
+          "lo": -0.0018920609565655873,
+          "hi": 0.0001306994647856756,
+          "pos": 21,
+          "neg": 14,
+          "ties": 29
+        },
+        "departure_vs_random_catalogue": {
+          "mean": -0.0005728237242471147,
+          "lo": -0.0018497531810218266,
+          "hi": 0.00013349138714914747,
+          "pos": 15,
+          "neg": 20,
+          "ties": 29
+        },
+        "fresh_replacement": {
+          "mean": -0.000784774385066629,
+          "lo": -0.0018647376345982559,
+          "hi": 5.040688331947081e-05,
+          "pos": 20,
+          "neg": 15,
+          "ties": 29
+        },
+        "fresh_total": {
+          "mean": -0.001978369795575145,
+          "lo": -0.0066603216522837004,
+          "hi": 0.003113193483495507,
+          "pos": 14,
+          "neg": 21,
+          "ties": 29
+        },
+        "fresh_location": {
+          "mean": -0.001193595410508516,
+          "lo": -0.005631420778958751,
+          "hi": 0.003715390700826122,
+          "pos": 17,
+          "neg": 18,
+          "ties": 29
+        },
+        "fresh_vs_deliberate": {
+          "mean": 0.0040105365241580385,
+          "lo": -0.00201586457280551,
+          "hi": 0.010986424117093123,
+          "pos": 16,
+          "neg": 19,
+          "ties": 29
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": 0.0005339534910136506,
+          "lo": -5.222778230929957e-05,
+          "hi": 0.001650290256657932,
+          "pos": 15,
+          "neg": 19,
+          "ties": 30
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 0.0005698723298297589,
+          "lo": -4.3014771613158695e-05,
+          "hi": 0.0017394030655852842,
+          "pos": 18,
+          "neg": 16,
+          "ties": 30
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": 0.000571346128108259,
+          "lo": -3.84608005207934e-05,
+          "hi": 0.0017322623766159223,
+          "pos": 18,
+          "neg": 17,
+          "ties": 29
+        }
+      }
+    },
+    "qwen7_schedule": {
+      "mean": {
+        "risk": 0.46028305762565747,
+        "entropy": 0.27746962689222215,
+        "prob_exact": 0.9803776115287668,
+        "prob_one": 0.011768857722270874,
+        "prob_many": 0.00785353074896216,
+        "deliberate_mass": 0.26733067778713715,
+        "copy_foil_mass": 0.0,
+        "copy": 2.0864837357072626e-05,
+        "matched": 1.0303197004109646e-05,
+        "uniform": 0.0020345641552122367,
+        "deliberate": -0.0006005298161240688,
+        "location": -0.002024260958208128,
+        "replacement": 1.0561640352962978e-05,
+        "total": -0.002013699317855165,
+        "vs_deliberate": 0.0006213946534811415,
+        "unconditioned_single": 2.3590960218074326e-09,
+        "foil_contribution": 0.0,
+        "incumbent": 89.25326896665585,
+        "best_validation": 0.021813795288759597,
+        "oracle": 0.02748199885763425,
+        "improved_share": 0.0002601861563649952,
+        "harmed_share": 1.906873392938733e-06,
+        "positive_options": 0.65625,
+        "fresh_copy": 2.24522088833164e-05,
+        "fresh_matched": 1.052620480506839e-05,
+        "fresh_uniform": 0.0024609070225289817,
+        "fresh_deliberate": -0.00032270167029845254,
+        "fresh_location": -0.002450380817723914,
+        "fresh_replacement": 1.1926004078248007e-05,
+        "fresh_total": -0.0024384548136456657,
+        "fresh_vs_deliberate": 0.00034515387918176895,
+        "fresh_unconditioned_single": 2.6922191831429237e-09,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 89.26472314389576,
+        "fresh_best_validation": 0.02396511262131984,
+        "fresh_oracle": 0.028469644691839324,
+        "fresh_improved_share": 0.0002569751043779741,
+        "fresh_harmed_share": 5.11792537995986e-06,
+        "fresh_positive_options": 0.5625,
+        "risk_vs_random_catalogue": 2.5761414827521525e-05,
+        "fresh_risk_vs_random_catalogue": 2.736539453837304e-05,
+        "entropy_vs_random_catalogue": 2.962376310561984e-05,
+        "fresh_entropy_vs_random_catalogue": 3.2171794858691264e-05,
+        "departure_vs_random_catalogue": -1.4027484489274828e-05,
+        "fresh_departure_vs_random_catalogue": -1.417584743285016e-05
+      },
+      "paired": {
+        "replacement": {
+          "mean": 1.0561640352962976e-05,
+          "lo": -3.5280125084802452e-06,
+          "hi": 2.949312479465244e-05,
+          "pos": 8,
+          "neg": 2,
+          "ties": 22
+        },
+        "total": {
+          "mean": -0.0020136993178551644,
+          "lo": -0.0047010158408225325,
+          "hi": 0.0005632517557056044,
+          "pos": 1,
+          "neg": 9,
+          "ties": 22
+        },
+        "location": {
+          "mean": -0.002024260958208128,
+          "lo": -0.004723406327597332,
+          "hi": 0.0005634389501807297,
+          "pos": 1,
+          "neg": 9,
+          "ties": 22
+        },
+        "vs_deliberate": {
+          "mean": 0.0006213946534811414,
+          "lo": -3.626134076928789e-05,
+          "hi": 0.0019064051128802465,
+          "pos": 5,
+          "neg": 5,
+          "ties": 22
+        },
+        "risk_vs_random_catalogue": {
+          "mean": 2.576141482752152e-05,
+          "lo": 2.2415425381257456e-07,
+          "hi": 6.235982890200799e-05,
+          "pos": 8,
+          "neg": 2,
+          "ties": 22
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": 2.9623763105619836e-05,
+          "lo": 4.113359303434009e-06,
+          "hi": 6.564423687618811e-05,
+          "pos": 9,
+          "neg": 1,
+          "ties": 22
+        },
+        "departure_vs_random_catalogue": {
+          "mean": -1.4027484489274827e-05,
+          "lo": -3.787982641430337e-05,
+          "hi": 3.0056613622246324e-06,
+          "pos": 3,
+          "neg": 7,
+          "ties": 22
+        },
+        "fresh_replacement": {
+          "mean": 1.1926004078248007e-05,
+          "lo": -2.469807933577271e-06,
+          "hi": 3.173455960819334e-05,
+          "pos": 7,
+          "neg": 3,
+          "ties": 22
+        },
+        "fresh_total": {
+          "mean": -0.0024384548136456652,
+          "lo": -0.005269713053499503,
+          "hi": -9.125125522863888e-05,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "fresh_location": {
+          "mean": -0.0024503808177239136,
+          "lo": -0.005295191126804461,
+          "hi": -9.1699896622668e-05,
+          "pos": 2,
+          "neg": 8,
+          "ties": 22
+        },
+        "fresh_vs_deliberate": {
+          "mean": 0.0003451538791817689,
+          "lo": -3.811407085068634e-05,
+          "hi": 0.0010817840994460258,
+          "pos": 4,
+          "neg": 6,
+          "ties": 22
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": 2.7365394538373038e-05,
+          "lo": -6.623927564038011e-07,
+          "hi": 6.867894873481007e-05,
+          "pos": 7,
+          "neg": 3,
+          "ties": 22
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 3.2171794858691264e-05,
+          "lo": 3.900951550853948e-06,
+          "hi": 7.236812017151743e-05,
+          "pos": 8,
+          "neg": 2,
+          "ties": 22
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": -1.417584743285016e-05,
+          "lo": -3.954068390459146e-05,
+          "hi": 4.554042998057877e-06,
+          "pos": 4,
+          "neg": 6,
+          "ties": 22
+        }
+      }
+    },
+    "qwen7_pack": {
+      "mean": {
+        "risk": 0.4383216252620551,
+        "entropy": 0.055026376582657605,
+        "prob_exact": 0.9911164687675801,
+        "prob_one": 0.003104142006409354,
+        "prob_many": 0.00577938922601064,
+        "deliberate_mass": 0.2452213081310511,
+        "copy_foil_mass": 0.0,
+        "copy": 0.0011512687292244677,
+        "matched": 6.954017735767802e-06,
+        "uniform": -5.9834784384475486e-05,
+        "deliberate": -0.0027082884452183983,
+        "location": 6.678880212024319e-05,
+        "replacement": 0.0011443147114887,
+        "total": 0.0012111035136089425,
+        "vs_deliberate": 0.0038595571744428642,
+        "unconditioned_single": 3.2636272368948636e-09,
+        "foil_contribution": 0.0,
+        "incumbent": 43.05396766158183,
+        "best_validation": 0.010674608014639375,
+        "oracle": 0.1936943629036585,
+        "improved_share": 0.00789559393219377,
+        "harmed_share": 0.0009676928547220308,
+        "positive_options": 1.5625,
+        "fresh_copy": -0.001159459923435727,
+        "fresh_matched": 0.0004220148507757794,
+        "fresh_uniform": 0.0003588248540688984,
+        "fresh_deliberate": -0.008835379092570034,
+        "fresh_location": 6.318999670688183e-05,
+        "fresh_replacement": -0.0015814747742115061,
+        "fresh_total": -0.0015182847775046242,
+        "fresh_vs_deliberate": 0.007675919169134308,
+        "fresh_unconditioned_single": 9.84021706327536e-10,
+        "fresh_foil_contribution": 0.0,
+        "fresh_incumbent": 43.05273073740495,
+        "fresh_best_validation": 0.02527355140766252,
+        "fresh_oracle": 0.09826474025718279,
+        "fresh_improved_share": 0.0007598579046357269,
+        "fresh_harmed_share": 0.008103428882280071,
+        "fresh_positive_options": 1.34375,
+        "risk_vs_random_catalogue": -0.00109241975927013,
+        "fresh_risk_vs_random_catalogue": 0.001040541587488928,
+        "entropy_vs_random_catalogue": -0.0012147284848884892,
+        "fresh_entropy_vs_random_catalogue": 0.0011075728648008267,
+        "departure_vs_random_catalogue": -0.0011316199640049546,
+        "fresh_departure_vs_random_catalogue": 0.001156868103649368
+      },
+      "paired": {
+        "replacement": {
+          "mean": 0.0011443147114886996,
+          "lo": -0.0014119633727354749,
+          "hi": 0.0039300626916635405,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "total": {
+          "mean": 0.0012111035136089438,
+          "lo": -0.010875324049229081,
+          "hi": 0.013835039511216993,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "location": {
+          "mean": 6.678880212024514e-05,
+          "lo": -0.011081999521902305,
+          "hi": 0.011975331078432605,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "vs_deliberate": {
+          "mean": 0.0038595571744428647,
+          "lo": -0.006996633719731331,
+          "hi": 0.016975604083167516,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "risk_vs_random_catalogue": {
+          "mean": -0.0010924197592701303,
+          "lo": -0.0035997652082362503,
+          "hi": 0.00031361897525462157,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "entropy_vs_random_catalogue": {
+          "mean": -0.0012147284848884894,
+          "lo": -0.003843914315609231,
+          "hi": 0.0002386148495542496,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "departure_vs_random_catalogue": {
+          "mean": -0.0011316199640049548,
+          "lo": -0.003691433950779968,
+          "hi": 0.0002708180507242466,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_replacement": {
+          "mean": -0.0015814747742115061,
+          "lo": -0.0037632187429699087,
+          "hi": 0.0001209770971526836,
+          "pos": 13,
+          "neg": 12,
+          "ties": 7
+        },
+        "fresh_total": {
+          "mean": -0.0015182847775046244,
+          "lo": -0.010505129128029781,
+          "hi": 0.008598300336153214,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_location": {
+          "mean": 6.318999670688148e-05,
+          "lo": -0.008441812303615853,
+          "hi": 0.009725880595876354,
+          "pos": 15,
+          "neg": 10,
+          "ties": 7
+        },
+        "fresh_vs_deliberate": {
+          "mean": 0.007675919169134308,
+          "lo": -0.004653660940849663,
+          "hi": 0.021353609473873533,
+          "pos": 12,
+          "neg": 13,
+          "ties": 7
+        },
+        "fresh_risk_vs_random_catalogue": {
+          "mean": 0.001040541587488928,
+          "lo": -0.00013161354411200907,
+          "hi": 0.0032698888925939613,
+          "pos": 8,
+          "neg": 16,
+          "ties": 8
+        },
+        "fresh_entropy_vs_random_catalogue": {
+          "mean": 0.0011075728648008267,
+          "lo": -0.00011376736756791642,
+          "hi": 0.0034397823147273967,
+          "pos": 10,
+          "neg": 14,
+          "ties": 8
+        },
+        "fresh_departure_vs_random_catalogue": {
+          "mean": 0.001156868103649368,
+          "lo": -6.271252431620542e-05,
+          "hi": 0.003476461535714404,
+          "pos": 14,
+          "neg": 11,
+          "ties": 7
+        }
+      }
+    }
+  }
+}

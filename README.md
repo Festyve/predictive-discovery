@@ -27,6 +27,8 @@ The original two-model pilot scored **62.992** when prioritizing high predicted 
 | Was there room to improve? | Internal split, opportunity bound and trained selectors | [Diagnostic](docs/opportunity-protocol.md) |
 | Do substitutions add value once their position is controlled? | Enumerate all 25 single-symbol alternatives around a strong starting rule | [Edit design](docs/edit-protocol.md) and [finite bounds](results/edits/headroom.json) |
 
+The three-model experiment enumerated 29,952 constrained paths. Qwen 7B assigned 98.57% average probability to copying the source correctly. After conditioning on exactly one change, the three-model advantage over random replacements at the same position was +0.00121 points [−0.00057, +0.00308]. See the [full analysis](results/edits/summary.json).
+
 The best accepted edit on 1,024 fresh instances per setting could improve the incumbent by only **0.056 points** on average, even with access to those answers. This ceiling applies to the constrained one-edit test. A stronger benchmark should demonstrate room for improvement on development cases before a large model sweep.
 
 ## Reproduce on a CPU

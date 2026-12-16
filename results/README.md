@@ -63,6 +63,19 @@ Mean gains over random on the second half of each task's settings. The first hal
 
 With a strong incumbent, 22 of 64 settings had a validation-accepted edit that improved on 1,024 fresh instances. The hindsight gain relative to the incumbent was bounded by 0.0563 points on average. The maximum replacement effect versus random substitutions at the same position was 0.0612 points. See the [per-setting data](edits/headroom.csv).
 
+### Model probability under exactly one change
+
+One is the average unconditional probability of exactly one edit under a copy prompt. Other columns are conditional gains with the incumbent as fallback. The interval compares model replacements with uniform replacements at the same positions.
+
+| Model | One | Copy | Matched | Deliberate | Copy minus matched [95% interval] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5 0.5B | 2.057% | +0.00036 | -0.00123 | +0.00116 | +0.00159 [-0.00143, +0.00482] |
+| SmolLM2 360M | 2.586% | +0.00336 | +0.00189 | +0.00332 | +0.00147 [-0.00105, +0.00394] |
+| Qwen2.5 7B | 0.744% | +0.00059 | +0.00001 | -0.00165 | +0.00058 [-0.00067, +0.00199] |
+| All three models | 1.796% | +0.00143 | +0.00022 | +0.00094 | +0.00121 [-0.00057, +0.00308] |
+
+These expectations enumerate all 25 one-symbol alternatives for each prompt under the constrained grammar. The primary model average weights models equally within settings. The unconditioned contribution from one-symbol errors can be much smaller. [All contrasts](edits/summary.json) include both the original and the fresh test banks.
+
 ## Reading the evidence
 
 The primary statistic is the predeclared high-risk comparison. Additional policies and diagnostics are exploratory. The conditionally generated formulas describe a narrow, simulated search task. No human creativity score, general hallucination rate or claim of a new algorithm follows from them.

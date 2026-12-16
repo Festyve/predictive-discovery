@@ -89,8 +89,10 @@ def render():
         for model in [*stats["models"], "pooled"]:
             d = stats["estimates"][model + "_all"]
             a = d["mean"]
+            z = d["paired"]["replacement"]
+            contrast = "{mean:+.5f} [{lo:+.5f}, {hi:+.5f}]".format(**z)
             extra.append(f"| {names.get(model, 'All three models')} | {a['prob_one']:.3%} | {a['copy']:+.5f} | "
-                         f"{a['matched']:+.5f} | {a['deliberate']:+.5f} | {interval(d['paired']['replacement'])} |")
+                         f"{a['matched']:+.5f} | {a['deliberate']:+.5f} | {contrast} |")
         extra += ["", "These expectations enumerate all 25 one-symbol alternatives for each prompt under the constrained grammar. The primary model average weights models equally within settings. The unconditioned contribution from one-symbol errors can be much smaller. [All contrasts](edits/summary.json) include both the original and the fresh test banks.", ""]
         lines[pos:pos] = extra
     return "\n".join(lines) + "\n"
