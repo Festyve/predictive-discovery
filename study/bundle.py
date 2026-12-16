@@ -4,6 +4,7 @@ Author identifiers must be checked separately before submission. This utility
 creates a local file only. It never uploads a file or creates an external link.
 """
 import argparse
+import hashlib
 import io
 from pathlib import Path
 import re
@@ -29,7 +30,7 @@ def members():
     names = git("ls-files", "-z").decode().split("\0")
     for entry in sorted(filter(None, names)):
         path = Path(entry)
-        if entry == "Makefile" or (
+        if entry in {"Makefile", "pilot/SHA256SUMS", "results/SHA256SUMS"} or (
             path.suffix in SUFFIXES and (
                 path.parts[0] in ("study", "tests", "pilot", "results", "paper") or
                 (path.parts[0] == "docs" and path.name in SUPPORT_DOCS) or
@@ -73,6 +74,13 @@ This archive has not been submitted to a conference.
     with ZipFile(buffer) as z:
         if z.testzip() is not None:
             raise ValueError("Unexpected CRC error")
+        for folder in ("pilot", "results"):
+            index = f"{TOP}/{folder}/SHA256SUMS"
+            for record in z.read(index).decode().splitlines():
+                expected, item = record.split(None, 1)
+                actual = hashlib.sha256(z.read(f"{TOP}/{folder}/{item}")).hexdigest()
+                if expected != actual:
+                    raise ValueError(f"Archived copy failed hash check for {item}")
         print(len(z.namelist()), "files", buffer.getbuffer().nbytes, "bytes")
     with path.open("xb") as f:
         f.write(buffer.getvalue())
