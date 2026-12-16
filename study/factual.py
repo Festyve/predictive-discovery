@@ -19,7 +19,7 @@ def run(models, out):
     features = np.zeros((len(rows), m.args.hidden_size), dtype=np.float32)
     answers = [None] * len(rows)
     start = time.monotonic()
-    groups = list(batches(ids, 24))
+    groups = list(batches(ids, 16))
     for bi, ix in enumerate(groups):
         x, cache = batch(m, [ids[i] for i in ix])
         h, logits = forward(m, x, cache)
@@ -40,7 +40,7 @@ def run(models, out):
             answers[i] = {k: v for k, v in row.items() if k not in ("text", "aliases")}
             answers[i].update(answer=text, error=common.classify(text, row["aliases"]),
                               entropy=float(uncertainty), n_in=len(ids[i]))
-        if bi % 5 == 0:
+        if bi < 5 or bi % 10 == 0:
             print("QA", bi + 1, "/", len(groups), round(time.monotonic() - start, 1), "s",
                   "peak MB", round(mx.get_peak_memory() / 1e6), flush=True)
     elapsed = time.monotonic() - start
@@ -48,7 +48,7 @@ def run(models, out):
     np.save(out / "qwen7_qa.npy", features)
     common.save_jsonl(out / "qwen7_qa.jsonl", answers)
     save(out / "qa_runtime.json", dict(seconds=elapsed, peak_bytes=mx.get_peak_memory(),
-                                        cosines=cosines, batch=24, input_tokens=sum(map(len, ids)),
+                                        cosines=cosines, batch=16, input_tokens=sum(map(len, ids)),
                                         generated_tokens=len(rows) * 12))
     print("Finished QA", elapsed, flush=True)
 
