@@ -26,7 +26,7 @@ make PYTHON=.venv/bin/python check
 make PYTHON=.venv/bin/python replay
 ```
 
-Replay uses the included answers, numerical features and sampled candidate banks. It does not need a GPU, model download, API key or cloud account. The [reproduction guide](docs/reproduction.md) documents optional inference and the manuscript build.
+Replay uses the included answers, numerical features and sampled candidate banks. It does not need a GPU, model download, API key or cloud account. The [reproduction guide](docs/reproduction.md) documents optional inference and the manuscript build. A separate [PyTorch guide](docs/portable.md) covers the CPU tests and an optional NVIDIA benchmark.
 
 ## Research decisions
 

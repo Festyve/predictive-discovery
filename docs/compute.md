@@ -12,7 +12,7 @@
 
 The experiment uses inference and a small CPU ridge regression. It does not update the model weights. A 16 GB Apple M4 loads the 4.28 GB 7B weights. Its first untuned QA batch took about 61 seconds, with substantial swap use on this particular machine. The rerun used batches of 16, a 96 MiB MLX cache and a temporary 4.36 GB MLX wired limit in the model process. That limit is confined to the process. No system-wide limit was changed.
 
-The Mac scripts use MLX. A conventional NVIDIA rental would require a port. In a PyTorch port, request [hidden states](https://huggingface.co/docs/transformers/en/main_classes/output), check that hidden-state index zero corresponds to the input embedding, extract the same pre-answer layer, and compare constrained logits against the reference. Keep the pinned prompt, seeds, masks and candidate order. Compare a reference overlap sample in 4-bit and BF16. Store only the evaluated layer and scalar diagnostics. Report the port separately whenever arithmetic or tokenization changes.
+The Mac scripts use MLX. The [PyTorch reference implementation](portable.md) has passed CPU tests on tiny weights. Full NVIDIA validation is pending. To validate the port, request [hidden states](https://huggingface.co/docs/transformers/en/main_classes/output), check that hidden-state index zero corresponds to the input embedding, extract the same pre-answer layer, and compare constrained logits against the reference. Keep the pinned prompt, seeds, masks and candidate order. Compare a reference overlap sample in 4-bit and BF16. Store only the evaluated layer and scalar diagnostics. Report the port separately whenever arithmetic or tokenization changes.
 
 ## When a rental would answer a question
 
