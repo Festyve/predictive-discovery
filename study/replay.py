@@ -34,6 +34,19 @@ def check(folder, temp, file):
     print("Matched", file, flush=True)
 
 
+def replay_scale(temp):
+    """Keep raw inputs beside the replayed tables for follow-on diagnostics."""
+    folder = temp / "scale"
+    folder.mkdir(parents=True)
+    for part in ("qa", "search"):
+        for ext in ("npy", "jsonl"):
+            name = "qwen7_" + part + "." + ext
+            shutil.copyfile(SCALE / name, folder / name)
+    scale.analyze(folder, folder)
+    for file in ("qa_summary.json", "search_summary.json"):
+        check(SCALE, folder, file)
+
+
 def run():
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
@@ -47,9 +60,7 @@ def run():
         headroom.analyze(tmp / "edits")
         check(EDITS, tmp / "edits", "headroom.json")
         if (SCALE / "search_summary.json").exists():
-            scale.analyze(SCALE, tmp / "scale")
-            for f in ["qa_summary.json", "search_summary.json"]:
-                check(SCALE, tmp / "scale", f)
+            replay_scale(tmp)
         if (ROOT / "results/opportunity.json").exists():
             opportunity.analyze(tmp / "scale", tmp)
             check(ROOT / "results", tmp, "opportunity.json")
@@ -58,7 +69,7 @@ def run():
             check(ROOT / "results", tmp, "planning.json")
         if (EDITS / "summary.json").exists():
             models = json.loads((EDITS / "summary.json").read_text())["models"]
-            edits.analyze(EDITS, SCALE, tmp / "edits", models)
+            edits.analyze(EDITS, tmp / "scale", tmp / "edits", models)
             check(EDITS, tmp / "edits", "summary.json")
 
 
