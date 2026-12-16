@@ -1,0 +1,92 @@
+{
+  "qwen": {
+    "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "sha": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+    "files": {
+      "added_tokens.json": [
+        605,
+        "482ced4679301bf287ebb310bdd1790eb4514232"
+      ],
+      "config.json": [
+        783,
+        "e3c0e76e4e54c951f36d49e3042347b58382136e"
+      ],
+      "merges.txt": [
+        1671853,
+        "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      ],
+      "model.safetensors": [
+        278064920,
+        "ddffab9cbc7bf6dde941c6724841eeca8981fcfa81ca20ff8efff1396326d153"
+      ],
+      "model.safetensors.index.json": [
+        44209,
+        "8831428421e282132532f717fcaba43f8c7f5445"
+      ],
+      "special_tokens_map.json": [
+        613,
+        "ac23c0aaa2434523c494330aeb79c58395378103"
+      ],
+      "tokenizer.json": [
+        7031673,
+        "d24314ef7f0afd1b678c2e24c767e19f24f86b0e"
+      ],
+      "tokenizer_config.json": [
+        7308,
+        "482ccbc1096b0e9400e86e33f189681c2aebdab9"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    }
+  },
+  "smol": {
+    "repo": "mlx-community/SmolLM2-360M-Instruct-6bit",
+    "sha": "642affd1f9e387d1b56c745894afc83795aebe1d",
+    "files": {
+      "config.json": [
+        1082,
+        "accfd46d5cc76a7ed98e6198f6721f32195b103c"
+      ],
+      "merges.txt": [
+        466391,
+        "69503b13f727ba3812b6803e97442a6de05ef5eb"
+      ],
+      "model.safetensors": [
+        294135171,
+        "e1d91f0b07639d97eda9ca1a2028c2030391e4c8dd50f2293db8884879ad5058"
+      ],
+      "model.safetensors.index.json": [
+        52239,
+        "fa9b32c15e7c940caf72eaf6aca8fd884f607889"
+      ],
+      "special_tokens_map.json": [
+        655,
+        "44719d2e365acac0637fd25a3acf46494ca45940"
+      ],
+      "tokenizer.json": [
+        3522656,
+        "a7d434dcaa7ae62910bed536fb292282905c9b44"
+      ],
+      "tokenizer_config.json": [
+        3794,
+        "30da3ba280f015b5456e5a80c60b45f5acc14669"
+      ],
+      "vocab.json": [
+        800662,
+        "0ad5ecc2035b7031b88afb544ee95e2d49baa484"
+      ]
+    }
+  },
+  "pop": {
+    "repo": "akariasai/PopQA",
+    "sha": "098765c79ea10a2cb19c828324e33281b8336ec0",
+    "files": {
+      "test.tsv": [
+        5205200,
+        "0ad1a9bbe0c198f511131c011d71dacefee41001"
+      ]
+    }
+  }
+}
