@@ -1,0 +1,63 @@
+"""Replay every completed study into a temporary directory and verify summaries."""
+import json
+import math
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from . import edits, headroom, opportunity, scale
+from .core import EDITS, MODELS, PILOT, ROOT, SCALE
+
+
+def compare(a, b, name):
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a) != set(b):
+            raise AssertionError(name + " keys differ")
+        for k in a:
+            compare(a[k], b[k], name + "/" + k)
+    elif isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            raise AssertionError(name + " lengths differ")
+        for i, (x, y) in enumerate(zip(a, b)):
+            compare(x, y, name + "/" + str(i))
+    elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        if not math.isclose(a, b, abs_tol=1e-7, rel_tol=1e-7):
+            raise AssertionError(f"{name} expected {a}, got {b}")
+    elif a != b:
+        raise AssertionError(name + " mismatch")
+
+
+def check(folder, temp, file):
+    compare(json.loads((folder / file).read_text()), json.loads((temp / file).read_text()), file)
+    print("Matched", file, flush=True)
+
+
+def run():
+    if not __debug__:
+        raise RuntimeError("Assertions must be enabled")
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        original = tmp / "pilot"
+        shutil.copytree(PILOT, original, ignore=shutil.ignore_patterns("models", "__pycache__", ".*"))
+        subprocess.run([sys.executable, "replay.py"], cwd=original, check=True)
+        for f in sorted((PILOT / "data").glob("*_summary.json")):
+            check(PILOT / "data", original / "data", f.name)
+        headroom.analyze(tmp / "edits")
+        check(EDITS, tmp / "edits", "headroom.json")
+        if (SCALE / "search_summary.json").exists():
+            scale.analyze(SCALE, tmp / "scale")
+            for f in ["qa_summary.json", "search_summary.json"]:
+                check(SCALE, tmp / "scale", f)
+        if (ROOT / "results/opportunity.json").exists():
+            opportunity.analyze(tmp / "scale", tmp)
+            check(ROOT / "results", tmp, "opportunity.json")
+        if (EDITS / "summary.json").exists():
+            models = json.loads((EDITS / "summary.json").read_text())["models"]
+            edits.analyze(EDITS, SCALE, tmp / "edits", models)
+            check(EDITS, tmp / "edits", "summary.json")
+
+
+if __name__ == "__main__":
+    run()

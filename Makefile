@@ -1,0 +1,31 @@
+PYTHON ?= python3
+MODELS ?= models
+RUN ?= scratch/regenerated
+
+.PHONY: check replay assets scale edits paper
+check:
+	$(PYTHON) -m unittest discover -s tests -v
+	$(PYTHON) -m study.verify
+	$(PYTHON) pilot/check.py
+
+replay:
+	$(PYTHON) -m study.replay
+
+assets:
+	$(PYTHON) -m study.assets $(MODELS) --fetch
+
+scale:
+	$(PYTHON) -m study.assets $(MODELS)
+	$(PYTHON) -m study.factual $(MODELS) $(RUN)/scale
+	$(PYTHON) -m study.search $(MODELS) $(RUN)/scale
+	$(PYTHON) -m study.scale --source $(RUN)/scale --out $(RUN)/scale
+	$(PYTHON) -m study.opportunity --scale $(RUN)/scale --out $(RUN)
+
+edits:
+	$(PYTHON) -m study.score_edits $(MODELS) $(RUN)/edits qwen
+	$(PYTHON) -m study.score_edits $(MODELS) $(RUN)/edits smol
+	$(PYTHON) -m study.score_edits $(MODELS) $(RUN)/edits qwen7
+	$(PYTHON) -m study.edits --source $(RUN)/edits --out $(RUN)/edits --scale $(RUN)/scale
+
+paper:
+	$(PYTHON) -m study.build
