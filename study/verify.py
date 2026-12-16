@@ -68,3 +68,6 @@ if __name__ == "__main__":
         verify_inventory(ROOT / "results")
     if (SCALE / "search_summary.json").exists():
         audit_scale()
+    if (ROOT / "results/edits/summary.json").exists():
+        from .verify_edits import audit
+        audit()

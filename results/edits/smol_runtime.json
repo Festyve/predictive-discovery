@@ -1,0 +1,16 @@
+{
+  "seconds": 332.67412708420306,
+  "peak_bytes": 758410668,
+  "forward_cosines": [
+    0.9999966282542092,
+    0.9999985587600512
+  ],
+  "max_path_logit_errors": {
+    "schedule_copy": 0.03125,
+    "schedule_improve": 0.03125,
+    "pack_copy": 0.03125,
+    "pack_improve": 0.03125
+  },
+  "prompts": 384,
+  "paths": 9984
+}
