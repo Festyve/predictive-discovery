@@ -94,7 +94,13 @@ def analyze(scale, out, models=MODELS):
     for name, arr in [("pooled", X.mean(0)), *zip(models, X)]:
         effects = {key: evaluate.bootstrap((a - arr[:, 0]).reshape(2, 16))
                    for key, a in zip(keys[1:], arr.T[1:])}
-        summary[name] = dict(random=float(arr[:, 0].mean()), vs_random=effects)
+        # Exploratory paired comparisons added after viewing the 7B estimates.
+        hidden = arr[:, keys.index("trained_hidden")]
+        references = ("high", "entropy", "trained_symbols", "trained_risk")
+        contrasts = {k: evaluate.bootstrap((hidden - arr[:, keys.index(k)]).reshape(2, 16))
+                     for k in references}
+        summary[name] = dict(random=float(arr[:, 0].mean()), vs_random=effects,
+                             posthoc_trained_hidden_minus=contrasts)
         print(name, {key: round(x["mean"], 4) for key, x in effects.items()})
     save(out / "opportunity.json", summary)
     return summary

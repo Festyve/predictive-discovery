@@ -21,7 +21,7 @@ When a language model is likely to make a factual mistake, should a search algor
 We trained predictors of answer-key mismatches using only pre-answer activations and tested their ability to select branches of a heuristic search.
 In a two-model pilot, the predictors ranked mismatches with AUROCs of 0.869 and 0.822, yet selecting high-risk branches changed solution quality by $-0.007$ points on a 100-point scale compared with random selection (paired 95\% interval $[-0.53,0.51]$).
 We separate the available improvement in a search space from the ability to identify it, and derive a bound on how much a model can add over random substitutions at the same position.
-These experiments concern two simulated scheduling and packing problems and do not establish a general relationship between factuality and creativity.
+A 7B replication improved factual discrimination to 0.922, but the search effect was $-0.576$ points with interval $[-1.330,0.181]$. The results distinguish error prediction from the value of exploring a branch in two simulated tasks.
 \end{abstract}
 
 \section{Introduction}
@@ -47,9 +47,9 @@ Program search and evolutionary heuristic design provide stronger discovery sett
 
 \section{From errors to branch choices}
 \subsection{Factual prediction}
-The pilot used SmolLM2-360M-Instruct at 6-bit precision and Qwen2.5-0.5B-Instruct at 4-bit precision in MLX. For each model, we used the same 300 questions in each of six relations from PopQA \citep{mallen2023}. We used an internal split of 1,200 training and 600 evaluation questions with disjoint subject IDs and normalized subject names. Half of each relation consisted of its most popular eligible subjects. The remainder was sampled from other eligible subjects. These numbers are internal estimates on a subset of the dataset.
+The pilot used SmolLM2-360M-Instruct at 6-bit precision and Qwen2.5-0.5B-Instruct at 4-bit precision in MLX. For a same-family replication we ran Qwen2.5-7B-Instruct at 4-bit precision with a separate output projection. All models used their released weights without fine-tuning. For each model, we used the same 300 questions in each of six relations from PopQA \citep{mallen2023}. We used an internal split of 1,200 training and 600 evaluation questions with disjoint subject IDs and normalized subject names. Half of each relation consisted of its most popular eligible subjects. The remainder was sampled from other eligible subjects. These numbers are internal estimates on a subset of the dataset.
 
-The model greedily produced up to 12 tokens. A hit required a normalized whole alias to occur in that string. This procedure treats omissions as errors and can credit a negated answer. One question about the capital of Georgia illustrates the ambiguity. The key expected Atlanta, while the model answered Tbilisi. An answer-key miss need not be a fabricated fact.
+The model greedily produced up to 12 tokens. A hit required a normalized whole alias to occur in that string. We standardized case and punctuation and removed non-ASCII characters after Unicode decomposition. This procedure treats omissions as errors and can credit a negated answer. One question about the capital of Georgia illustrates the ambiguity. The key expected Atlanta, while the model answered Tbilisi. An answer-key miss need not be a fabricated fact.
 
 For a prompt, let $h$ denote the residual vector at its final token after three quarters of the transformer layers. Normalize it to unit length, subtract the training mean, then divide by the training root mean squared distance from that mean to form $z$. We fit ridge regression to the binary miss label $y$ with penalty 1 and intercept $\bar{y}$. The resulting score $r(z)$ serves as a ranking statistic. No proposal quality enters this fit. We compare it with uncertainty in the first-token distribution and the empirical training miss rate of each relation.
 
@@ -106,12 +106,28 @@ Model & Risk & Rand & H & Gram & Fixed\\
 \end{tabular}
 \end{table}
 
-Across both pilot models, increasing temperature to 1.5 scored 63.110. Adding the training error-minus-correct mean activation difference during generation scored 63.048. Both use the same validation budget. The steering intervention adapts the directional idea and does not reproduce a prior implementation. Permuting training labels within relation led to a score of 62.881.
+Table~\ref{tab:search} puts the branch selectors alongside uniform legal generation and a hand rule. Across both pilot models, increasing temperature to 1.5 scored 63.110. Adding the training error-minus-correct mean activation difference during generation scored 63.048. Both use the same validation budget. The steering intervention adapts the directional idea and does not reproduce a prior implementation. Permuting training labels within relation led to a score of 62.881.
+
+\subsection{Scaling within one model family}
+We locked the 7B protocol after seeing the pilot. It uses the same subject IDs, prompts and problem distributions as the smaller Qwen model. We extracted layer 21 of 28 and shared the random draws used by the smaller Qwen model. A new probe was fit to the larger model's own errors. Its held-out AUROC was 0.922, with a 95\% interval of $[0.900,0.941]$ from 2,000 stratified bootstrap samples. The corresponding entropy AUROC was 0.865. The difference had interval $[0.031,0.084]$. These values describe discrimination of each model's own mistakes. The positive class changes with the model.
+
+The 7B risk policy gained 0.424 points on scheduling and lost 1.575 points on packing relative to a random subset. The average difference was $-0.576$ points, with a paired interval of $[-1.330,0.181]$. Relative to first-token entropy it was $-0.907$ points, with interval $[-1.891,0.082]$. Neither the direction across tasks nor the average gain met the decision rule. These results leave a modest positive average effect possible. The two domain contrasts are descriptive.
+
+In packing, even the best test score among all 36 standard proposals averaged 40.70, below the fixed rule at 43.17. No allocation of this particular proposal bank can remove that average shortfall. In scheduling the corresponding scores were 89.17 and 88.15. A better generator and a better selector solve different problems.
 
 \subsection{Was a better choice possible?}
 In an exploratory internal split we used settings 0--15 of each task to train a selector and 16--31 to evaluate it. For branch $b$, its training target was the mean validation score of the winner over subsets containing $b$, minus the overall mean validation winner score. A ridge model used centered pre-answer states. It had access to 1,152 historical proposal evaluations per model, a substantial additional cost.
 
 On that split of the original two-model pilot, the best subset chosen in hindsight would gain 2.13 points over random. Evaluating all 36 proposals on validation gained 2.10 at four times the evaluation budget. The downstream predictor gained 0.37 points with interval $[-0.17,0.92]$. The frozen factual predictor lost 0.31 points. The subset result shows available variation. Its use of test outcomes prevents deployment.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{opportunity.pdf}
+\caption{Exploratory 7B study on the same 32 evaluation settings for every row. Gains are relative to uniform selection. Learned policies use the same historical validation targets and different inputs. Error bars are paired 95\% intervals.}
+\label{fig:opp}
+\end{figure}
+
+On the corresponding 32 settings for Qwen 7B (Figure~\ref{fig:opp}), the outcome-trained selector gained 1.50 points over random, with interval $[0.64,2.33]$. A selector trained on just the parent symbols gained 1.10 points. The difference between them was 0.40 with interval $[-0.02,0.89]$. Relative to entropy the outcome-trained selector gained 0.72 with interval $[-0.59,2.05]$. We added the latter two contrasts after viewing the results. The observed improvement over random motivates a new study of predicting search value. The evidence does not isolate an advantage of model activations over simpler alternatives.
 
 \section{What can a copying error add?}
 \subsection{Observed departures}
@@ -141,9 +157,7 @@ We selected a stronger incumbent from six rules per task on 128 independent inst
 \toprule
 Task & Any & Best & Bound\\
 \midrule
-Scheduling & 8/32 & 0.025 & 0.020\\
-Packing & 14/32 & 0.088 & 0.102\\
-Pooled & 22/64 & 0.056 & 0.061\\
+\input{bounds.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -153,13 +167,13 @@ Table~\ref{tab:bounds} exposes a different failure mode from the original branch
 \section{Limitations and next test}
 The two comparisons separate two reasons a decision rule can fail. A selector may miss good opportunities, or its search space may rarely contain them. To distinguish these explanations on harder tasks, first measure the attainable gain using a separate development bank. Then freeze the candidate family, controller and budget before evaluating new problem families. Compare risk with ordinary uncertainty, outcome-trained selectors, direct improvement prompts and competitive evolutionary search. Match inference and evaluation costs separately.
 
-These studies used quantized models, simulated instances, and a short arithmetic grammar. A copy violation can reflect decoding noise. The original settings recur in the scale comparison. The validation-selected solutions have no claim to global optimality. We have no independent human creativity ratings, independent replication, or evidence that the results generalize to open-ended scientific work.
+These studies used quantized models, simulated instances, and a short arithmetic grammar. A copy violation can reflect decoding noise. The original settings recur in the scale comparison. Quantization, model-specific instructions and label quality may affect transfer. The validation-selected solutions have no claim to global optimality. We have no independent human creativity ratings, independent replication, or evidence that the results generalize to open-ended scientific work.
 
 \section*{Impact Statement}
 Treating an unsupported statement as an established fact can propagate misinformation. Our experiments use isolated arithmetic proposals and explicit objective checks. A creative system should maintain the distinction between a candidate to be tested and a supported statement. Our findings give no reason to increase factual errors in user-facing answers.
 
 \section*{AI Disclosure Statement}
-ChatGPT and Codex assisted with literature exploration, design, code generation, experimental execution, statistical analysis, interpretation, drafting and typesetting. The local language models supplied the experimental activations and outputs described in the methods. Software checks used additional code written by the same assistant. Independent author verification and external replication remain outstanding in this research draft.
+ChatGPT and Codex assisted with literature exploration, design, code generation, experimental execution, statistical analysis, interpretation, drafting and typesetting. The local language models supplied the experimental activations and outputs described in the methods. The assistant checked model logits against library calls, recomputed scores with a separate scalar interpreter, compared validation decisions, and replayed summary tables from stored outputs. The assistant wrote both the production and checking code. Independent author verification and external replication remain outstanding in this research draft.
 
 \bibliography{references}
 \bibliographystyle{icml2027}

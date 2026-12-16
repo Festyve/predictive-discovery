@@ -58,4 +58,4 @@ python3.11 -m venv .analysis
 make PYTHON=.analysis/bin/python paper
 ```
 
-The build uses the preprint option and a descriptive anonymous byline. It draws the comparison chart and fills the QA and policy tables from the summaries. Narrative text and the ceiling table must be reviewed when results change. Inspect the final PDF before sharing. Use the submission setting and the latest official template only when the paper is actually ready to submit. Never distribute an identifying repository link in an anonymous submission.
+The build uses the preprint option and a descriptive anonymous byline. It draws the comparison chart and fills the measurement tables from the summaries. Narrative text must be reviewed when results change. Inspect the final PDF before sharing. Use the submission setting and the latest official template only when the paper is actually ready to submit. Never distribute an identifying repository link in an anonymous submission.

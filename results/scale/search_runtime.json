@@ -1,0 +1,15 @@
+{
+  "seconds": 1010.8214284577407,
+  "peak_bytes": 5198149184,
+  "audit": {
+    "schedule": {
+      "prefix_cosine": 0.9999977032882177,
+      "max_logit_difference": 0.015625
+    },
+    "pack": {
+      "prefix_cosine": 0.9999921163660818,
+      "max_logit_difference": 0.015625
+    }
+  },
+  "model_proposals": 6912
+}

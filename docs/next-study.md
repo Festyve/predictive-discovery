@@ -63,6 +63,8 @@ For the original paired pilot, the normal approximation at two-sided alpha 0.05 
 | 0.50 point | 100 | 174 |
 | 0.25 point | 397 | 695 |
 
+The 7B variance was higher. The same approximation for a one-point effect gives 54 settings per task versus random and 88 versus entropy. The [sensitivity table](../results/planning.json) includes all three effect sizes.
+
 For two equal-sized domains the variance of the mean difference is (variance A + variance B) / (4n). Multiply by the squared sum of the relevant normal quantiles and divide by the squared target effect. These are per-comparison approximations. They do not guarantee joint success or justify treating additional instances, model calls, prompts or seeds as new settings. For a new benchmark, measure pilot variance again and simulate the entire selection and testing procedure, including repeated seeds and any multiplicity adjustment.
 
 ## 5. Decide what the paper says

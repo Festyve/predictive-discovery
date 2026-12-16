@@ -79,6 +79,20 @@ def render():
               "The primary statistic is the predeclared high-risk comparison. Additional policies and diagnostics are exploratory. "
               "The conditionally generated formulas describe a narrow, simulated search task. No human creativity score, general hallucination rate or claim of a new algorithm follows from them.",
               "", "[Reproduction instructions](../docs/reproduction.md) · [Prospective study plan](../docs/next-study.md)"]
+    if (EDITS / "summary.json").exists():
+        stats = read(EDITS / "summary.json")
+        pos = lines.index("## Reading the evidence")
+        extra = ["### Model probability under exactly one change", "",
+                 "One is the average unconditional probability of exactly one edit under a copy prompt. Other columns are conditional gains with the incumbent as fallback. The interval compares model replacements with uniform replacements at the same positions.",
+                 "", "| Model | One | Copy | Matched | Deliberate | Copy minus matched [95% interval] |",
+                 "| --- | ---: | ---: | ---: | ---: | ---: |"]
+        for model in [*stats["models"], "pooled"]:
+            d = stats["estimates"][model + "_all"]
+            a = d["mean"]
+            extra.append(f"| {names.get(model, 'All three models')} | {a['prob_one']:.3%} | {a['copy']:+.5f} | "
+                         f"{a['matched']:+.5f} | {a['deliberate']:+.5f} | {interval(d['paired']['replacement'])} |")
+        extra += ["", "These expectations enumerate all 25 one-symbol alternatives for each prompt under the constrained grammar. The primary model average weights models equally within settings. The unconditioned contribution from one-symbol errors can be much smaller. [All contrasts](edits/summary.json) include both the original and the fresh test banks.", ""]
+        lines[pos:pos] = extra
     return "\n".join(lines) + "\n"
 
 

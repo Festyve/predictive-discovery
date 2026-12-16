@@ -14,6 +14,10 @@ The experiment uses inference and a small CPU ridge regression. It does not upda
 
 The Mac scripts use MLX. The [PyTorch reference implementation](portable.md) has passed CPU tests on tiny weights. Full NVIDIA validation is pending. To validate the port, request [hidden states](https://huggingface.co/docs/transformers/en/main_classes/output), check that hidden-state index zero corresponds to the input embedding, extract the same pre-answer layer, and compare constrained logits against the reference. Keep the pinned prompt, seeds, masks and candidate order. Compare a reference overlap sample in 4-bit and BF16. Store only the evaluated layer and scalar diagnostics. Report the port separately whenever arithmetic or tokenization changes.
 
+### Local resource measurements
+
+The completed 7B QA loop used 66,563 prompt tokens and 21,600 decoded tokens in 1,503.3 seconds. The primary search loop sampled 6,912 model proposals, including temperature and steering controls, in 1,010.8 seconds. Together they took about 41.9 minutes of loop time. The largest MLX peak allocation reported across those runs was 5.20 GB, excluding other system memory. These measurements omit downloading, startup, the stopped first attempt and analysis. Some small-model checks overlapped with the run. They are observations on one Mac under load, unsuitable for extrapolating NVIDIA throughput.
+
 ## When a rental would answer a question
 
 1. **Precision.** Compare [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) in BF16 with 4-bit on fixed prompts. This tests whether quantization changes either the error ranking or the downstream decision. Weight memory alone is roughly 15 GB in BF16. Budget extra for attention, scratch, logits and framework overhead.
