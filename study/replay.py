@@ -86,6 +86,21 @@ def run():
                              else utility_diagnostics.analyze_hints)
                     audit(source, tmp / "utility")
                     check(source, tmp / "utility", diagnostics)
+        source = ROOT / "results" / "stress"
+        if (source/"reader_transfer.json").exists():
+            from .stress_hints import run as reader_run
+            reader_run(source, tmp/"stress")
+            check(source, tmp/"stress", "reader_transfer.json")
+        if (source/"exact_summary.json").exists():
+            import numpy as np
+            from .stress_analysis import analyze
+            from .stress_bank import build
+            build(tmp/"stress")
+            np.testing.assert_allclose(np.load(source/"bank.npy",allow_pickle=False),
+                                       np.load(tmp/"stress"/"bank.npy",allow_pickle=False),
+                                       atol=1e-8, rtol=1e-8)
+            analyze(source,tmp/"stress")
+            check(source,tmp/"stress","exact_summary.json")
 
 
 if __name__ == "__main__":

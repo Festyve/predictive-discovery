@@ -41,3 +41,18 @@ utility-inference:
 	$(PYTHON) -m study.utility_generate $(MODELS) $(RUN)/utility reader
 	$(PYTHON) -m study.utility_search --source $(RUN)/utility --out $(RUN)/utility
 	$(PYTHON) -m study.utility_hints --source $(RUN)/utility --out $(RUN)/utility
+
+.PHONY: stress stress-inference
+stress:
+	$(PYTHON) -m study.stress_hints --out $(RUN)/stress
+	$(PYTHON) -m study.stress_analysis --out $(RUN)/stress
+
+stress-inference:
+	$(PYTHON) -m study.stress_assets $(MODELS)
+	$(PYTHON) -m study.stress_bank $(RUN)/stress
+	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress llama32 reader
+	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress gemma3 reader
+	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress llama32 exact
+	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress gemma3 exact
+	$(PYTHON) -m study.stress_hints --source $(RUN)/stress --out $(RUN)/stress
+	$(PYTHON) -m study.stress_analysis --source $(RUN)/stress --out $(RUN)/stress

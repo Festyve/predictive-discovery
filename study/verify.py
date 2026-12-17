@@ -77,3 +77,9 @@ if __name__ == "__main__":
     if (ROOT / "results/utility/hint_summary.json").exists():
         from .verify_utility import audit_hints
         audit_hints()
+    if (ROOT / "results/stress/reader_transfer.json").exists():
+        from .verify_stress import check_readers
+        check_readers()
+    if (ROOT / "results/stress/exact_summary.json").exists():
+        from .verify_stress import check_exact
+        check_exact()
