@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = "replication"
-SUPPORT_DOCS = {"utility-protocol.md", "utility-results.md", "utility-reproduction.md",
+SUPPORT_DOCS = {"utility-protocol.md", "utility-diagnostics.md", "utility-results.md", "utility-reproduction.md",
                 "scale-protocol.md", "edit-protocol.md", "opportunity-protocol.md",
                 "reproduction.md", "portable.md", "next-study.md", "review.md", "compute.md"}
 SUFFIXES = {".py", ".csv", ".json", ".jsonl", ".npy", ".md", ".txt", ".tex", ".bib"}

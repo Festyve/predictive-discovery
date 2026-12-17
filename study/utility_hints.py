@@ -7,7 +7,7 @@ import numpy as np
 from .core import SCALE, common, evaluate, save
 from .utility_data import DRAFTERS, HERE, controls, draft_records
 from .utility_model import forecasts
-from .utility_stats import compare, interval, ratio_ci, resamples
+from .utility_stats import compare, ratio_ci, resamples
 
 METHODS = ("useful", "cheap", "entropy", "error", "product", "shuffled")
 

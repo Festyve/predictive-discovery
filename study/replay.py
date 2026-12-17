@@ -79,6 +79,13 @@ def run():
                 run_part = utility_search if part == "copy" else utility_hints
                 run_part.analyze(source, tmp / "utility")
                 check(source, tmp / "utility", name)
+                diagnostics = part + "_diagnostics.json"
+                if (source / diagnostics).exists():
+                    from . import utility_diagnostics
+                    audit = (utility_diagnostics.analyze_copy if part == "copy"
+                             else utility_diagnostics.analyze_hints)
+                    audit(source, tmp / "utility")
+                    check(source, tmp / "utility", diagnostics)
 
 
 if __name__ == "__main__":

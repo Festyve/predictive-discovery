@@ -2,6 +2,8 @@
 
 Run commands at the root of the repository. Python 3.11 and NumPy 2.4.6 were used for the numerical replay.
 
+See the [direct usefulness experiment guide](utility-reproduction.md) to run only the conditional prediction studies or apply a saved classifier.
+
 ## CPU replay
 
 ```sh
