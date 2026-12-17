@@ -12,12 +12,33 @@ from .utility_hints import labels
 from .utility_stats import compare, resamples, ratio_ci
 
 
-def align(source, reader):
+def recenter(incoming):
+    """Subtract no-draft logit means learned from the other half, blind to keys."""
+    seen = {g:0 for g in common.REL}
+    folds = []
+    for r in incoming:
+        seen[r["rel"]] += 1
+        folds.append(seen[r["rel"]]%2)
+    folds = np.array(folds)
+    raw = np.array([r["logits"]["none"] for r in incoming])
+    offsets = [raw[folds!=j].mean(0) for j in (0,1)]
+    result = []
+    for fold,r in zip(folds,incoming):
+        values = {k:(np.array(v)-offsets[fold]).tolist() for k,v in r["logits"].items()}
+        result.append(dict(r,logits=values,picks={k:int(np.argmax(v)) for k,v in values.items()}))
+    return result
+
+
+def align(source, reader, adjust=False):
     with (OLD/"hint_test.csv").open(newline="") as f:
         original = {(r["model"],r["id"]):r for r in csv.DictReader(f)}
     previous = [r for r in common.read_jsonl(OLD/"reader.jsonl") if r["split"]=="test"]
     incoming = previous if reader=="qwen" else common.read_jsonl(source/(reader+"_reader.jsonl"))
     assert len(previous)==len(incoming)==600
+    if adjust:
+        incoming = recenter(incoming)
+    position = {k:np.bincount([r["picks"][k] for r in incoming],minlength=4).tolist()
+                for k in incoming[0]["picks"]}
     result = {}
     for m in DRAFTERS:
         result[m] = []
@@ -31,7 +52,7 @@ def align(source, reader):
                 block=int(old["block"]),useful=float(old["useful"]),cheap=float(old["cheap"]),
                 entropy=float(old["entropy"]),flag=int(old["useful_flag"]),**lab))
         assert sum(r["flag"] for r in result[m])==150
-    return result
+    return result,position
 
 
 def assess(table,boot):
@@ -63,9 +84,11 @@ def run(source,out,readers=("qwen",*MODELS)):
     rows,summary = [],{}
     boot=resamples(common.REL,100,853002)
     for reader in readers:
-        table = align(source,reader)
+        table,pos = align(source,reader)
         rows.extend(sum(table.values(),[]))
-        summary[reader]=assess(table,boot)
+        summary[reader]=dict(assess(table,boot),positions=pos)
+        adjusted,adjpos=align(source,reader,True)
+        summary[reader]["recentered"]=dict(assess(adjusted,boot),positions=adjpos)
         a = summary[reader]["effects"]["both"]
         print(reader,summary[reader]["macro"]["useful"],{k:a[k] for k in
               ("corrected","spoiled","shared","vs_none","vs_sham","fixed_quarter_minus_uniform")},flush=True)
