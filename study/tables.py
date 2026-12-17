@@ -95,6 +95,24 @@ def render():
                          f"{a['matched']:+.5f} | {a['deliberate']:+.5f} | {contrast} |")
         extra += ["", "These expectations enumerate all 25 one-symbol alternatives for each prompt under the constrained grammar. The primary model average weights models equally within settings. The unconditioned contribution from one-symbol errors can be much smaller. [All contrasts](edits/summary.json) include both the original and the fresh test banks.", ""]
         lines[pos:pos] = extra
+    utility = ROOT / "results" / "utility"
+    if all((utility / (s + "_summary.json")).exists() for s in ("copy", "hint")):
+        block = ["## Direct usefulness follow-up", "",
+                 "The new predictors are trained on conditional benefit among mistakes. "
+                 "The primary AUROC averages within each evaluable model and task or relation.", "",
+                 "| Study | Helpful / errors | Macro AUROC [95% interval] | Valid resamples |",
+                 "| --- | ---: | ---: | ---: |"]
+        for study, label in (("copy","Source errors"), ("hint","Answer-key misses")):
+            record = read(utility / (study + "_summary.json"))
+            point = record["discrimination"]["macro"]["useful"]
+            n = sum(m["test"]["errors"] for m in record["counts"].values())
+            key = "useful" if study == "copy" else "positive"
+            k = sum(m["test"][key] for m in record["counts"].values())
+            block.append(f"| {label} | {k} / {n:,} | {point['mean']:.3f} "
+                         f"[{point['low']:.3f}, {point['high']:.3f}] | {point['valid']:,} / 10,000 |")
+        block += ["", "[Results, uncertainty and conditional controls](../docs/utility-results.md) · "
+                  "[Application guide](../docs/utility-reproduction.md)", ""]
+        lines[2:2] = block
     return "\n".join(lines) + "\n"
 
 

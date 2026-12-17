@@ -1,5 +1,16 @@
 # Evidence ledger
 
+## Direct usefulness follow-up
+
+The new predictors are trained on conditional benefit among mistakes. The primary AUROC averages within each evaluable model and task or relation.
+
+| Study | Helpful / errors | Macro AUROC [95% interval] | Valid resamples |
+| --- | ---: | ---: | ---: |
+| Source errors | 87 / 3,859 | 0.385 [0.293, 0.446] | 8,535 / 10,000 |
+| Answer-key misses | 89 / 778 | 0.524 [0.454, 0.592] | 9,436 / 10,000 |
+
+[Results, uncertainty and conditional controls](../docs/utility-results.md) · [Application guide](../docs/utility-reproduction.md)
+
 These tables distinguish the original paired pilot from the later same-family replication. All quality scores are on a 0–100 scale. Task averages use equal weights. Intervals are paired 95% bootstrap intervals conditional on the fitted model and observed proposal bank.
 
 ## Before the answer

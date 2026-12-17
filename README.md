@@ -6,7 +6,15 @@ A research project on predicting language model errors and testing when they can
 
 [Research chronology](docs/history.md) records the original timestamps and the retrospective calendar split.
 
-## Main result
+## Direct usefulness prediction · December 16
+
+**Decision — hold the ICML submission.** We trained separate classifiers for the chance of a useful outcome given an error. In 128 new held-out settings, 87 of 3,859 copying errors improved the rule, and 86 improvements held up on additional cases. Within tasks the predictors scored 0.385 macro AUROC. The budgeted gain over uniform prompt choice was +0.008 points [−0.045, +0.070]. Random single-symbol edits were stronger.
+
+In a separate PopQA hint study, 89 of 778 missed aliases corrected a reader and 72 spoiled its answer. Another subject’s draft produced 60 of the same corrections. Pre-answer usefulness prediction scored 0.524 macro AUROC [0.454, 0.592]. These outcomes concern controlled source deviations and answer-key misses. The earlier research draft predates this follow-up.
+
+[Findings and assessment](docs/utility-results.md) · [Plan](docs/utility-protocol.md) · [Reproduction and saved models](docs/utility-reproduction.md) · [Raw evidence](results/utility)
+
+## Original result
 
 The 7B model improved the factual ranking measure, while the search result fell short of the [decision rule](docs/scale-protocol.md). This project is exploratory and unsuitable for a positive claim about using hallucinations for discovery.
 
