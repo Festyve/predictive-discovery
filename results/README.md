@@ -1,5 +1,17 @@
 # Evidence ledger
 
+## Opportunity and reader transfer
+
+The two new families share 256 test settings in four tasks. Gains use one proposal and a validation check. The 95% intervals resample settings within task and source tier.
+
+| Model | Matched AUROC | Prompt-only AUROC | Selector vs uniform | Selector vs deliberate |
+| --- | ---: | ---: | ---: | ---: |
+| Llama 3.2 1B | 0.591 | 0.622 | +0.050 [-0.035, +0.130] | -0.970 [-1.185, -0.763] |
+| Gemma 3 1B | 0.756 | 0.755 | +0.139 [+0.039, +0.239] | -1.533 [-1.805, -1.268] |
+| Mean | 0.674 | 0.689 | +0.094 [+0.023, +0.159] | -1.252 [-1.448, -1.059] |
+
+[Assessment, controls and prior work](../docs/stress-results.md) · [Reproduction](../docs/stress-reproduction.md) · [All records](stress)
+
 ## Direct usefulness follow-up
 
 The new predictors are trained on conditional benefit among mistakes. The primary AUROC averages within each evaluable model and task or relation.

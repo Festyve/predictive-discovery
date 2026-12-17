@@ -113,6 +113,24 @@ def render():
         block += ["", "[Results, uncertainty and conditional controls](../docs/utility-results.md) · "
                   "[Application guide](../docs/utility-reproduction.md)", ""]
         lines[2:2] = block
+    stress = ROOT / "results" / "stress" / "exact_summary.json"
+    if stress.exists():
+        study = read(stress)
+        block = ["## Opportunity and reader transfer", "",
+                 "The two new families share 256 test settings in four tasks. Gains use one proposal and a validation check. "
+                 "The 95% intervals resample settings within task and source tier.", "",
+                 "| Model | Matched AUROC | Prompt-only AUROC | Selector vs uniform | Selector vs deliberate |",
+                 "| --- | ---: | ---: | ---: | ---: |"]
+        for key,label in (("llama32","Llama 3.2 1B"),("gemma3","Gemma 3 1B"),("combined","Mean")):
+            ranks=study[key]["ranks"]
+            cols=[label]+[f"{ranks[n]['matched']['mean']:.3f}" for n in ("usefulness","prompt")]
+            for name in ("uniform","improve"):
+                point=study[key]["policies"]["usefulness_minus_"+name]
+                cols.append("{mean:+.3f} [{low:+.3f}, {high:+.3f}]".format(**point))
+            block.append("| "+" | ".join(cols)+" |")
+        block += ["", "[Assessment, controls and prior work](../docs/stress-results.md) · "
+                  "[Reproduction](../docs/stress-reproduction.md) · [All records](stress)", ""]
+        lines[2:2] = block
     return "\n".join(lines) + "\n"
 
 
