@@ -106,7 +106,7 @@ def main():
     p.add_argument("models",type=Path)
     p.add_argument("out",type=Path)
     p.add_argument("name",choices=["llama32","gemma3"])
-    p.add_argument("study",choices=["reader","exact"])
+    p.add_argument("study",choices=["reader","exact","reverse"])
     p.add_argument("--smoke",action="store_true")
     a = p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
@@ -119,7 +119,7 @@ def main():
         data=reader(model,tok,a.models,a.name,a.out,a.smoke)
     else:
         from .stress_tree import run
-        data=run(model,tok,a.name,a.out,a.smoke)
+        data=run(model,tok,a.name,a.out,a.smoke,a.study)
     data.update(seconds=time.monotonic()-tic,peak_bytes=mx.get_peak_memory(),smoke=a.smoke)
     save(a.out/(stem+"_runtime.json"),data)
     print(stem, data, flush=True)

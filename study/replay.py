@@ -108,6 +108,10 @@ def run():
                                            np.load(tmp/"stress"/"repeat_payoff.npy",allow_pickle=False),
                                            atol=1e-8,rtol=1e-8)
                 check(source,tmp/"stress","switch_summary.json")
+                if (source/"menu_summary.json").exists():
+                    from .stress_menu import run as menu
+                    menu(source,tmp/"stress")
+                    check(source,tmp/"stress","menu_summary.json")
 
 
 if __name__ == "__main__":

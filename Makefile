@@ -47,6 +47,7 @@ stress:
 	$(PYTHON) -m study.stress_hints --out $(RUN)/stress
 	$(PYTHON) -m study.stress_analysis --out $(RUN)/stress
 	$(PYTHON) -m study.stress_switch --out $(RUN)/stress
+	$(PYTHON) -m study.stress_menu --out $(RUN)/stress
 
 stress-inference:
 	$(PYTHON) -m study.stress_assets $(MODELS)
@@ -55,6 +56,9 @@ stress-inference:
 	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress gemma3 reader
 	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress llama32 exact
 	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress gemma3 exact
+	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress llama32 reverse
+	$(PYTHON) -m study.stress_run $(MODELS) $(RUN)/stress gemma3 reverse
 	$(PYTHON) -m study.stress_hints --source $(RUN)/stress --out $(RUN)/stress
 	$(PYTHON) -m study.stress_analysis --source $(RUN)/stress --out $(RUN)/stress
 	$(PYTHON) -m study.stress_switch --source $(RUN)/stress --out $(RUN)/stress
+	$(PYTHON) -m study.stress_menu --source $(RUN)/stress --out $(RUN)/stress

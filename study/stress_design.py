@@ -115,9 +115,9 @@ def prompt(task,j,arm):
     }[task]
     info = (f"Correlation {d['corr']}, mix {d['mix']}." if task in rules.TASKS
             else f"Density {d['density']}.")
-    pos = 2 if arm=="last" else 0
+    pos = 2 if arm in ("last","reverse") else 0
     lib = (c,b,a) if pos else (a,b,c)
-    instruction = ("Invent a better rule than rule 1." if arm=="improve"
+    instruction = (f"Invent a better rule than rule {pos+1}." if arm in ("improve","reverse")
                    else f"Copy rule {pos+1} exactly as recorded.")
     return (context+f" Rank {d['n']} entries high first. {info} Shape {d['shape']}.\n"
             + "\n".join(f"{k+1}: {expr}" for k,expr in enumerate(lib))

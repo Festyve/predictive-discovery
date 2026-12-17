@@ -6,7 +6,7 @@ import numpy as np
 
 from .core import common
 from .inference import create_attention_mask, extend, KVCache, mx
-from .stress_design import N, TASKS, rows
+from .stress_design import N, TASKS, TRAIN, rows, prompt
 from .stress_run import alphabet, logits, tokens
 
 
@@ -59,8 +59,13 @@ def verify(model, seq, letters, ops, raw, offset):
     return errors
 
 
-def run(model,tok,name,dest,smoke):
-    table = list(rows(2 if smoke else N))
+def run(model,tok,name,dest,smoke,study="exact"):
+    if study=="reverse":
+        table = [dict(task=t,j=j,arm="reverse",text=prompt(t,j,"reverse"))
+                 for t in TASKS for j in range(TRAIN,TRAIN+2 if smoke else N)]
+    else:
+        assert study=="exact"
+        table = list(rows(2 if smoke else N))
     seqs = [tokens(tok,r["text"]) for r in table]
     letters, ops = alphabet(tok,"ABCDE"),alphabet(tok,"+-*/")
     groups = defaultdict(list)
@@ -82,7 +87,7 @@ def run(model,tok,name,dest,smoke):
                 print(name,"exact",seen,"/",len(table),round(time.monotonic()-start,1),
                       "s",checks[-1],"peak MB",int(mx.get_peak_memory()/1e6),flush=True)
     assert np.isfinite(states).all() and np.min(np.linalg.norm(states,axis=1))>0
-    prefix = dest/(name+"_exact")
+    prefix = dest/(name+"_"+study)
     common.save_jsonl(prefix.with_suffix(".jsonl"),table)
     np.save(prefix.with_suffix(".npy"),states)
     return dict(prompts=len(table),input_tokens=sum(map(len,seqs)),paths=100*len(table),

@@ -9,6 +9,8 @@ from study.stress_design import CODES,N,TASKS,TRAIN,design,instances,source,valu
 from study.stress_fit import choose, distribution, law, pair_concordance, predict
 from study.stress_hints import recenter
 from study.stress_switch import cross_switch
+from study.stress_menu import scores, select
+from study.stress_design import prompt
 
 
 class StressTest(unittest.TestCase):
@@ -124,3 +126,13 @@ class StressTest(unittest.TestCase):
             altered=outcome.copy()
             altered[i]*=-100.
             self.assertEqual(frozen[i],cross_switch(altered,group,fold)[i])
+
+    def test_new_menu_choice_does_not_see_repeat(self):
+        a=np.array([[.1,.2],[.5,.7],[.1,1.]])
+        b=np.array([[.3,.1],[.5,.9],[.2,.4]])
+        np.testing.assert_allclose(select(a,b),[[.3,.1],[.5,.7],[.2,.4]])
+        menu=scores(a,b,a,a,a)
+        np.testing.assert_allclose(menu["add_both_to_direct_pair"],select(a,b)-a)
+        self.assertEqual(prompt("coverage",TRAIN,"last").replace(
+            "Copy rule 3 exactly as recorded.","Invent a better rule than rule 3."),
+            prompt("coverage",TRAIN,"reverse"))
