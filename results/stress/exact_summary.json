@@ -1,0 +1,3144 @@
+{
+  "llama32": {
+    "support": {
+      "all": {
+        "prompts": 512,
+        "error": 0.917282577263457,
+        "useful_mass": 0.29544952942648967,
+        "useful_given_error": 0.32209216303650806,
+        "effective_error_prompts": 497.34021781434603,
+        "useful_positive_prompts": 504,
+        "mean_opportunity": 0.2877998737373737,
+        "auc": {
+          "usefulness": 0.6880648638551208,
+          "risk": 0.5184098635328975,
+          "product": 0.6866639457163753,
+          "entropy": 0.5496185820254852,
+          "prompt": 0.6979769105177313,
+          "task": 0.6456991931562501,
+          "tier": 0.7750587882874597,
+          "development": 0.7033374328916153,
+          "old_tasks": 0.6390499897925759,
+          "template": 0.6582467305952191
+        }
+      },
+      "schedule": {
+        "prompts": 128,
+        "error": 0.9304166800931805,
+        "useful_mass": 0.3452300559560062,
+        "useful_given_error": 0.3710488680420386,
+        "effective_error_prompts": 125.25160946963113,
+        "useful_positive_prompts": 128,
+        "mean_opportunity": 0.27919823232323226,
+        "auc": {
+          "usefulness": 0.5925107411699349,
+          "risk": 0.47578785441627625,
+          "product": 0.5835482275870333,
+          "entropy": 0.5207504641434756,
+          "prompt": 0.638413013471654,
+          "task": 0.5,
+          "tier": 0.6966958141788054,
+          "development": 0.6816054155583207,
+          "old_tasks": 0.6011533290932161,
+          "template": 0.5542395650034037
+        }
+      },
+      "pack": {
+        "prompts": 128,
+        "error": 0.860331438791663,
+        "useful_mass": 0.10254805592247901,
+        "useful_given_error": 0.11919598807932433,
+        "effective_error_prompts": 121.33924677647957,
+        "useful_positive_prompts": 128,
+        "mean_opportunity": 0.289614898989899,
+        "auc": {
+          "usefulness": 0.6134942531719966,
+          "risk": 0.42645900934896985,
+          "product": 0.5920239263868151,
+          "entropy": 0.5608511210455382,
+          "prompt": 0.60309655723203,
+          "task": 0.5,
+          "tier": 0.7052490458374705,
+          "development": 0.750535520867906,
+          "old_tasks": 0.6322928413488631,
+          "template": 0.5635978923896345
+        }
+      },
+      "coverage": {
+        "prompts": 128,
+        "error": 0.9526259399750727,
+        "useful_mass": 0.31433608523447804,
+        "useful_given_error": 0.3299680095239725,
+        "effective_error_prompts": 126.41225142877957,
+        "useful_positive_prompts": 122,
+        "mean_opportunity": 0.29024621212121215,
+        "auc": {
+          "usefulness": 0.668174973532752,
+          "risk": 0.5489411507928659,
+          "product": 0.6707147995140365,
+          "entropy": 0.5878524002949497,
+          "prompt": 0.6506732006354204,
+          "task": 0.5,
+          "tier": 0.7922186871738789,
+          "development": 0.7990718809357316,
+          "old_tasks": 0.4501875132399491,
+          "template": 0.5356264932529061
+        }
+      },
+      "independent": {
+        "prompts": 128,
+        "error": 0.9257562501939116,
+        "useful_mass": 0.41968392059299553,
+        "useful_given_error": 0.45334170901367105,
+        "effective_error_prompts": 124.59159632534006,
+        "useful_positive_prompts": 126,
+        "mean_opportunity": 0.2921401515151515,
+        "auc": {
+          "usefulness": 0.5871515595627586,
+          "risk": 0.45565814774425867,
+          "product": 0.5822589647164995,
+          "entropy": 0.458802355789721,
+          "prompt": 0.6050195894996431,
+          "task": 0.5,
+          "tier": 0.6677720823367386,
+          "development": 0.6671139626141472,
+          "old_tasks": 0.55739469234005,
+          "template": 0.5479508200169625
+        }
+      },
+      "schedule_median": {
+        "prompts": 64,
+        "error": 0.8909036448297738,
+        "useful_mass": 0.5014052676001554,
+        "useful_given_error": 0.5628052713780957,
+        "effective_error_prompts": 61.655075567983026,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.47821969696969696,
+        "auc": {
+          "usefulness": 0.6303500860329674,
+          "risk": 0.5004474654490987,
+          "product": 0.6316504149435834,
+          "entropy": 0.5953026086019142,
+          "prompt": 0.5838001920242416,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.4229078069022955,
+          "old_tasks": 0.6420656029639812,
+          "template": 0.5916700922973346
+        }
+      },
+      "schedule_strong": {
+        "prompts": 64,
+        "error": 0.9699297153565869,
+        "useful_mass": 0.18905484431185704,
+        "useful_given_error": 0.19491602465478908,
+        "effective_error_prompts": 63.6831102189185,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.08017676767676767,
+        "auc": {
+          "usefulness": 0.5099723688419014,
+          "risk": 0.44541147476423565,
+          "product": 0.5013809272563465,
+          "entropy": 0.42677941518989093,
+          "prompt": 0.5625837268342774,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5193821196689382,
+          "old_tasks": 0.5098333284435358,
+          "template": 0.5470468429926681
+        }
+      },
+      "pack_median": {
+        "prompts": 64,
+        "error": 0.8404797418306932,
+        "useful_mass": 0.174338079327682,
+        "useful_given_error": 0.20742686664635968,
+        "effective_error_prompts": 59.74013284521815,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.48516414141414144,
+        "auc": {
+          "usefulness": 0.6167834356307846,
+          "risk": 0.4237757793447907,
+          "product": 0.5937730917744595,
+          "entropy": 0.5670943263490845,
+          "prompt": 0.6036052462310176,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5867923957981195,
+          "old_tasks": 0.6618556137236167,
+          "template": 0.5647613323027122
+        }
+      },
+      "pack_strong": {
+        "prompts": 64,
+        "error": 0.8801831357526329,
+        "useful_mass": 0.030758032517276004,
+        "useful_given_error": 0.03494503730859967,
+        "effective_error_prompts": 61.606301660648015,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.09406565656565656,
+        "auc": {
+          "usefulness": 0.5674796445211507,
+          "risk": 0.5493219422076258,
+          "product": 0.5910561972691173,
+          "entropy": 0.663906497068047,
+          "prompt": 0.4922173200239752,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.6529920709529939,
+          "old_tasks": 0.559929559740195,
+          "template": 0.599576906576269
+        }
+      },
+      "coverage_median": {
+        "prompts": 64,
+        "error": 0.9789573643872876,
+        "useful_mass": 0.569207440325855,
+        "useful_given_error": 0.58144252347712,
+        "effective_error_prompts": 63.769727136329124,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.49589646464646464,
+        "auc": {
+          "usefulness": 0.5095528038937204,
+          "risk": 0.4987721025328306,
+          "product": 0.5054804586370382,
+          "entropy": 0.5053149119347548,
+          "prompt": 0.5414185345944164,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5158889626656092,
+          "old_tasks": 0.5039843633856366,
+          "template": 0.5354137390137862
+        }
+      },
+      "coverage_strong": {
+        "prompts": 64,
+        "error": 0.9262945155628579,
+        "useful_mass": 0.05946473014310112,
+        "useful_given_error": 0.06419635347507989,
+        "effective_error_prompts": 62.68860374935126,
+        "useful_positive_prompts": 58,
+        "mean_opportunity": 0.08459595959595959,
+        "auc": {
+          "usefulness": 0.49488082663823607,
+          "risk": 0.5133149975310437,
+          "product": 0.4979712010977873,
+          "entropy": 0.5287073297632745,
+          "prompt": 0.501167109017576,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5348079934115042,
+          "old_tasks": 0.4658265455309556,
+          "template": 0.565914540722138
+        }
+      },
+      "independent_median": {
+        "prompts": 64,
+        "error": 0.9152527676913584,
+        "useful_mass": 0.568885817931107,
+        "useful_given_error": 0.6215614287253887,
+        "effective_error_prompts": 62.43840269386025,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.49589646464646464,
+        "auc": {
+          "usefulness": 0.555509165229277,
+          "risk": 0.5308573809661854,
+          "product": 0.569149119800948,
+          "entropy": 0.5329236306170759,
+          "prompt": 0.5584555655130748,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.48398211137479585,
+          "old_tasks": 0.536960455544947,
+          "template": 0.5297769222878566
+        }
+      },
+      "independent_strong": {
+        "prompts": 64,
+        "error": 0.9362597326964648,
+        "useful_mass": 0.2704820232548841,
+        "useful_given_error": 0.28889635408743386,
+        "effective_error_prompts": 62.17574476342901,
+        "useful_positive_prompts": 62,
+        "mean_opportunity": 0.08838383838383838,
+        "auc": {
+          "usefulness": 0.4745718097680686,
+          "risk": 0.4253174522072497,
+          "product": 0.46747520442556817,
+          "entropy": 0.4752680954902884,
+          "prompt": 0.5609867151841826,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5144218706052684,
+          "old_tasks": 0.5390441878722074,
+          "template": 0.58919485383041
+        }
+      }
+    },
+    "tasks": {
+      "schedule": {
+        "matched": {
+          "usefulness": 0.6361255677206044,
+          "risk": 0.3952663618743894,
+          "product": 0.6446848256692282,
+          "entropy": 0.657782581187788,
+          "prompt": 0.6650853242706288,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.6427815510013629,
+          "template": 0.6349784754847805
+        },
+        "informative": 64,
+        "effective_pairs": 52.105015782624264,
+        "gain": {
+          "uniform": 1.7966098521091192,
+          "usefulness": 1.9901804834829302,
+          "product": 2.0136884507354864,
+          "edit": 1.251344365221232,
+          "alternative": 1.601236796335455,
+          "improve": 2.7437001773941905,
+          "best": 2.3231340037854995,
+          "ceiling": 0.5265241516763806,
+          "conditional_ceiling": 0.6811204457398701
+        },
+        "delta": 0.1935706313738112
+      },
+      "pack": {
+        "matched": {
+          "usefulness": 0.6137630925374347,
+          "risk": 0.35622787578605597,
+          "product": 0.5759787036209437,
+          "entropy": 0.5730354212547085,
+          "prompt": 0.6051165962969854,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.6195565103432017,
+          "template": 0.643772124213944
+        },
+        "informative": 64,
+        "effective_pairs": 24.316193747653404,
+        "gain": {
+          "uniform": 0.3734789679494491,
+          "usefulness": 0.34512437009755503,
+          "product": 0.34672954898529607,
+          "edit": 1.3602332615332524,
+          "alternative": 1.51409133655899,
+          "improve": 2.3183211181910335,
+          "best": 0.4983778953765125,
+          "ceiling": 0.1248989274270634,
+          "conditional_ceiling": 0.1772743761223717
+        },
+        "delta": -0.028354597851894113
+      },
+      "coverage": {
+        "matched": {
+          "usefulness": 0.5606332622615687,
+          "risk": 0.43317912183207913,
+          "product": 0.5592834814229882,
+          "entropy": 0.5370854043771762,
+          "prompt": 0.5955938141945264,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.5394633990864196,
+          "template": 0.5857558375142164
+        },
+        "informative": 61,
+        "effective_pairs": 42.75912002529842,
+        "gain": {
+          "uniform": 1.416503396324044,
+          "usefulness": 1.4358394917060784,
+          "product": 1.4358671929465987,
+          "edit": 1.257722850156171,
+          "alternative": 1.1405468871483413,
+          "improve": 1.8069305302896113,
+          "best": 1.6229616814382801,
+          "ceiling": 0.20645828511423567,
+          "conditional_ceiling": 0.20798819844172686
+        },
+        "delta": 0.019336095382034377
+      },
+      "independent": {
+        "matched": {
+          "usefulness": 0.5552344960622594,
+          "risk": 0.4214952718471351,
+          "product": 0.5609689872433311,
+          "entropy": 0.5214437757723177,
+          "prompt": 0.6228649371097832,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.5818508555470109,
+          "template": 0.6268091653311011
+        },
+        "informative": 63,
+        "effective_pairs": 56.5319371750607,
+        "gain": {
+          "uniform": 3.5983469736743654,
+          "usefulness": 3.6135720528101123,
+          "product": 3.763139079915425,
+          "edit": 1.9712972426505768,
+          "alternative": 2.4270390874131342,
+          "improve": 4.395956903572181,
+          "best": 4.039933758069457,
+          "ceiling": 0.44158678439509275,
+          "conditional_ceiling": 0.4061691632559744
+        },
+        "delta": 0.015225079135747235
+      }
+    },
+    "ranks": {
+      "usefulness": {
+        "pooled": {
+          "mean": 0.6880648638551207,
+          "low": 0.6610521352529897,
+          "high": 0.714160455600502,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6153328818593603,
+          "low": 0.5822680539486861,
+          "high": 0.6471664251494975,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5448875175695134,
+          "low": 0.5185018404179277,
+          "high": 0.5745268023702825,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5914391046454668,
+          "low": 0.5485879503979083,
+          "high": 0.631578632134706,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.07273198199576036,
+          "low": 0.047066900930688646,
+          "high": 0.10070366007402047,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.02389377721389352,
+          "low": -0.026621245217177784,
+          "high": 0.07567045541880923,
+          "valid": 10000
+        },
+        "pooled_minus_prompt": {
+          "mean": -0.009912046662610585,
+          "low": -0.03013588362069417,
+          "high": 0.010611251773383814,
+          "valid": 10000
+        },
+        "within_task_minus_prompt": {
+          "mean": -0.008967708350326453,
+          "low": -0.0446285696695858,
+          "high": 0.028246637870134438,
+          "valid": 10000
+        },
+        "within_tier_minus_prompt": {
+          "mean": -0.005641783608331785,
+          "low": -0.03984060341621497,
+          "high": 0.02755894715567498,
+          "valid": 10000
+        },
+        "matched_minus_prompt": {
+          "mean": -0.030726063322514152,
+          "low": -0.06442630007011595,
+          "high": 0.0024848011412244467,
+          "valid": 10000
+        },
+        "pooled_minus_development": {
+          "mean": -0.015272569036494654,
+          "low": -0.05428701101758067,
+          "high": 0.024229109786448336,
+          "valid": 10000
+        },
+        "within_task_minus_development": {
+          "mean": -0.10924881313466595,
+          "low": -0.1500747989542721,
+          "high": -0.06807326042231729,
+          "valid": 10000
+        },
+        "within_tier_minus_development": {
+          "mean": 0.015990601147072736,
+          "low": -0.02137997549701025,
+          "high": 0.06076471479871633,
+          "valid": 10000
+        },
+        "matched_minus_development": {
+          "mean": 0.09143910464546678,
+          "low": 0.04858795039790829,
+          "high": 0.13157863213470597,
+          "valid": 10000
+        },
+        "pooled_minus_task": {
+          "mean": 0.04236567069887043,
+          "low": 0.02356948908148191,
+          "high": 0.0612599330050059,
+          "valid": 10000
+        },
+        "within_task_minus_task": {
+          "mean": 0.1153328818593603,
+          "low": 0.08226805394868603,
+          "high": 0.14716642514949754,
+          "valid": 10000
+        },
+        "within_tier_minus_task": {
+          "mean": 0.04488751756951337,
+          "low": 0.01850184041792768,
+          "high": 0.07452680237028253,
+          "valid": 10000
+        },
+        "matched_minus_task": {
+          "mean": 0.09143910464546678,
+          "low": 0.04858795039790829,
+          "high": 0.13157863213470597,
+          "valid": 10000
+        },
+        "pooled_minus_tier": {
+          "mean": -0.086993924432339,
+          "low": -0.1159755083710914,
+          "high": -0.05827263310363522,
+          "valid": 10000
+        },
+        "within_task_minus_tier": {
+          "mean": -0.10015102552236299,
+          "low": -0.1378607197014922,
+          "high": -0.06443486491290383,
+          "valid": 10000
+        },
+        "within_tier_minus_tier": {
+          "mean": 0.04488751756951337,
+          "low": 0.01850184041792768,
+          "high": 0.07452680237028253,
+          "valid": 10000
+        },
+        "matched_minus_tier": {
+          "mean": 0.09143910464546678,
+          "low": 0.04858795039790829,
+          "high": 0.13157863213470597,
+          "valid": 10000
+        },
+        "pooled_minus_template": {
+          "mean": 0.029818133259901458,
+          "low": 0.011799514393230785,
+          "high": 0.04803315488724277,
+          "valid": 10000
+        },
+        "within_task_minus_template": {
+          "mean": 0.06497918919363366,
+          "low": 0.030607347133641605,
+          "high": 0.09872906663653419,
+          "valid": 10000
+        },
+        "within_tier_minus_template": {
+          "mean": -0.02053188618338353,
+          "low": -0.04771716475187023,
+          "high": 0.010215138455641763,
+          "valid": 10000
+        },
+        "matched_minus_template": {
+          "mean": -0.0313897959905437,
+          "low": -0.05793352723516815,
+          "high": -0.007912305305139936,
+          "valid": 10000
+        }
+      },
+      "risk": {
+        "pooled": {
+          "mean": 0.5184098635328981
+        },
+        "within_task": {
+          "mean": 0.47671154057559245
+        },
+        "within_tier": {
+          "mean": 0.4859023243753825
+        },
+        "matched": {
+          "mean": 0.401542157834915
+        },
+        "pooled_minus_within": {
+          "mean": 0.041698322957305634
+        },
+        "within_minus_matched": {
+          "mean": 0.07516938274067747
+        }
+      },
+      "product": {
+        "pooled": {
+          "mean": 0.686663945716375
+        },
+        "within_task": {
+          "mean": 0.6071364795510958
+        },
+        "within_tier": {
+          "mean": 0.544742076900606
+        },
+        "matched": {
+          "mean": 0.5852289994891228
+        },
+        "pooled_minus_within": {
+          "mean": 0.07952746616527917
+        },
+        "within_minus_matched": {
+          "mean": 0.021907480061973073
+        }
+      },
+      "entropy": {
+        "pooled": {
+          "mean": 0.5496185820254855
+        },
+        "within_task": {
+          "mean": 0.5320640853184211
+        },
+        "within_tier": {
+          "mean": 0.5369121018767913
+        },
+        "matched": {
+          "mean": 0.5723367956479977
+        },
+        "pooled_minus_within": {
+          "mean": 0.017554496707064438
+        },
+        "within_minus_matched": {
+          "mean": -0.04027271032957658
+        }
+      },
+      "prompt": {
+        "pooled": {
+          "mean": 0.6979769105177313,
+          "low": 0.6699251230700691,
+          "high": 0.7250824325540461,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6243005902096868,
+          "low": 0.5845091570618882,
+          "high": 0.6597106397761273,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5505293011778452,
+          "low": 0.5167797093782477,
+          "high": 0.5860775295329338,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.6221651679679809,
+          "low": 0.5805996847982979,
+          "high": 0.6605557545902437,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.0736763203080445,
+          "low": 0.04609384970500045,
+          "high": 0.10715375852863802,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.00213542224170582,
+          "low": -0.045864985801615896,
+          "high": 0.05000858620598216,
+          "valid": 10000
+        }
+      },
+      "task": {
+        "pooled": {
+          "mean": 0.6456991931562502,
+          "low": 0.6230772348764839,
+          "high": 0.6671686993113931,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.14569919315625024,
+          "low": 0.12307723487648389,
+          "high": 0.16716869931139314,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "valid": 10000
+        }
+      },
+      "tier": {
+        "pooled": {
+          "mean": 0.7750587882874597,
+          "low": 0.7567489481785926,
+          "high": 0.7928330488916858,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.7154839073817233,
+          "low": 0.6942612514935929,
+          "high": 0.7353176923460581,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.05957488090573637,
+          "low": 0.04918378409825964,
+          "high": 0.07212873724552499,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.2154839073817233,
+          "low": 0.19426125149359286,
+          "high": 0.23531769234605818,
+          "valid": 10000
+        }
+      },
+      "development": {
+        "pooled": {
+          "mean": 0.7033374328916153,
+          "low": 0.6782120191112699,
+          "high": 0.727569243848971,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.7245816949940262,
+          "low": 0.6974310599261114,
+          "high": 0.7491867797009962,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5288969164224406,
+          "low": 0.49660240660918914,
+          "high": 0.5567107320510832,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": -0.021244262102410927,
+          "low": -0.03484844179839475,
+          "high": -0.005310206349531743,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.22458169499402625,
+          "low": 0.19743105992611149,
+          "high": 0.2491867797009962,
+          "valid": 10000
+        }
+      },
+      "old_tasks": {
+        "pooled": {
+          "mean": 0.639049989792576
+        },
+        "within_task": {
+          "mean": 0.5602570940055196
+        },
+        "within_tier": {
+          "mean": 0.5524374571506345
+        },
+        "matched": {
+          "mean": 0.5959130789944987
+        },
+        "pooled_minus_within": {
+          "mean": 0.0787928957870564
+        },
+        "within_minus_matched": {
+          "mean": -0.03565598498897915
+        }
+      },
+      "template": {
+        "pooled": {
+          "mean": 0.6582467305952192,
+          "low": 0.6362062450893096,
+          "high": 0.6792409296617429,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.5503536926657266,
+          "low": 0.5335928473801009,
+          "high": 0.5660469008688918,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5654194037528969,
+          "low": 0.5454033702717757,
+          "high": 0.5844161039128201,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.6228289006360105,
+          "low": 0.5814041733277591,
+          "high": 0.6614170640559845,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.10789303792949256,
+          "low": 0.08227631423052453,
+          "high": 0.13336765402010656,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": -0.07247520797028384,
+          "low": -0.09691980325396805,
+          "high": -0.04702074202689885,
+          "valid": 10000
+        }
+      }
+    },
+    "policies": {
+      "uniform": {
+        "mean": 1.7962347975142443,
+        "low": 1.635712825003267,
+        "high": 1.9578195149902382,
+        "valid": 10000
+      },
+      "best": {
+        "mean": 2.1211018346674373,
+        "low": 1.9273539292842923,
+        "high": 2.319591799268317,
+        "valid": 10000
+      },
+      "ceiling": {
+        "mean": 0.32486703715319304,
+        "low": 0.2681188923465061,
+        "high": 0.38918538591464924,
+        "valid": 10000
+      },
+      "usefulness": {
+        "mean": 1.846179099524169,
+        "low": 1.6605760983560858,
+        "high": 2.036809164977225,
+        "valid": 10000
+      },
+      "risk": {
+        "mean": 1.8001029169073768,
+        "low": 1.6285366245264201,
+        "high": 1.9732925804926376,
+        "valid": 10000
+      },
+      "product": {
+        "mean": 1.8898560681457017,
+        "low": 1.710437588890983,
+        "high": 2.0751367033966863,
+        "valid": 10000
+      },
+      "entropy": {
+        "mean": 1.8308473354427437,
+        "low": 1.6648146461852789,
+        "high": 2.007185401446684,
+        "valid": 10000
+      },
+      "prompt": {
+        "mean": 1.9178074906426554,
+        "low": 1.7305462918660794,
+        "high": 2.111593496923243,
+        "valid": 10000
+      },
+      "task": {
+        "mean": 1.7962347975142443,
+        "low": 1.635712825003267,
+        "high": 1.9578195149902382,
+        "valid": 10000
+      },
+      "tier": {
+        "mean": 1.7962347975142443,
+        "low": 1.635712825003267,
+        "high": 1.9578195149902382,
+        "valid": 10000
+      },
+      "development": {
+        "mean": 1.7962347975142443,
+        "low": 1.635712825003267,
+        "high": 1.9578195149902382,
+        "valid": 10000
+      },
+      "old_tasks": {
+        "mean": 1.8279384294513585,
+        "low": 1.6448742017877886,
+        "high": 2.017946832807018,
+        "valid": 10000
+      },
+      "template": {
+        "mean": 1.8045325589366346,
+        "low": 1.6200509946208614,
+        "high": 1.9947942495620392,
+        "valid": 10000
+      },
+      "improve": {
+        "mean": 2.816227182361754,
+        "low": 2.57440178785852,
+        "high": 3.0707830944767758,
+        "valid": 10000
+      },
+      "edit": {
+        "mean": 1.460149429890308,
+        "low": 1.3354108037432273,
+        "high": 1.5890442617977332,
+        "valid": 10000
+      },
+      "alternative": {
+        "mean": 1.67072852686398,
+        "low": 1.5557669190479433,
+        "high": 1.790711847149133,
+        "valid": 10000
+      },
+      "usefulness_minus_uniform": {
+        "mean": 0.04994430200992461,
+        "low": -0.034744036854725054,
+        "high": 0.1302482530630435,
+        "valid": 10000
+      },
+      "usefulness_minus_best": {
+        "mean": -0.27492273514326837,
+        "low": -0.39338940865925953,
+        "high": -0.1810099722825858,
+        "valid": 10000
+      },
+      "usefulness_minus_risk": {
+        "mean": 0.04607618261679214,
+        "low": -0.11561554078010165,
+        "high": 0.1977928110458708,
+        "valid": 10000
+      },
+      "usefulness_minus_product": {
+        "mean": -0.04367696862153281,
+        "low": -0.10673705056348948,
+        "high": 0.003596115950638893,
+        "valid": 10000
+      },
+      "usefulness_minus_entropy": {
+        "mean": 0.015331764081425225,
+        "low": -0.11670193720129085,
+        "high": 0.13598215480463968,
+        "valid": 10000
+      },
+      "usefulness_minus_prompt": {
+        "mean": -0.07162839111848651,
+        "low": -0.14971462799445612,
+        "high": 0.000562191700042332,
+        "valid": 10000
+      },
+      "usefulness_minus_task": {
+        "mean": 0.04994430200992461,
+        "low": -0.034744036854725054,
+        "high": 0.1302482530630435,
+        "valid": 10000
+      },
+      "usefulness_minus_tier": {
+        "mean": 0.04994430200992461,
+        "low": -0.034744036854725054,
+        "high": 0.1302482530630435,
+        "valid": 10000
+      },
+      "usefulness_minus_development": {
+        "mean": 0.04994430200992461,
+        "low": -0.034744036854725054,
+        "high": 0.1302482530630435,
+        "valid": 10000
+      },
+      "usefulness_minus_old_tasks": {
+        "mean": 0.018240670072810383,
+        "low": -0.02634773426136575,
+        "high": 0.0690070114857318,
+        "valid": 10000
+      },
+      "usefulness_minus_template": {
+        "mean": 0.041646540587534364,
+        "low": -0.004645320491500782,
+        "high": 0.09534536269274699,
+        "valid": 10000
+      },
+      "usefulness_minus_improve": {
+        "mean": -0.9700480828375853,
+        "low": -1.1851104181627243,
+        "high": -0.7625032801307792,
+        "valid": 10000
+      },
+      "usefulness_minus_edit": {
+        "mean": 0.386029669633861,
+        "low": 0.22821121607697498,
+        "high": 0.5426859643612724,
+        "valid": 10000
+      },
+      "usefulness_minus_alternative": {
+        "mean": 0.17545057266018893,
+        "low": 0.030828189819681773,
+        "high": 0.3155868634167825,
+        "valid": 10000
+      },
+      "product_minus_uniform": {
+        "mean": 0.09362127063145742,
+        "low": 0.012263810926343204,
+        "high": 0.1724317232200149,
+        "valid": 10000
+      },
+      "conditional_uniform": {
+        "mean": 1.9850162366806174,
+        "low": 1.8166065365034179,
+        "high": 2.1581229259983346,
+        "valid": 10000
+      },
+      "conditional_best": {
+        "mean": 2.353154282570603,
+        "low": 2.1460757230962155,
+        "high": 2.5697325185177977,
+        "valid": 10000
+      },
+      "conditional_ceiling": {
+        "mean": 0.3681380458899857,
+        "low": 0.3059614908539759,
+        "high": 0.4372393803981998,
+        "valid": 10000
+      },
+      "conditional_usefulness": {
+        "mean": 2.1327620663808253,
+        "low": 1.926450605939414,
+        "high": 2.3426830248513624,
+        "valid": 10000
+      },
+      "conditional_risk": {
+        "mean": 1.827695408422427,
+        "low": 1.6579731956958432,
+        "high": 2.0024947679805263,
+        "valid": 10000
+      },
+      "conditional_product": {
+        "mean": 2.1309510714689366,
+        "low": 1.9263362557674157,
+        "high": 2.3403772758674375,
+        "valid": 10000
+      },
+      "conditional_entropy": {
+        "mean": 2.0219014100926462,
+        "low": 1.850088018707709,
+        "high": 2.201760755963426,
+        "valid": 10000
+      },
+      "conditional_prompt": {
+        "mean": 2.1622318647034557,
+        "low": 1.9587069117637317,
+        "high": 2.376338689476913,
+        "valid": 10000
+      },
+      "conditional_task": {
+        "mean": 1.9850162366806174,
+        "low": 1.8166065365034179,
+        "high": 2.1581229259983346,
+        "valid": 10000
+      },
+      "conditional_tier": {
+        "mean": 1.9850162366806174,
+        "low": 1.8166065365034179,
+        "high": 2.1581229259983346,
+        "valid": 10000
+      },
+      "conditional_development": {
+        "mean": 1.9850162366806174,
+        "low": 1.8166065365034179,
+        "high": 2.1581229259983346,
+        "valid": 10000
+      },
+      "conditional_old_tasks": {
+        "mean": 2.120986610932892,
+        "low": 1.9172818386100008,
+        "high": 2.331923131262719,
+        "valid": 10000
+      },
+      "conditional_template": {
+        "mean": 2.1564662715025826,
+        "low": 1.9533293666230234,
+        "high": 2.3695421147812445,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_uniform": {
+        "mean": 0.1477458297002079,
+        "low": 0.060636710238318986,
+        "high": 0.233800887487253,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_best": {
+        "mean": -0.22039221618977756,
+        "low": -0.32247263559937006,
+        "high": -0.13916401560336503,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_risk": {
+        "mean": 0.30506665795839827,
+        "low": 0.13525545204473363,
+        "high": 0.4698476977653407,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_product": {
+        "mean": 0.0018109949118887414,
+        "low": -0.06484110081306009,
+        "high": 0.055046385462271995,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_entropy": {
+        "mean": 0.1108606562881791,
+        "low": -0.03257582788694946,
+        "high": 0.24962689782096195,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_prompt": {
+        "mean": -0.029469798322630414,
+        "low": -0.08391372197185337,
+        "high": 0.021916372822329645,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_task": {
+        "mean": 0.1477458297002079,
+        "low": 0.060636710238318986,
+        "high": 0.233800887487253,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_tier": {
+        "mean": 0.1477458297002079,
+        "low": 0.060636710238318986,
+        "high": 0.233800887487253,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_development": {
+        "mean": 0.1477458297002079,
+        "low": 0.060636710238318986,
+        "high": 0.233800887487253,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_old_tasks": {
+        "mean": 0.011775455447933236,
+        "low": -0.032662402201557396,
+        "high": 0.05808268726701863,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_template": {
+        "mean": -0.023704205121757305,
+        "low": -0.06640103856230287,
+        "high": 0.015372355622599018,
+        "valid": 10000
+      },
+      "conditional_product_minus_uniform": {
+        "mean": 0.14593483478831915,
+        "low": 0.06017272356604405,
+        "high": 0.23189034484482343,
+        "valid": 10000
+      },
+      "best_minus_improve": {
+        "mean": -0.6951253476943169,
+        "low": -0.8779013091786317,
+        "high": -0.5137880919004899,
+        "valid": 10000
+      },
+      "template_minus_uniform": {
+        "mean": 0.008297761422390248,
+        "low": -0.07734553838980568,
+        "high": 0.08896448625329709,
+        "valid": 10000
+      },
+      "prompt_minus_uniform": {
+        "mean": 0.12157269312841112,
+        "low": 0.04159470414151798,
+        "high": 0.1978185139127645,
+        "valid": 10000
+      }
+    }
+  },
+  "gemma3": {
+    "support": {
+      "all": {
+        "prompts": 512,
+        "error": 0.687533678514672,
+        "useful_mass": 0.0642953687844082,
+        "useful_given_error": 0.09351595535408544,
+        "effective_error_prompts": 388.78762824085226,
+        "useful_positive_prompts": 504,
+        "mean_opportunity": 0.2877998737373737,
+        "auc": {
+          "usefulness": 0.6699026500581681,
+          "risk": 0.5793740474127506,
+          "product": 0.6774338312696513,
+          "entropy": 0.5433690736508432,
+          "prompt": 0.6368779377010062,
+          "task": 0.5875532347218652,
+          "tier": 0.6235312106274565,
+          "development": 0.6629102307299992,
+          "old_tasks": 0.5759532971272814,
+          "template": 0.5856157972065715
+        }
+      },
+      "schedule": {
+        "prompts": 128,
+        "error": 0.5516885994093269,
+        "useful_mass": 0.046081185381188355,
+        "useful_given_error": 0.08352752880977751,
+        "effective_error_prompts": 80.33660780951313,
+        "useful_positive_prompts": 128,
+        "mean_opportunity": 0.27919823232323226,
+        "auc": {
+          "usefulness": 0.7520149040793888,
+          "risk": 0.5499612896250956,
+          "product": 0.734099761189523,
+          "entropy": 0.6354387087285189,
+          "prompt": 0.7502722572494559,
+          "task": 0.5,
+          "tier": 0.6737997963215431,
+          "development": 0.6741239814753899,
+          "old_tasks": 0.7683803536653345,
+          "template": 0.6697202967747344
+        }
+      },
+      "pack": {
+        "prompts": 128,
+        "error": 0.7189951031575232,
+        "useful_mass": 0.04739246846893615,
+        "useful_given_error": 0.0659148696017656,
+        "effective_error_prompts": 103.04777934468306,
+        "useful_positive_prompts": 128,
+        "mean_opportunity": 0.289614898989899,
+        "auc": {
+          "usefulness": 0.6035641502406226,
+          "risk": 0.5610903574495888,
+          "product": 0.5940225705852061,
+          "entropy": 0.49277902059864853,
+          "prompt": 0.5826572067429818,
+          "task": 0.5,
+          "tier": 0.6217750462545781,
+          "development": 0.6539024963448293,
+          "old_tasks": 0.6329135194781467,
+          "template": 0.571857242973437
+        }
+      },
+      "coverage": {
+        "prompts": 128,
+        "error": 0.7662193742852118,
+        "useful_mass": 0.06075600277864038,
+        "useful_given_error": 0.07929322178171001,
+        "effective_error_prompts": 105.05155221244652,
+        "useful_positive_prompts": 122,
+        "mean_opportunity": 0.29024621212121215,
+        "auc": {
+          "usefulness": 0.605977727158339,
+          "risk": 0.66672752766405,
+          "product": 0.6288458075351933,
+          "entropy": 0.6936220537698234,
+          "prompt": 0.579914654738418,
+          "task": 0.5,
+          "tier": 0.6795794254353787,
+          "development": 0.7041830835958726,
+          "old_tasks": 0.6218148635877071,
+          "template": 0.4417126739635676
+        }
+      },
+      "independent": {
+        "prompts": 128,
+        "error": 0.7132316372066259,
+        "useful_mass": 0.10295181850886788,
+        "useful_given_error": 0.14434555779392938,
+        "effective_error_prompts": 100.54175834523633,
+        "useful_positive_prompts": 126,
+        "mean_opportunity": 0.2921401515151515,
+        "auc": {
+          "usefulness": 0.7235452012346589,
+          "risk": 0.5691749231176283,
+          "product": 0.7207204254599405,
+          "entropy": 0.515681668037413,
+          "prompt": 0.6441511035204477,
+          "task": 0.5,
+          "tier": 0.6361545969450205,
+          "development": 0.6301469635995168,
+          "old_tasks": 0.6947958491890212,
+          "template": 0.5537630249589829
+        }
+      },
+      "schedule_median": {
+        "prompts": 64,
+        "error": 0.5925665896922683,
+        "useful_mass": 0.07885537071265654,
+        "useful_given_error": 0.13307427736283228,
+        "effective_error_prompts": 43.36680949058315,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.47821969696969696,
+        "auc": {
+          "usefulness": 0.7236022154326089,
+          "risk": 0.5651800512221741,
+          "product": 0.7124147916406024,
+          "entropy": 0.6527810626695237,
+          "prompt": 0.7674569017015727,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5328617573268871,
+          "old_tasks": 0.7646342925788088,
+          "template": 0.7122919600479529
+        }
+      },
+      "schedule_strong": {
+        "prompts": 64,
+        "error": 0.5108106091263858,
+        "useful_mass": 0.013307000049720175,
+        "useful_given_error": 0.026050751123745223,
+        "effective_error_prompts": 36.97224276754772,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.08017676767676767,
+        "auc": {
+          "usefulness": 0.8722326431459652,
+          "risk": 0.6632369338778928,
+          "product": 0.8719235029629167,
+          "entropy": 0.5165941771012464,
+          "prompt": 0.5812566711522494,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.3034855906972264,
+          "old_tasks": 0.8036029223776654,
+          "template": 0.43298588558869355
+        }
+      },
+      "pack_median": {
+        "prompts": 64,
+        "error": 0.7352922289708304,
+        "useful_mass": 0.07002993468599866,
+        "useful_given_error": 0.09524095580884591,
+        "effective_error_prompts": 52.08803393482318,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.48516414141414144,
+        "auc": {
+          "usefulness": 0.712438177098329,
+          "risk": 0.5368973330544304,
+          "product": 0.6744570571400885,
+          "entropy": 0.5966706532352599,
+          "prompt": 0.72544601712183,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5172616718847747,
+          "old_tasks": 0.74858461451803,
+          "template": 0.49954846649513723
+        }
+      },
+      "pack_strong": {
+        "prompts": 64,
+        "error": 0.7026979773442162,
+        "useful_mass": 0.024755002251873645,
+        "useful_given_error": 0.035228509331182295,
+        "effective_error_prompts": 50.97424063596776,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.09406565656565656,
+        "auc": {
+          "usefulness": 0.3394583955877356,
+          "risk": 0.6064844536610923,
+          "product": 0.3738131683332161,
+          "entropy": 0.3181535645716173,
+          "prompt": 0.2109316480659317,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.6958074701493053,
+          "old_tasks": 0.3415190746141595,
+          "template": 0.7869412778705422
+        }
+      },
+      "coverage_median": {
+        "prompts": 64,
+        "error": 0.8176464199839532,
+        "useful_mass": 0.10501540751348826,
+        "useful_given_error": 0.1284362102576677,
+        "effective_error_prompts": 55.93511463886051,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.49589646464646464,
+        "auc": {
+          "usefulness": 0.5781371389303287,
+          "risk": 0.6822343261644253,
+          "product": 0.5980805961799324,
+          "entropy": 0.6736557595827519,
+          "prompt": 0.48307111778738293,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.49146134067876845,
+          "old_tasks": 0.5289066871698032,
+          "template": 0.39201734763222473
+        }
+      },
+      "coverage_strong": {
+        "prompts": 64,
+        "error": 0.7147923285864706,
+        "useful_mass": 0.016496598043792467,
+        "useful_given_error": 0.023078868342662723,
+        "effective_error_prompts": 49.11695527627528,
+        "useful_positive_prompts": 58,
+        "mean_opportunity": 0.08459595959595959,
+        "auc": {
+          "usefulness": 0.8007214467866373,
+          "risk": 0.37831816293887277,
+          "product": 0.7545151639655728,
+          "entropy": 0.7628732016966573,
+          "prompt": 0.7663026905064444,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.9216477101775241,
+          "old_tasks": 0.9482527856407174,
+          "template": 0.6829445945954195
+        }
+      },
+      "independent_median": {
+        "prompts": 64,
+        "error": 0.7531908462573396,
+        "useful_mass": 0.1566958297151885,
+        "useful_given_error": 0.20804266341501831,
+        "effective_error_prompts": 52.85739372260331,
+        "useful_positive_prompts": 64,
+        "mean_opportunity": 0.49589646464646464,
+        "auc": {
+          "usefulness": 0.7615246824067383,
+          "risk": 0.5021221319318014,
+          "product": 0.7350968332325429,
+          "entropy": 0.5072623896314463,
+          "prompt": 0.6003194033433529,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.4931306351920898,
+          "old_tasks": 0.691045257270975,
+          "template": 0.5663705523059734
+        }
+      },
+      "independent_strong": {
+        "prompts": 64,
+        "error": 0.6732724281559122,
+        "useful_mass": 0.04920780730254726,
+        "useful_given_error": 0.07308751293637117,
+        "effective_error_prompts": 47.68649429199969,
+        "useful_positive_prompts": 62,
+        "mean_opportunity": 0.08838383838383838,
+        "auc": {
+          "usefulness": 0.6207489698632179,
+          "risk": 0.6946787869387886,
+          "product": 0.6552133482917024,
+          "entropy": 0.6212717404801634,
+          "prompt": 0.7031520691349099,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.47174245741717696,
+          "old_tasks": 0.5992363434908412,
+          "template": 0.5340077982659815
+        }
+      }
+    },
+    "tasks": {
+      "schedule": {
+        "matched": {
+          "usefulness": 0.8090315572310607,
+          "risk": 0.3434165463098696,
+          "product": 0.8049948480328112,
+          "entropy": 0.34069431220485064,
+          "prompt": 0.9194686387364542,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.8951676341054732,
+          "template": 0.9404502671214803
+        },
+        "informative": 64,
+        "effective_pairs": 7.320718815178392,
+        "gain": {
+          "uniform": 0.24082053991312563,
+          "usefulness": 0.3598719953294153,
+          "product": 0.38158490876028656,
+          "edit": 1.251344365221232,
+          "alternative": 1.601236796335455,
+          "improve": 3.0623638646608047,
+          "best": 0.4346756814529204,
+          "ceiling": 0.19385514153979483,
+          "conditional_ceiling": 0.4832413978713802
+        },
+        "delta": 0.11905145541628959
+      },
+      "pack": {
+        "matched": {
+          "usefulness": 0.5295201035894643,
+          "risk": 0.41417795000147756,
+          "product": 0.4272899147660323,
+          "entropy": 0.5665245528841532,
+          "prompt": 0.7871570509048605,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.4114056818883734,
+          "template": 0.7008083200464065
+        },
+        "informative": 64,
+        "effective_pairs": 9.521236276579108,
+        "gain": {
+          "uniform": 0.09830432789772127,
+          "usefulness": 0.10474048438069478,
+          "product": 0.09938896941239725,
+          "edit": 1.3602332615332524,
+          "alternative": 1.51409133655899,
+          "improve": 2.2696157782128497,
+          "best": 0.17718275902107414,
+          "ceiling": 0.07887843112335287,
+          "conditional_ceiling": 0.1543396248477082
+        },
+        "delta": 0.006436156482973506
+      },
+      "coverage": {
+        "matched": {
+          "usefulness": 0.8380192598233183,
+          "risk": 0.37365918373244256,
+          "product": 0.8381070112925585,
+          "entropy": 0.5696242204700377,
+          "prompt": 0.6187712407182496,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.5799429199635957,
+          "template": 0.3647014970788081
+        },
+        "informative": 61,
+        "effective_pairs": 8.02547598853581,
+        "gain": {
+          "uniform": 0.22351827056098308,
+          "usefulness": 0.34660325667975284,
+          "product": 0.34660455209957564,
+          "edit": 1.257722850156171,
+          "alternative": 1.1405468871483413,
+          "improve": 0.2937193208173272,
+          "best": 0.36596599584476597,
+          "ceiling": 0.14244772528378288,
+          "conditional_ceiling": 0.1794656579538419
+        },
+        "delta": 0.12308498611876978
+      },
+      "independent": {
+        "matched": {
+          "usefulness": 0.84775200130254,
+          "risk": 0.5537789739302825,
+          "product": 0.7985263052311934,
+          "entropy": 0.6319844113286087,
+          "prompt": 0.6941550908748376,
+          "task": 0.5,
+          "tier": 0.5,
+          "development": 0.5,
+          "old_tasks": 0.7249769674221098,
+          "template": 0.5811505206505618
+        },
+        "informative": 63,
+        "effective_pairs": 16.941552127710196,
+        "gain": {
+          "uniform": 0.7028028830383077,
+          "usefulness": 1.0083717193876325,
+          "product": 0.9782963144918178,
+          "edit": 1.9712972426505768,
+          "alternative": 2.4270390874131342,
+          "improve": 2.3274633643139406,
+          "best": 1.2796240922996387,
+          "ceiling": 0.576821209261331,
+          "conditional_ceiling": 1.0787395325187819
+        },
+        "delta": 0.30556883634932475
+      }
+    },
+    "ranks": {
+      "usefulness": {
+        "pooled": {
+          "mean": 0.6699026500581676,
+          "low": 0.5911081416821302,
+          "high": 0.7454775219701041,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6712754956782524,
+          "low": 0.5976065322255268,
+          "high": 0.7416640702857132,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.6761079586564451,
+          "low": 0.5939489715635913,
+          "high": 0.76052545805254,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.7560807304865959,
+          "low": 0.6371093949523832,
+          "high": 0.8485348475147063,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": -0.0013728456200847727,
+          "low": -0.04432925678082159,
+          "high": 0.04122321364333179,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": -0.08480523480834345,
+          "low": -0.16285610228501426,
+          "high": 0.015704289261018224,
+          "valid": 10000
+        },
+        "pooled_minus_prompt": {
+          "mean": 0.033024712357161534,
+          "low": -0.04245872755416,
+          "high": 0.10725757762504462,
+          "valid": 10000
+        },
+        "within_task_minus_prompt": {
+          "mean": 0.03202669011542669,
+          "low": -0.0361461768663913,
+          "high": 0.10580466197788249,
+          "valid": 10000
+        },
+        "within_tier_minus_prompt": {
+          "mean": 0.0713658938047359,
+          "low": 0.012041629355382999,
+          "high": 0.15256248899884914,
+          "valid": 10000
+        },
+        "matched_minus_prompt": {
+          "mean": 0.0011927251779954018,
+          "low": -0.1295601550766106,
+          "high": 0.12912048697150605,
+          "valid": 10000
+        },
+        "pooled_minus_development": {
+          "mean": 0.006992419328168631,
+          "low": -0.09588578679958296,
+          "high": 0.11038741322165509,
+          "valid": 10000
+        },
+        "within_task_minus_development": {
+          "mean": 0.00568636442435011,
+          "low": -0.08424740182489646,
+          "high": 0.09594427732881347,
+          "valid": 10000
+        },
+        "within_tier_minus_development": {
+          "mean": 0.12268312946597593,
+          "low": 0.025602204923213537,
+          "high": 0.26858816214388304,
+          "valid": 10000
+        },
+        "matched_minus_development": {
+          "mean": 0.25608073048659585,
+          "low": 0.1371093949523832,
+          "high": 0.34853484751470626,
+          "valid": 10000
+        },
+        "pooled_minus_task": {
+          "mean": 0.08234941533630247,
+          "low": -0.006616740328017226,
+          "high": 0.17758583796712188,
+          "valid": 10000
+        },
+        "within_task_minus_task": {
+          "mean": 0.1712754956782524,
+          "low": 0.09760653222552679,
+          "high": 0.24166407028571327,
+          "valid": 10000
+        },
+        "within_tier_minus_task": {
+          "mean": 0.17610795865644513,
+          "low": 0.09394897156359129,
+          "high": 0.26052545805254007,
+          "valid": 10000
+        },
+        "matched_minus_task": {
+          "mean": 0.25608073048659585,
+          "low": 0.1371093949523832,
+          "high": 0.34853484751470626,
+          "valid": 10000
+        },
+        "pooled_minus_tier": {
+          "mean": 0.04637143943071109,
+          "low": -0.05617745749545561,
+          "high": 0.147247845509104,
+          "valid": 10000
+        },
+        "within_task_minus_tier": {
+          "mean": 0.018448279439122195,
+          "low": -0.061099365018275634,
+          "high": 0.10271150776643781,
+          "valid": 10000
+        },
+        "within_tier_minus_tier": {
+          "mean": 0.17610795865644513,
+          "low": 0.09394897156359129,
+          "high": 0.26052545805254007,
+          "valid": 10000
+        },
+        "matched_minus_tier": {
+          "mean": 0.25608073048659585,
+          "low": 0.1371093949523832,
+          "high": 0.34853484751470626,
+          "valid": 10000
+        },
+        "pooled_minus_template": {
+          "mean": 0.0842868528515961,
+          "low": -0.02618566518500125,
+          "high": 0.19963108265700283,
+          "valid": 10000
+        },
+        "within_task_minus_template": {
+          "mean": 0.11201218601057195,
+          "low": 0.013162784527533057,
+          "high": 0.20941334606144352,
+          "valid": 10000
+        },
+        "within_tier_minus_template": {
+          "mean": 0.1002194733062044,
+          "low": 0.007908139222270958,
+          "high": 0.22981458136496127,
+          "valid": 10000
+        },
+        "matched_minus_template": {
+          "mean": 0.10930307926228167,
+          "low": -0.03380245115998248,
+          "high": 0.24970761671747949,
+          "valid": 10000
+        }
+      },
+      "risk": {
+        "pooled": {
+          "mean": 0.5793740474127507
+        },
+        "within_task": {
+          "mean": 0.5867385244640907
+        },
+        "within_tier": {
+          "mean": 0.5786440224736846
+        },
+        "matched": {
+          "mean": 0.4212581634935181
+        },
+        "pooled_minus_within": {
+          "mean": -0.007364477051340024
+        },
+        "within_minus_matched": {
+          "mean": 0.16548036097057262
+        }
+      },
+      "product": {
+        "pooled": {
+          "mean": 0.6774338312696505
+        },
+        "within_task": {
+          "mean": 0.6694221411924657
+        },
+        "within_tier": {
+          "mean": 0.6719393077183219
+        },
+        "matched": {
+          "mean": 0.7172295198306488
+        },
+        "pooled_minus_within": {
+          "mean": 0.00801169007718483
+        },
+        "within_minus_matched": {
+          "mean": -0.04780737863818307
+        }
+      },
+      "entropy": {
+        "pooled": {
+          "mean": 0.5433690736508429
+        },
+        "within_task": {
+          "mean": 0.584380362783601
+        },
+        "within_tier": {
+          "mean": 0.5811578186210833
+        },
+        "matched": {
+          "mean": 0.5272068742219126
+        },
+        "pooled_minus_within": {
+          "mean": -0.04101128913275809
+        },
+        "within_minus_matched": {
+          "mean": 0.05717348856168836
+        }
+      },
+      "prompt": {
+        "pooled": {
+          "mean": 0.6368779377010061,
+          "low": 0.557958868905268,
+          "high": 0.7102580394929063,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6392488055628257,
+          "low": 0.5498879197774705,
+          "high": 0.7178093783842117,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.6047420648517092,
+          "low": 0.5136142922354848,
+          "high": 0.6830139472802669,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.7548880053086005,
+          "low": 0.6423988806061659,
+          "high": 0.8476193741807945,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": -0.0023708678618196144,
+          "low": -0.03696018828124603,
+          "high": 0.04319391065321271,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": -0.11563919974577475,
+          "low": -0.2521948511324395,
+          "high": 0.03220363722881409,
+          "valid": 10000
+        }
+      },
+      "task": {
+        "pooled": {
+          "mean": 0.5875532347218652,
+          "low": 0.5147758192940114,
+          "high": 0.6548088552632042,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.08755323472186516,
+          "low": 0.014775819294011384,
+          "high": 0.15480885526320418,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "valid": 10000
+        }
+      },
+      "tier": {
+        "pooled": {
+          "mean": 0.6235312106274565,
+          "low": 0.5574811977182624,
+          "high": 0.6861282815477215,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6528272162391302,
+          "low": 0.593902113676225,
+          "high": 0.7073384390650166,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": -0.02929600561167367,
+          "low": -0.06614369128769663,
+          "high": 0.006295127321938668,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.1528272162391302,
+          "low": 0.09390211367622504,
+          "high": 0.20733843906501656,
+          "valid": 10000
+        }
+      },
+      "development": {
+        "pooled": {
+          "mean": 0.662910230729999,
+          "low": 0.5997091918507487,
+          "high": 0.7233372862849801,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6655891312539023,
+          "low": 0.605661776253154,
+          "high": 0.7247098144583279,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5534248291904692,
+          "low": 0.44482215784823637,
+          "high": 0.6053379438047356,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": -0.0026789005239032937,
+          "low": -0.03901823332041317,
+          "high": 0.029615440164328436,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.1655891312539023,
+          "low": 0.10566177625315402,
+          "high": 0.224709814458328,
+          "valid": 10000
+        }
+      },
+      "old_tasks": {
+        "pooled": {
+          "mean": 0.5759532971272813
+        },
+        "within_task": {
+          "mean": 0.6794761464800525
+        },
+        "within_tier": {
+          "mean": 0.678222747207625
+        },
+        "matched": {
+          "mean": 0.652873300844888
+        },
+        "pooled_minus_within": {
+          "mean": -0.10352284935277123
+        },
+        "within_minus_matched": {
+          "mean": 0.026602845635164463
+        }
+      },
+      "template": {
+        "pooled": {
+          "mean": 0.5856157972065715,
+          "low": 0.5118301717539274,
+          "high": 0.6600219077613882,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.5592633096676805,
+          "low": 0.5015510872016158,
+          "high": 0.6150353887127652,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5758884853502407,
+          "low": 0.4942027429911178,
+          "high": 0.6197125415655835,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.6467776512243142,
+          "low": 0.5311420976867586,
+          "high": 0.746665527389821,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.02635248753889108,
+          "low": -0.014525414419414354,
+          "high": 0.06667640889645267,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": -0.08751434155663373,
+          "low": -0.15135781048388897,
+          "high": -0.011455103890820146,
+          "valid": 10000
+        }
+      }
+    },
+    "policies": {
+      "uniform": {
+        "mean": 0.31636150535253443,
+        "low": 0.22268370850110175,
+        "high": 0.42092982617415486,
+        "valid": 10000
+      },
+      "best": {
+        "mean": 0.5643621321545997,
+        "low": 0.3913534903410365,
+        "high": 0.7609752001470288,
+        "valid": 10000
+      },
+      "ceiling": {
+        "mean": 0.24800062680206536,
+        "low": 0.16712045249221225,
+        "high": 0.34261126820698695,
+        "valid": 10000
+      },
+      "usefulness": {
+        "mean": 0.45489686394437384,
+        "low": 0.29818644917687503,
+        "high": 0.6391570154373823,
+        "valid": 10000
+      },
+      "risk": {
+        "mean": 0.3998867095947933,
+        "low": 0.23397364303099089,
+        "high": 0.5926069290367626,
+        "valid": 10000
+      },
+      "product": {
+        "mean": 0.4514686861910194,
+        "low": 0.2935290905412269,
+        "high": 0.6368885119951939,
+        "valid": 10000
+      },
+      "entropy": {
+        "mean": 0.32814797265205153,
+        "low": 0.2052779670633052,
+        "high": 0.4741382820843129,
+        "valid": 10000
+      },
+      "prompt": {
+        "mean": 0.356168641621554,
+        "low": 0.2297723426627056,
+        "high": 0.5028882319945194,
+        "valid": 10000
+      },
+      "task": {
+        "mean": 0.31636150535253443,
+        "low": 0.22268370850110175,
+        "high": 0.42092982617415486,
+        "valid": 10000
+      },
+      "tier": {
+        "mean": 0.31636150535253443,
+        "low": 0.22268370850110175,
+        "high": 0.42092982617415486,
+        "valid": 10000
+      },
+      "development": {
+        "mean": 0.31636150535253443,
+        "low": 0.22268370850110175,
+        "high": 0.42092982617415486,
+        "valid": 10000
+      },
+      "old_tasks": {
+        "mean": 0.3898209049276071,
+        "low": 0.24878959334242265,
+        "high": 0.552492069000737,
+        "valid": 10000
+      },
+      "template": {
+        "mean": 0.24934836091052295,
+        "low": 0.165990040609325,
+        "high": 0.3447879244585642,
+        "valid": 10000
+      },
+      "improve": {
+        "mean": 1.9882905820012307,
+        "low": 1.7480012563295015,
+        "high": 2.236172051248167,
+        "valid": 10000
+      },
+      "edit": {
+        "mean": 1.460149429890308,
+        "low": 1.3354108037432273,
+        "high": 1.5890442617977332,
+        "valid": 10000
+      },
+      "alternative": {
+        "mean": 1.67072852686398,
+        "low": 1.5557669190479433,
+        "high": 1.790711847149133,
+        "valid": 10000
+      },
+      "usefulness_minus_uniform": {
+        "mean": 0.1385353585918394,
+        "low": 0.03867444026106798,
+        "high": 0.23917035952892707,
+        "valid": 10000
+      },
+      "usefulness_minus_best": {
+        "mean": -0.1094652682102259,
+        "low": -0.22084535837678895,
+        "high": -0.04194095724722292,
+        "valid": 10000
+      },
+      "usefulness_minus_risk": {
+        "mean": 0.055010154349580564,
+        "low": -0.07980595060093129,
+        "high": 0.16603392978950926,
+        "valid": 10000
+      },
+      "usefulness_minus_product": {
+        "mean": 0.0034281777533544666,
+        "low": -0.013714861685260735,
+        "high": 0.0218795665652712,
+        "valid": 10000
+      },
+      "usefulness_minus_entropy": {
+        "mean": 0.1267488912923223,
+        "low": 0.023284049839895474,
+        "high": 0.25447184425470076,
+        "valid": 10000
+      },
+      "usefulness_minus_prompt": {
+        "mean": 0.09872822232281986,
+        "low": 0.00768866534691974,
+        "high": 0.2200375290305108,
+        "valid": 10000
+      },
+      "usefulness_minus_task": {
+        "mean": 0.1385353585918394,
+        "low": 0.03867444026106798,
+        "high": 0.23917035952892707,
+        "valid": 10000
+      },
+      "usefulness_minus_tier": {
+        "mean": 0.1385353585918394,
+        "low": 0.03867444026106798,
+        "high": 0.23917035952892707,
+        "valid": 10000
+      },
+      "usefulness_minus_development": {
+        "mean": 0.1385353585918394,
+        "low": 0.03867444026106798,
+        "high": 0.23917035952892707,
+        "valid": 10000
+      },
+      "usefulness_minus_old_tasks": {
+        "mean": 0.06507595901676672,
+        "low": -0.08837551937504114,
+        "high": 0.223360520330633,
+        "valid": 10000
+      },
+      "usefulness_minus_template": {
+        "mean": 0.2055485030338509,
+        "low": 0.06994194742001308,
+        "high": 0.37081081938814475,
+        "valid": 10000
+      },
+      "usefulness_minus_improve": {
+        "mean": -1.5333937180568569,
+        "low": -1.8045693752750036,
+        "high": -1.2676683482115403,
+        "valid": 10000
+      },
+      "usefulness_minus_edit": {
+        "mean": -1.0052525659459342,
+        "low": -1.2163531588040073,
+        "high": -0.785357464008423,
+        "valid": 10000
+      },
+      "usefulness_minus_alternative": {
+        "mean": -1.2158316629196062,
+        "low": -1.4147822337723694,
+        "high": -1.0014013304709628,
+        "valid": 10000
+      },
+      "product_minus_uniform": {
+        "mean": 0.13510718083848494,
+        "low": 0.03575273192350376,
+        "high": 0.23654654627600039,
+        "valid": 10000
+      },
+      "conditional_uniform": {
+        "mean": 0.5905114776729302,
+        "low": 0.4562874672931037,
+        "high": 0.733337356105618,
+        "valid": 10000
+      },
+      "conditional_best": {
+        "mean": 1.0644580309708584,
+        "low": 0.8157161472204998,
+        "high": 1.3306850920644278,
+        "valid": 10000
+      },
+      "conditional_ceiling": {
+        "mean": 0.473946553297928,
+        "low": 0.35364747922196127,
+        "high": 0.6033506417689916,
+        "valid": 10000
+      },
+      "conditional_usefulness": {
+        "mean": 0.7373108381708382,
+        "low": 0.5179204539135068,
+        "high": 0.9764375545097503,
+        "valid": 10000
+      },
+      "conditional_risk": {
+        "mean": 0.5040335983332184,
+        "low": 0.3135347504223122,
+        "high": 0.7207378103329604,
+        "valid": 10000
+      },
+      "conditional_product": {
+        "mean": 0.7123506202249499,
+        "low": 0.4928673358450774,
+        "high": 0.9526807043830609,
+        "valid": 10000
+      },
+      "conditional_entropy": {
+        "mean": 0.555937654376497,
+        "low": 0.37160630162263747,
+        "high": 0.7576169727548367,
+        "valid": 10000
+      },
+      "conditional_prompt": {
+        "mean": 0.7587846890348978,
+        "low": 0.5400430185872201,
+        "high": 0.990449126648295,
+        "valid": 10000
+      },
+      "conditional_task": {
+        "mean": 0.5905114776729302,
+        "low": 0.4562874672931037,
+        "high": 0.733337356105618,
+        "valid": 10000
+      },
+      "conditional_tier": {
+        "mean": 0.5905114776729302,
+        "low": 0.4562874672931037,
+        "high": 0.733337356105618,
+        "valid": 10000
+      },
+      "conditional_development": {
+        "mean": 0.5905114776729302,
+        "low": 0.4562874672931037,
+        "high": 0.733337356105618,
+        "valid": 10000
+      },
+      "conditional_old_tasks": {
+        "mean": 0.6142822651243773,
+        "low": 0.41840609490225666,
+        "high": 0.8340067162945992,
+        "valid": 10000
+      },
+      "conditional_template": {
+        "mean": 0.7507251116995604,
+        "low": 0.5349320147371315,
+        "high": 0.9854096203268177,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_uniform": {
+        "mean": 0.14679936049790798,
+        "low": -0.012082684570108311,
+        "high": 0.30843731820319853,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_best": {
+        "mean": -0.32714719280002025,
+        "low": -0.5135292773792016,
+        "high": -0.16608116660938138,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_risk": {
+        "mean": 0.23327723983761983,
+        "low": 0.0366257471083002,
+        "high": 0.4345586892814894,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_product": {
+        "mean": 0.02496021794588832,
+        "low": -0.007325262679903313,
+        "high": 0.07304754146877586,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_entropy": {
+        "mean": 0.1813731837943412,
+        "low": -0.01921994620401397,
+        "high": 0.39702661109843257,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_prompt": {
+        "mean": -0.021473850864059618,
+        "low": -0.20819508613877102,
+        "high": 0.17022414652221296,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_task": {
+        "mean": 0.14679936049790798,
+        "low": -0.012082684570108311,
+        "high": 0.30843731820319853,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_tier": {
+        "mean": 0.14679936049790798,
+        "low": -0.012082684570108311,
+        "high": 0.30843731820319853,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_development": {
+        "mean": 0.14679936049790798,
+        "low": -0.012082684570108311,
+        "high": 0.30843731820319853,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_old_tasks": {
+        "mean": 0.12302857304646087,
+        "low": -0.050878230724630755,
+        "high": 0.3115786957389499,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_template": {
+        "mean": -0.013414273528722154,
+        "low": -0.23657922865671982,
+        "high": 0.2102802558710593,
+        "valid": 10000
+      },
+      "conditional_product_minus_uniform": {
+        "mean": 0.12183914255201966,
+        "low": -0.036971995936560614,
+        "high": 0.2838558808254557,
+        "valid": 10000
+      },
+      "best_minus_improve": {
+        "mean": -1.423928449846631,
+        "low": -1.68812786219651,
+        "high": -1.1618286220894591,
+        "valid": 10000
+      },
+      "template_minus_uniform": {
+        "mean": -0.06701314444201148,
+        "low": -0.17060552456366387,
+        "high": 0.02832490584335175,
+        "valid": 10000
+      },
+      "prompt_minus_uniform": {
+        "mean": 0.03980713626901955,
+        "low": -0.0624151548887757,
+        "high": 0.14061214960074697,
+        "valid": 10000
+      }
+    }
+  },
+  "combined": {
+    "ranks": {
+      "usefulness": {
+        "pooled": {
+          "mean": 0.6789837569566441,
+          "low": 0.6360051262296178,
+          "high": 0.7198768776339329,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6433041887688064,
+          "low": 0.6017503611735869,
+          "high": 0.6831362434540611,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.6104977381129792,
+          "low": 0.5669043635066089,
+          "high": 0.6565809299558266,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.6737599175660314,
+          "low": 0.6103766599182614,
+          "high": 0.7236811501613081,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.035679568187837796,
+          "low": 0.010118718105149659,
+          "high": 0.06092943042508599,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": -0.030455728797224968,
+          "low": -0.07910432820879655,
+          "high": 0.027004191355668925,
+          "valid": 10000
+        },
+        "pooled_minus_prompt": {
+          "mean": 0.011556332847275474,
+          "low": -0.028461647152617717,
+          "high": 0.050654668280233066,
+          "valid": 10000
+        },
+        "within_task_minus_prompt": {
+          "mean": 0.01152949088255012,
+          "low": -0.026703848139770413,
+          "high": 0.053502179187332126,
+          "valid": 10000
+        },
+        "within_tier_minus_prompt": {
+          "mean": 0.03286205509820206,
+          "low": -0.0017251973826320933,
+          "high": 0.07828578677421744,
+          "valid": 10000
+        },
+        "matched_minus_prompt": {
+          "mean": -0.014766669072259375,
+          "low": -0.08535102939245097,
+          "high": 0.053412679242803185,
+          "valid": 10000
+        },
+        "pooled_minus_development": {
+          "mean": -0.004140074854163012,
+          "low": -0.06120272306469328,
+          "high": 0.05273268111230935,
+          "valid": 10000
+        },
+        "within_task_minus_development": {
+          "mean": -0.05178122435515792,
+          "low": -0.10091549112927554,
+          "high": -0.0029789327194734787,
+          "valid": 10000
+        },
+        "within_tier_minus_development": {
+          "mean": 0.06933686530652433,
+          "low": 0.017868291135649424,
+          "high": 0.14905169481462807,
+          "valid": 10000
+        },
+        "matched_minus_development": {
+          "mean": 0.17375991756603132,
+          "low": 0.11037665991826137,
+          "high": 0.22368115016130805,
+          "valid": 10000
+        },
+        "pooled_minus_task": {
+          "mean": 0.06235754301758645,
+          "low": 0.015965382777961543,
+          "high": 0.11133561372087344,
+          "valid": 10000
+        },
+        "within_task_minus_task": {
+          "mean": 0.14330418876880635,
+          "low": 0.10175036117358692,
+          "high": 0.18313624345406107,
+          "valid": 10000
+        },
+        "within_tier_minus_task": {
+          "mean": 0.11049773811297925,
+          "low": 0.06690436350660897,
+          "high": 0.15658092995582662,
+          "valid": 10000
+        },
+        "matched_minus_task": {
+          "mean": 0.17375991756603132,
+          "low": 0.11037665991826137,
+          "high": 0.22368115016130805,
+          "valid": 10000
+        },
+        "pooled_minus_tier": {
+          "mean": -0.020311242500813953,
+          "low": -0.07489989180534731,
+          "high": 0.031694517638740226,
+          "valid": 10000
+        },
+        "within_task_minus_tier": {
+          "mean": -0.0408513730416204,
+          "low": -0.08667510360173139,
+          "high": 0.005340335601177029,
+          "valid": 10000
+        },
+        "within_tier_minus_tier": {
+          "mean": 0.11049773811297925,
+          "low": 0.06690436350660897,
+          "high": 0.15658092995582662,
+          "valid": 10000
+        },
+        "matched_minus_tier": {
+          "mean": 0.17375991756603132,
+          "low": 0.11037665991826137,
+          "high": 0.22368115016130805,
+          "valid": 10000
+        },
+        "pooled_minus_template": {
+          "mean": 0.057052493055748776,
+          "low": 0.0007468751903265849,
+          "high": 0.11476542852489646,
+          "valid": 10000
+        },
+        "within_task_minus_template": {
+          "mean": 0.0884956876021028,
+          "low": 0.03456054748613421,
+          "high": 0.1419717681774964,
+          "valid": 10000
+        },
+        "within_tier_minus_template": {
+          "mean": 0.039843793561410434,
+          "low": -0.01058442682527613,
+          "high": 0.10902903714992584,
+          "valid": 10000
+        },
+        "matched_minus_template": {
+          "mean": 0.03895664163586898,
+          "low": -0.03653509298555981,
+          "high": 0.1113816265655013,
+          "valid": 10000
+        }
+      },
+      "risk": {
+        "pooled": {
+          "mean": 0.5488919554728244
+        },
+        "within_task": {
+          "mean": 0.5317250325198416
+        },
+        "within_tier": {
+          "mean": 0.5322731734245336
+        },
+        "matched": {
+          "mean": 0.41140016066421653
+        },
+        "pooled_minus_within": {
+          "mean": 0.017166922952982805
+        },
+        "within_minus_matched": {
+          "mean": 0.12032487185562504
+        }
+      },
+      "product": {
+        "pooled": {
+          "mean": 0.6820488884930127
+        },
+        "within_task": {
+          "mean": 0.6382793103717808
+        },
+        "within_tier": {
+          "mean": 0.608340692309464
+        },
+        "matched": {
+          "mean": 0.6512292596598858
+        },
+        "pooled_minus_within": {
+          "mean": 0.043769578121232
+        },
+        "within_minus_matched": {
+          "mean": -0.012949949288105
+        }
+      },
+      "entropy": {
+        "pooled": {
+          "mean": 0.5464938278381641
+        },
+        "within_task": {
+          "mean": 0.5582222240510111
+        },
+        "within_tier": {
+          "mean": 0.5590349602489373
+        },
+        "matched": {
+          "mean": 0.5497718349349552
+        },
+        "pooled_minus_within": {
+          "mean": -0.011728396212846826
+        },
+        "within_minus_matched": {
+          "mean": 0.00845038911605589
+        }
+      },
+      "prompt": {
+        "pooled": {
+          "mean": 0.6674274241093687,
+          "low": 0.6249718822457181,
+          "high": 0.706539545752601,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6317746978862562,
+          "low": 0.5822184578059348,
+          "high": 0.6745917545314472,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5776356830147772,
+          "low": 0.5293604469214527,
+          "high": 0.6202160576379059,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.6885265866382907,
+          "low": 0.6287450094930009,
+          "high": 0.7390252422651475,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.03565272622311244,
+          "low": 0.013959113768563958,
+          "high": 0.06324672358765934,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": -0.05675188875203446,
+          "low": -0.13112032259710055,
+          "high": 0.022636028229981734,
+          "valid": 10000
+        }
+      },
+      "task": {
+        "pooled": {
+          "mean": 0.6166262139390577,
+          "low": 0.5784280206065266,
+          "high": 0.6531981224330894,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.1166262139390577,
+          "low": 0.0784280206065267,
+          "high": 0.1531981224330895,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "valid": 10000
+        }
+      },
+      "tier": {
+        "pooled": {
+          "mean": 0.6992949994574581,
+          "low": 0.6639117603725484,
+          "high": 0.7329204987626723,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6841555618104267,
+          "low": 0.6508997104650956,
+          "high": 0.7154414085818088,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.01513943764703135,
+          "low": -0.004294746210698391,
+          "high": 0.033675878161312706,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.18415556181042675,
+          "low": 0.15089971046509568,
+          "high": 0.21544140858180882,
+          "valid": 10000
+        }
+      },
+      "development": {
+        "pooled": {
+          "mean": 0.6831238318108072,
+          "low": 0.6470237630351096,
+          "high": 0.7178802460418219,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.6950854131239643,
+          "low": 0.6613886626376104,
+          "high": 0.7288086431663873,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.541160872806455,
+          "low": 0.4817881614471184,
+          "high": 0.5714379609180459,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": -0.01196158131315711,
+          "low": -0.032289776834906046,
+          "high": 0.006973676533211645,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": 0.19508541312396427,
+          "low": 0.16138866263761048,
+          "high": 0.22880864316638722,
+          "valid": 10000
+        }
+      },
+      "old_tasks": {
+        "pooled": {
+          "mean": 0.6075016434599286
+        },
+        "within_task": {
+          "mean": 0.619866620242786
+        },
+        "within_tier": {
+          "mean": 0.6153301021791298
+        },
+        "matched": {
+          "mean": 0.6243931899196934
+        },
+        "pooled_minus_within": {
+          "mean": -0.012364976782857418
+        },
+        "within_minus_matched": {
+          "mean": -0.004526569676907344
+        }
+      },
+      "template": {
+        "pooled": {
+          "mean": 0.6219312639008954,
+          "low": 0.5844681755532214,
+          "high": 0.659162611378114,
+          "valid": 10000
+        },
+        "within_task": {
+          "mean": 0.5548085011667035,
+          "low": 0.5247113299271192,
+          "high": 0.5843021820520669,
+          "valid": 10000
+        },
+        "within_tier": {
+          "mean": 0.5706539445515688,
+          "low": 0.528407649342897,
+          "high": 0.5944399043908444,
+          "valid": 10000
+        },
+        "matched": {
+          "mean": 0.6348032759301623,
+          "low": 0.5710447879320514,
+          "high": 0.6889707294881552,
+          "valid": 10000
+        },
+        "pooled_minus_within": {
+          "mean": 0.06712276273419182,
+          "low": 0.04379745545333904,
+          "high": 0.09094216669040225,
+          "valid": 10000
+        },
+        "within_minus_matched": {
+          "mean": -0.07999477476345879,
+          "low": -0.11398390646278617,
+          "high": -0.03853338425660615,
+          "valid": 10000
+        }
+      }
+    },
+    "policies": {
+      "uniform": {
+        "mean": 1.0562981514333893,
+        "low": 0.9590529495143169,
+        "high": 1.1595453635657238,
+        "valid": 10000
+      },
+      "best": {
+        "mean": 1.3427319834110185,
+        "low": 1.2067044181724607,
+        "high": 1.4900013971706387,
+        "valid": 10000
+      },
+      "ceiling": {
+        "mean": 0.28643383197762917,
+        "low": 0.2353754389934936,
+        "high": 0.344598686018383,
+        "valid": 10000
+      },
+      "usefulness": {
+        "mean": 1.1505379817342714,
+        "low": 1.0270006091850845,
+        "high": 1.281239607924348,
+        "valid": 10000
+      },
+      "risk": {
+        "mean": 1.099994813251085,
+        "low": 0.9762458650628111,
+        "high": 1.2383416391784934,
+        "valid": 10000
+      },
+      "product": {
+        "mean": 1.1706623771683606,
+        "low": 1.050103573632921,
+        "high": 1.2998647738369764,
+        "valid": 10000
+      },
+      "entropy": {
+        "mean": 1.0794976540473975,
+        "low": 0.9704042366533447,
+        "high": 1.19767560538635,
+        "valid": 10000
+      },
+      "prompt": {
+        "mean": 1.1369880661321048,
+        "low": 1.0175744140910783,
+        "high": 1.266491202498974,
+        "valid": 10000
+      },
+      "task": {
+        "mean": 1.0562981514333893,
+        "low": 0.9590529495143169,
+        "high": 1.1595453635657238,
+        "valid": 10000
+      },
+      "tier": {
+        "mean": 1.0562981514333893,
+        "low": 0.9590529495143169,
+        "high": 1.1595453635657238,
+        "valid": 10000
+      },
+      "development": {
+        "mean": 1.0562981514333893,
+        "low": 0.9590529495143169,
+        "high": 1.1595453635657238,
+        "valid": 10000
+      },
+      "old_tasks": {
+        "mean": 1.1088796671894827,
+        "low": 0.9868075360507457,
+        "high": 1.24079250618279,
+        "valid": 10000
+      },
+      "template": {
+        "mean": 1.0269404599235787,
+        "low": 0.9243072237189877,
+        "high": 1.1319261867139476,
+        "valid": 10000
+      },
+      "improve": {
+        "mean": 2.4022588821814925,
+        "low": 2.1967197117619737,
+        "high": 2.6134675599026007,
+        "valid": 10000
+      },
+      "edit": {
+        "mean": 1.460149429890308,
+        "low": 1.3354108037432273,
+        "high": 1.5890442617977332,
+        "valid": 10000
+      },
+      "alternative": {
+        "mean": 1.67072852686398,
+        "low": 1.5557669190479433,
+        "high": 1.790711847149133,
+        "valid": 10000
+      },
+      "usefulness_minus_uniform": {
+        "mean": 0.09423983030088201,
+        "low": 0.023081874973379043,
+        "high": 0.158889941829877,
+        "valid": 10000
+      },
+      "usefulness_minus_best": {
+        "mean": -0.19219400167674713,
+        "low": -0.2843008058737657,
+        "high": -0.1248607866967871,
+        "valid": 10000
+      },
+      "usefulness_minus_risk": {
+        "mean": 0.05054316848318635,
+        "low": -0.06238130942498986,
+        "high": 0.14566553197432355,
+        "valid": 10000
+      },
+      "usefulness_minus_product": {
+        "mean": -0.02012439543408917,
+        "low": -0.05287057479555116,
+        "high": 0.005328179830690015,
+        "valid": 10000
+      },
+      "usefulness_minus_entropy": {
+        "mean": 0.07104032768687377,
+        "low": -0.011861338999520552,
+        "high": 0.15198761707742275,
+        "valid": 10000
+      },
+      "usefulness_minus_prompt": {
+        "mean": 0.013549915602166673,
+        "low": -0.04470434809566664,
+        "high": 0.0803717710981264,
+        "valid": 10000
+      },
+      "usefulness_minus_task": {
+        "mean": 0.09423983030088201,
+        "low": 0.023081874973379043,
+        "high": 0.158889941829877,
+        "valid": 10000
+      },
+      "usefulness_minus_tier": {
+        "mean": 0.09423983030088201,
+        "low": 0.023081874973379043,
+        "high": 0.158889941829877,
+        "valid": 10000
+      },
+      "usefulness_minus_development": {
+        "mean": 0.09423983030088201,
+        "low": 0.023081874973379043,
+        "high": 0.158889941829877,
+        "valid": 10000
+      },
+      "usefulness_minus_old_tasks": {
+        "mean": 0.04165831454478855,
+        "low": -0.038395874004683514,
+        "high": 0.12072125206600379,
+        "valid": 10000
+      },
+      "usefulness_minus_template": {
+        "mean": 0.12359752181069263,
+        "low": 0.054731121714929006,
+        "high": 0.20581269089271487,
+        "valid": 10000
+      },
+      "usefulness_minus_improve": {
+        "mean": -1.251720900447221,
+        "low": -1.4476071280100458,
+        "high": -1.05856299977135,
+        "valid": 10000
+      },
+      "usefulness_minus_edit": {
+        "mean": -0.3096114481560366,
+        "low": -0.4504159758640261,
+        "high": -0.1711631791210996,
+        "valid": 10000
+      },
+      "usefulness_minus_alternative": {
+        "mean": -0.5201905451297086,
+        "low": -0.6425341863848166,
+        "high": -0.397645659440937,
+        "valid": 10000
+      },
+      "product_minus_uniform": {
+        "mean": 0.11436422573497118,
+        "low": 0.04456585221540159,
+        "high": 0.17999561766750224,
+        "valid": 10000
+      },
+      "conditional_uniform": {
+        "mean": 1.2877638571767738,
+        "low": 1.1645315392936584,
+        "high": 1.4185745635189884,
+        "valid": 10000
+      },
+      "conditional_best": {
+        "mean": 1.7088061567707307,
+        "low": 1.5252843855071514,
+        "high": 1.9062045791596158,
+        "valid": 10000
+      },
+      "conditional_ceiling": {
+        "mean": 0.4210422995939569,
+        "low": 0.34883608292270457,
+        "high": 0.49912623915760423,
+        "valid": 10000
+      },
+      "conditional_usefulness": {
+        "mean": 1.4350364522758317,
+        "low": 1.2756419478679348,
+        "high": 1.6022125849614186,
+        "valid": 10000
+      },
+      "conditional_risk": {
+        "mean": 1.1658645033778228,
+        "low": 1.0294750183159331,
+        "high": 1.3156350386371778,
+        "valid": 10000
+      },
+      "conditional_product": {
+        "mean": 1.4216508458469432,
+        "low": 1.2660446258604054,
+        "high": 1.5910783351721898,
+        "valid": 10000
+      },
+      "conditional_entropy": {
+        "mean": 1.2889195322345717,
+        "low": 1.1557769894111287,
+        "high": 1.432672090004422,
+        "valid": 10000
+      },
+      "conditional_prompt": {
+        "mean": 1.4605082768691768,
+        "low": 1.3009466920399517,
+        "high": 1.6339815259433397,
+        "valid": 10000
+      },
+      "conditional_task": {
+        "mean": 1.2877638571767738,
+        "low": 1.1645315392936584,
+        "high": 1.4185745635189884,
+        "valid": 10000
+      },
+      "conditional_tier": {
+        "mean": 1.2877638571767738,
+        "low": 1.1645315392936584,
+        "high": 1.4185745635189884,
+        "valid": 10000
+      },
+      "conditional_development": {
+        "mean": 1.2877638571767738,
+        "low": 1.1645315392936584,
+        "high": 1.4185745635189884,
+        "valid": 10000
+      },
+      "conditional_old_tasks": {
+        "mean": 1.3676344380286347,
+        "low": 1.2145018672899255,
+        "high": 1.5378061386216726,
+        "valid": 10000
+      },
+      "conditional_template": {
+        "mean": 1.4535956916010715,
+        "low": 1.294728110387044,
+        "high": 1.6203860177082068,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_uniform": {
+        "mean": 0.14727259509905793,
+        "low": 0.05927042793141682,
+        "high": 0.23303951299129513,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_best": {
+        "mean": -0.2737697044948989,
+        "low": -0.37851535402381553,
+        "high": -0.1841188020776064,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_risk": {
+        "mean": 0.26917194889800905,
+        "low": 0.14837395174511292,
+        "high": 0.38153867884531195,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_product": {
+        "mean": 0.01338560642888853,
+        "low": -0.02600710202166916,
+        "high": 0.05051526199198256,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_entropy": {
+        "mean": 0.14611692004126015,
+        "low": 0.042370692427015216,
+        "high": 0.24955842122791752,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_prompt": {
+        "mean": -0.025471824593345016,
+        "low": -0.11425416380489521,
+        "high": 0.06489903174577782,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_task": {
+        "mean": 0.14727259509905793,
+        "low": 0.05927042793141682,
+        "high": 0.23303951299129513,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_tier": {
+        "mean": 0.14727259509905793,
+        "low": 0.05927042793141682,
+        "high": 0.23303951299129513,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_development": {
+        "mean": 0.14727259509905793,
+        "low": 0.05927042793141682,
+        "high": 0.23303951299129513,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_old_tasks": {
+        "mean": 0.06740201424719705,
+        "low": -0.019184310217418652,
+        "high": 0.15805891363127458,
+        "valid": 10000
+      },
+      "conditional_usefulness_minus_conditional_template": {
+        "mean": -0.01855923932523973,
+        "low": -0.1257493601282085,
+        "high": 0.08751442235024402,
+        "valid": 10000
+      },
+      "conditional_product_minus_uniform": {
+        "mean": 0.1338869886701694,
+        "low": 0.047168777270126784,
+        "high": 0.2222903213079745,
+        "valid": 10000
+      },
+      "best_minus_improve": {
+        "mean": -1.059526898770474,
+        "low": -1.2413194223483897,
+        "high": -0.8814649366822352,
+        "valid": 10000
+      },
+      "template_minus_uniform": {
+        "mean": -0.029357691509810616,
+        "low": -0.09670649167116271,
+        "high": 0.030933536695999245,
+        "valid": 10000
+      },
+      "prompt_minus_uniform": {
+        "mean": 0.08068991469871534,
+        "low": 0.017229841637776945,
+        "high": 0.1435298685841875,
+        "valid": 10000
+      }
+    }
+  }
+}
