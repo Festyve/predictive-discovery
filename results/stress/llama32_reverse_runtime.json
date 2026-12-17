@@ -1,0 +1,28 @@
+{
+  "prompts": 256,
+  "input_tokens": 34141,
+  "paths": 25600,
+  "layer": 12,
+  "additional_prefix_tokens": 6400,
+  "checks": [
+    {
+      "row": 128,
+      "errors": [
+        0.0078125,
+        0.0078125,
+        0.0234375
+      ]
+    },
+    {
+      "row": 83,
+      "errors": [
+        0.015625,
+        0.015625,
+        0.0361328125
+      ]
+    }
+  ],
+  "seconds": 44.49597541708499,
+  "peak_bytes": 1785666756,
+  "smoke": false
+}
