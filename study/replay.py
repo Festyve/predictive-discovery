@@ -71,6 +71,14 @@ def run():
             models = json.loads((EDITS / "summary.json").read_text())["models"]
             edits.analyze(EDITS, tmp / "scale", tmp / "edits", models)
             check(EDITS, tmp / "edits", "summary.json")
+        source = ROOT / "results" / "utility"
+        for part in ("copy", "hint"):
+            name = part + "_summary.json"
+            if (source / name).exists():
+                from . import utility_search, utility_hints
+                run_part = utility_search if part == "copy" else utility_hints
+                run_part.analyze(source, tmp / "utility")
+                check(source, tmp / "utility", name)
 
 
 if __name__ == "__main__":

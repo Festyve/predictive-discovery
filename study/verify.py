@@ -71,3 +71,9 @@ if __name__ == "__main__":
     if (ROOT / "results/edits/summary.json").exists():
         from .verify_edits import audit
         audit()
+    if (ROOT / "results/utility/copy_summary.json").exists():
+        from .verify_utility import audit_copy
+        audit_copy()
+    if (ROOT / "results/utility/hint_summary.json").exists():
+        from .verify_utility import audit_hints
+        audit_hints()

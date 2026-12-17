@@ -29,3 +29,15 @@ edits:
 
 paper:
 	$(PYTHON) -m study.build
+
+.PHONY: utility utility-inference
+utility:
+	$(PYTHON) -m study.utility_search --out $(RUN)/utility
+	$(PYTHON) -m study.utility_hints --out $(RUN)/utility
+
+utility-inference:
+	$(PYTHON) -m study.utility_generate $(MODELS) $(RUN)/utility qwen
+	$(PYTHON) -m study.utility_generate $(MODELS) $(RUN)/utility smol
+	$(PYTHON) -m study.utility_generate $(MODELS) $(RUN)/utility reader
+	$(PYTHON) -m study.utility_search --source $(RUN)/utility --out $(RUN)/utility
+	$(PYTHON) -m study.utility_hints --source $(RUN)/utility --out $(RUN)/utility
