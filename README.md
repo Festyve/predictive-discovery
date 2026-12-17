@@ -4,6 +4,8 @@ A research project on predicting language model errors and testing when they can
 
 [Research draft](docs/research-draft.pdf) · [All results](results/README.md) · [Pilot report](docs/pilot-report.pdf) · [Reproduction guide](docs/reproduction.md) · [Model and compute choices](docs/compute.md) · [ICML review audit](docs/review.md)
 
+[Research chronology](docs/history.md) records the original timestamps and the retrospective calendar split.
+
 ## Main result
 
 The 7B model improved the factual ranking measure, while the search result fell short of the [decision rule](docs/scale-protocol.md). This project is exploratory and unsuitable for a positive claim about using hallucinations for discovery.
