@@ -88,7 +88,7 @@ def ranks(held, decisions, weights):
     for m in METHODS:
         score = col(held,m)
         # Confidence intervals for the focal model and main baselines.
-        w = weights if m in ("usefulness","prompt","development","task","tier") else weights[:1]
+        w = weights if m in ("usefulness","prompt","development","task","tier","template") else weights[:1]
         v = dict(pooled=group_ranks(k,e,score,np.zeros_like(task),w),
                  within_task=group_ranks(k,e,score,task,w),
                  within_tier=group_ranks(k,e,score,strata,w))
@@ -101,7 +101,7 @@ def ranks(held, decisions, weights):
         v["pooled_minus_within"]=v["pooled"]-v["within_task"]
         v["within_minus_matched"]=v["within_task"]-v["matched"]
         out[m] = v
-    for m in ("prompt","development","task","tier"):
+    for m in ("prompt","development","task","tier","template"):
         for metric in ("pooled","within_task","within_tier","matched"):
             out["usefulness"][metric+"_minus_"+m] = out["usefulness"][metric]-out[m][metric]
     return out
@@ -120,6 +120,9 @@ def action_estimates(decisions,weights):
             if key not in (label+"ceiling",label+"usefulness"):
                 out[label+"usefulness_minus_"+key]=out[label+"usefulness"]-out[key]
         out[label+"product_minus_uniform"]=out[label+"product"]-out[label+"uniform"]
+    out["best_minus_improve"] = out["best"] - out["improve"]
+    out["template_minus_uniform"] = out["template"] - out["uniform"]
+    out["prompt_minus_uniform"] = out["prompt"] - out["uniform"]
     return out
 
 

@@ -6,7 +6,7 @@ from .core import common
 from .stress_design import CODES, N, TRAIN, TASKS, MARGIN, rows
 from .utility_model import fit
 
-METHODS = ("usefulness","risk","product","entropy","prompt","task","tier","development","old_tasks")
+METHODS = ("usefulness","risk","product","entropy","prompt","task","tier","development","old_tasks","template")
 
 
 def softmax(a):
@@ -104,6 +104,14 @@ def records(name,source,out):
     groups = np.array([TASKS.index(t) for t in col("group")])
     predictions = predict(h[indices],np.stack(cheap),groups,col("tier_id"),col("training").astype(bool),
                           col("errors"),col("positive"),out/(name+"_probe"))
+    # Exploratory two-entry lookup per task, specified after Llama.
+    template = np.zeros(len(data))
+    for task in TASKS:
+        for arm in ("first","last"):
+            mask = (col("group")==task)&(col("arm")==arm)
+            dev = mask & col("training").astype(bool)
+            template[mask] = col("positive")[dev].sum()/col("errors")[dev].sum()
+    predictions["template"] = template
     for ix,row in enumerate(data):
         row.update({k:float(v[ix]) for k,v in predictions.items()})
     return data,control
