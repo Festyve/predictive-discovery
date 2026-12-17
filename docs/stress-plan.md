@@ -31,3 +31,7 @@ No claim of general creativity, factual adjudication, safety, originality or gua
 ## Post-hoc reader sensitivity
 
 After the Llama reader chose D on 516 of 600 no-draft items and before inspecting Gemma decisions, add a diagnostic that subtracts each answer position's average no-draft logit from the other half of the subjects. Alternate subjects within each relation between the two halves. Use the same four offsets for every condition. No answer key or outcomes enter this adjustment. Recompute every reader, retaining the raw study as primary. This transductive diagnostic cannot identify the effect of changing option order.
+
+## Post-hoc comparison of actions
+
+After inspecting Llama's matched AUROC and weak decision gain, but before observing Gemma's rule outcomes, add two descriptive checks. First, subtract the deliberate instruction payoff from the per-setting upper bound for choosing between the two copy prompts. A negative result would rule out an advantage of even the best copy selector within this fixed bank. Second, fit a lookup of conditional success by task and target position using only training mass. Include its within-setting AUROC and gain. The reference and its source position were changed together with the corresponding instruction, so this captures any shared advantage of the two prompt templates. Report both checks on both models regardless of direction.
