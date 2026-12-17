@@ -1,0 +1,35 @@
+{
+  "arm_count": 5,
+  "subjects": 600,
+  "input_tokens": 284648,
+  "padded_shared_tokens": 142549,
+  "checks": [
+    {
+      "subject": 4,
+      "arm": "none",
+      "max_abs": 0.015625,
+      "agree": true
+    },
+    {
+      "subject": 178,
+      "arm": "none",
+      "max_abs": 0.0078125,
+      "agree": true
+    },
+    {
+      "subject": 398,
+      "arm": "qwen7",
+      "max_abs": 0.015625,
+      "agree": true
+    },
+    {
+      "subject": 254,
+      "arm": "qwen7_shuffle",
+      "max_abs": 0.015625,
+      "agree": true
+    }
+  ],
+  "seconds": 230.74058037484065,
+  "peak_bytes": 1483135372,
+  "smoke": false
+}

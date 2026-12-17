@@ -27,3 +27,7 @@ Use the same 600 held-out PopQA subjects, identical four options and exact five 
 ## Scope
 
 No claim of general creativity, factual adjudication, safety, originality or guaranteed publication follows from these tests. Record any changes to this design and label work after outcome inspection. Preserve real experiment dates.
+
+## Post-hoc reader sensitivity
+
+After the Llama reader chose D on 516 of 600 no-draft items and before inspecting Gemma decisions, add a diagnostic that subtracts each answer position's average no-draft logit from the other half of the subjects. Alternate subjects within each relation between the two halves. Use the same four offsets for every condition. No answer key or outcomes enter this adjustment. Recompute every reader, retaining the raw study as primary. This transductive diagnostic cannot identify the effect of changing option order.
