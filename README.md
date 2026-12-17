@@ -6,6 +6,12 @@ A research project on predicting language model errors and testing when they can
 
 [Research chronology](docs/history.md) records the original timestamps and the retrospective calendar split.
 
+## Can we predict when an error will help? · December 16
+
+We added Llama 3.2 1B and Gemma 3 1B, two graph problems and two new factual readers. Across four optimization tasks the predictor ranked useful errors above chance when the task, starting rule and alternatives stayed fixed. The hidden-state predictor showed no clear advantage over a model using only the visible prompt. At one proposal per decision, selecting a copy prompt gained **0.094 points** over random prompt choice [0.023, 0.159] and lost **1.252 points** to asking for improvement [1.059, 1.448]. The task-mix explanation from the original pilot held for only one model. These constrained copying errors do not establish a result about creativity.
+
+[Pressure test and publication assessment](docs/stress-results.md) · [Design and analysis changes](docs/stress-plan.md) · [Run it](docs/stress-reproduction.md) · [Full records](results/stress)
+
 ## Direct usefulness prediction · December 16
 
 **Decision — hold the ICML submission.** We trained separate classifiers for the chance of a useful outcome given an error. In 128 new held-out settings, 87 of 3,859 copying errors improved the rule, and 86 improvements held up on additional cases. Within tasks the predictors scored 0.385 macro AUROC. The budgeted gain over uniform prompt choice was +0.008 points [−0.045, +0.070]. Random single-symbol edits were stronger.

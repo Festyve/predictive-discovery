@@ -4,6 +4,8 @@ Run commands at the root of the repository. Python 3.11 and NumPy 2.4.6 were use
 
 See the [direct usefulness experiment guide](utility-reproduction.md) to run only the conditional prediction studies or apply a saved classifier.
 
+See the [four-task study and reader transfer guide](stress-reproduction.md) for the latest models, complete probability trees and frozen decision checks.
+
 ## CPU replay
 
 ```sh
