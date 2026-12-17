@@ -101,6 +101,13 @@ def run():
                                        atol=1e-8, rtol=1e-8)
             analyze(source,tmp/"stress")
             check(source,tmp/"stress","exact_summary.json")
+            if (source/"switch_summary.json").exists():
+                from .stress_switch import run as switch
+                switch(source,tmp/"stress")
+                np.testing.assert_allclose(np.load(source/"repeat_payoff.npy",allow_pickle=False),
+                                           np.load(tmp/"stress"/"repeat_payoff.npy",allow_pickle=False),
+                                           atol=1e-8,rtol=1e-8)
+                check(source,tmp/"stress","switch_summary.json")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ from study.stress_analysis import draws, WIDTH
 from study.stress_design import CODES,N,TASKS,TRAIN,design,instances,source,value
 from study.stress_fit import choose, distribution, law, pair_concordance, predict
 from study.stress_hints import recenter
+from study.stress_switch import cross_switch
 
 
 class StressTest(unittest.TestCase):
@@ -112,3 +113,14 @@ class StressTest(unittest.TestCase):
             mu=np.mean([r["logits"]["none"] for r in rows[1-j::2]],0)
             for r,c in zip(rows[j::2],corrected[j::2]):
                 np.testing.assert_allclose(c["logits"]["arm"],r["logits"]["arm"]-mu)
+
+    def test_switch_separates_group_and_fold(self):
+        outcome=np.array([1.,2.,-1.,-4.,-1.,-2.,3.,4.])
+        fold=np.tile([0,0,1,1],2)
+        group=np.repeat([0,1],4)
+        frozen=cross_switch(outcome,group,fold)
+        self.assertEqual(frozen.tolist(),[False,False,True,True,True,True,False,False])
+        for i in range(len(frozen)):
+            altered=outcome.copy()
+            altered[i]*=-100.
+            self.assertEqual(frozen[i],cross_switch(altered,group,fold)[i])

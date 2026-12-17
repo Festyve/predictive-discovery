@@ -1,0 +1,66 @@
+{
+  "llama32": {
+    "original": {
+      "direct": 2.8162271823617537,
+      "uniform": 1.7962347975142445,
+      "utility": 1.8461790995241691,
+      "copy_oracle": 2.1211018346674373,
+      "utility_over_uniform": 0.04994430200992463,
+      "utility_over_direct": -0.9700480828375849,
+      "oracle_over_direct": -0.6951253476943164,
+      "optional_over_direct": 0.17983994350019689,
+      "task_over_direct": 0.0,
+      "tier_over_direct": 0.009065365561336337
+    },
+    "repeat": {
+      "direct": 2.8060977507135565,
+      "uniform": 1.8023277825364818,
+      "utility": 1.8508609062476449,
+      "copy_oracle": 2.1280152339854714,
+      "utility_over_uniform": 0.04853312371116307,
+      "utility_over_direct": -0.9552368444659114,
+      "oracle_over_direct": -0.6780825167280844,
+      "optional_over_direct": 0.18199090539943968,
+      "task_over_direct": 0.0,
+      "tier_over_direct": 0.009752878037459903
+    },
+    "switches": {
+      "total": 256,
+      "best_copy": 101,
+      "task": 0,
+      "tier": 48
+    }
+  },
+  "gemma3": {
+    "original": {
+      "direct": 1.9882905820012304,
+      "uniform": 0.31636150535253443,
+      "utility": 0.4548968639443739,
+      "copy_oracle": 0.5643621321545997,
+      "utility_over_uniform": 0.1385353585918394,
+      "utility_over_direct": -1.5333937180568569,
+      "oracle_over_direct": -1.423928449846631,
+      "optional_over_direct": 0.1413168469397692,
+      "task_over_direct": 0.013220983965606406,
+      "tier_over_direct": 0.013220983965606406
+    },
+    "repeat": {
+      "direct": 1.9835842842828053,
+      "uniform": 0.31314962565488347,
+      "utility": 0.45616203436589947,
+      "copy_oracle": 0.5629275016146407,
+      "utility_over_uniform": 0.143012408711016,
+      "utility_over_direct": -1.5274222499169061,
+      "oracle_over_direct": -1.420656782668165,
+      "optional_over_direct": 0.13927507063420907,
+      "task_over_direct": 0.01261372161019703,
+      "tier_over_direct": 0.01261372161019703
+    },
+    "switches": {
+      "total": 256,
+      "best_copy": 68,
+      "task": 64,
+      "tier": 64
+    }
+  }
+}
