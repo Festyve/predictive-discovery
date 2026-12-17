@@ -5,12 +5,12 @@ from pathlib import Path
 
 import numpy as np
 
-from .core import common, evaluate, rules, save
+from .core import SCALE, common, evaluate, rules, save
 from .design import qualities
 from .utility_data import COPY_MODELS, DRAFTERS, HERE, N, TRAIN, draft_records, setting
 from .utility_model import fit
 from .utility_search import MARGIN, score_block
-from .utility_stats import boot_auc, interval, metrics, resamples
+from .utility_stats import boot_auc, compare, interval, metrics, resamples
 
 
 def decompose(train, test):
@@ -135,6 +135,35 @@ def analyze_copy(source,out):
     return report
 
 
+def stricter_hints(reader, out):
+    """Count changes shared with the permuted draft, then refit using exclusive fixes."""
+    held,counts = {},{}
+    for m in DRAFTERS:
+        drafts = draft_records(m)
+        x = np.load((SCALE if m=="qwen7" else common.DATA) / (m+"_qa.npy"),allow_pickle=False)
+        training = np.array([r["split"]=="train" for r in drafts])
+        n = np.array([r["error"] for r in drafts])
+        correct = lambda key: np.array([r["picks"][key]==r["key"] for r in reader])
+        none,real,sham = (correct(a) for a in ("none",m,m+"_shuffle"))
+        k = n * (~none & real & ~sham)
+        predictor = fit(x[training],k[training],n[training])
+        predictor.dump(out / ("strict_"+m+"_useful.npy"))
+        scores = predictor.predict(x)
+        seen = {g:0 for g in common.REL}
+        held[m] = []
+        for i in np.where(~training)[0]:
+            group = drafts[i]["rel"]
+            held[m].append(dict(group=group,block=seen[group],positive=k[i],
+                                errors=n[i],useful=scores[i]))
+            seen[group] += 1
+        def count(mask):
+            return int(np.sum((n>0) & ~training & mask))
+        counts[m] = dict(training=int(k[training].sum()), exclusive=count(~none & real & ~sham),
+                         placebo_only=count(~none & ~real & sham),shared=count(~none & real & sham),
+                         shared_harms=count(none & ~real & ~sham))
+    return dict(counts=counts,metrics=compare(held,resamples(common.REL,100,853002),("useful",)))
+
+
 def analyze_hints(source,out):
     from .utility_hints import labels
     reader = common.read_jsonl(source/"reader.jsonl")
@@ -148,9 +177,10 @@ def analyze_hints(source,out):
                  if r["split"]=="train"]
         test[m] = [r for r in rows if r["model"]==m]
         shifts[m] = decompose(train,test[m])
-    report = dict(strata=shifts,exponential=sensitivity(test,common.REL,100))
+    report = dict(strata=shifts,exponential=sensitivity(test,common.REL,100),
+                  strict=stricter_hints(reader,out))
     save(out/"hint_diagnostics.json",report)
-    print("Hint sensitivity",report)
+    print("Hint sensitivity",report["strict"]["counts"], report["strict"]["metrics"]["macro"])
     return report
 
 

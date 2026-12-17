@@ -34,5 +34,250 @@
   "exponential": [
     0.4592107959298224,
     0.5856280834865248
-  ]
+  ],
+  "strict": {
+    "counts": {
+      "qwen7": {
+        "training": 24,
+        "exclusive": 8,
+        "placebo_only": 7,
+        "shared": 19,
+        "shared_harms": 16
+      },
+      "smol": {
+        "training": 52,
+        "exclusive": 21,
+        "placebo_only": 7,
+        "shared": 41,
+        "shared_harms": 33
+      }
+    },
+    "metrics": {
+      "cells": {
+        "qwen7": {
+          "capital": {
+            "useful": {
+              "positive": 0,
+              "errors": 20,
+              "prevalence": 0.0,
+              "auroc": null,
+              "ap": null,
+              "brier": 0.0005573251324638636
+            }
+          },
+          "country": {
+            "useful": {
+              "positive": 0,
+              "errors": 28,
+              "prevalence": 0.0,
+              "auroc": null,
+              "ap": null,
+              "brier": 0.0014131047751553387
+            }
+          },
+          "director": {
+            "useful": {
+              "positive": 1,
+              "errors": 78,
+              "prevalence": 0.01282051282051282,
+              "auroc": 0.8961038961038961,
+              "ap": 0.1111111111111111,
+              "brier": 0.012650778630458067,
+              "interval": {
+                "mean": 0.8961038961038961,
+                "low": 0.8261594202898551,
+                "high": 0.9605263157894737,
+                "valid": 6326
+              }
+            }
+          },
+          "author": {
+            "useful": {
+              "positive": 4,
+              "errors": 67,
+              "prevalence": 0.05970149253731343,
+              "auroc": 0.6865079365079365,
+              "ap": 0.11366758241758242,
+              "brier": 0.056681033083149465,
+              "interval": {
+                "mean": 0.6865079365079365,
+                "low": 0.5,
+                "high": 0.875,
+                "valid": 9846
+              }
+            }
+          },
+          "place of birth": {
+            "useful": {
+              "positive": 2,
+              "errors": 86,
+              "prevalence": 0.023255813953488372,
+              "auroc": 0.26785714285714285,
+              "ap": 0.023689516129032258,
+              "brier": 0.023860879853028736,
+              "interval": {
+                "mean": 0.26785714285714285,
+                "low": 0.1730688088283025,
+                "high": 0.36507936507936506,
+                "valid": 8637
+              }
+            }
+          },
+          "sport": {
+            "useful": {
+              "positive": 1,
+              "errors": 56,
+              "prevalence": 0.017857142857142856,
+              "auroc": 0.2,
+              "ap": 0.022222222222222223,
+              "brier": 0.019086103801733652,
+              "interval": {
+                "mean": 0.2,
+                "low": 0.1016949152542373,
+                "high": 0.3103448275862069,
+                "valid": 6379
+              }
+            }
+          }
+        },
+        "smol": {
+          "capital": {
+            "useful": {
+              "positive": 2,
+              "errors": 57,
+              "prevalence": 0.03508771929824561,
+              "auroc": 0.38181818181818183,
+              "ap": 0.041056910569105695,
+              "brier": 0.037107085649994674,
+              "interval": {
+                "mean": 0.38181818181818183,
+                "low": 0.20754716981132076,
+                "high": 0.5648852657004828,
+                "valid": 8634
+              }
+            }
+          },
+          "country": {
+            "useful": {
+              "positive": 3,
+              "errors": 57,
+              "prevalence": 0.05263157894736842,
+              "auroc": 0.6604938271604939,
+              "ap": 0.10067340067340068,
+              "brier": 0.04993084653807536,
+              "interval": {
+                "mean": 0.6604938271604939,
+                "low": 0.4444444444444444,
+                "high": 0.8823529411764706,
+                "valid": 9526
+              }
+            }
+          },
+          "director": {
+            "useful": {
+              "positive": 5,
+              "errors": 100,
+              "prevalence": 0.05,
+              "auroc": 0.5747368421052632,
+              "ap": 0.1262118803295274,
+              "brier": 0.04741894075057454,
+              "interval": {
+                "mean": 0.5747368421052632,
+                "low": 0.21641716019594942,
+                "high": 0.9285714285714286,
+                "valid": 9944
+              }
+            }
+          },
+          "author": {
+            "useful": {
+              "positive": 8,
+              "errors": 89,
+              "prevalence": 0.0898876404494382,
+              "auroc": 0.49537037037037035,
+              "ap": 0.10168141196344731,
+              "brier": 0.08227245183600475,
+              "interval": {
+                "mean": 0.49537037037037035,
+                "low": 0.2724319887429643,
+                "high": 0.7222222222222222,
+                "valid": 9999
+              }
+            }
+          },
+          "place of birth": {
+            "useful": {
+              "positive": 0,
+              "errors": 90,
+              "prevalence": 0.0,
+              "auroc": null,
+              "ap": null,
+              "brier": 0.00029166613584294046
+            }
+          },
+          "sport": {
+            "useful": {
+              "positive": 3,
+              "errors": 50,
+              "prevalence": 0.06,
+              "auroc": 0.45390070921985815,
+              "ap": 0.08675278622087133,
+              "brier": 0.05668769088372737,
+              "interval": {
+                "mean": 0.45390070921985815,
+                "low": 0.04081632653061224,
+                "high": 0.8855620608899294,
+                "valid": 9534
+              }
+            }
+          }
+        }
+      },
+      "pooled": {
+        "qwen7": {
+          "useful": {
+            "positive": 8,
+            "errors": 335,
+            "prevalence": 0.023880597014925373,
+            "auroc": 0.5198776758409785,
+            "ap": 0.025996994764467707,
+            "brier": 0.02374913691450127
+          }
+        },
+        "smol": {
+          "useful": {
+            "positive": 21,
+            "errors": 443,
+            "prevalence": 0.04740406320541761,
+            "auroc": 0.6227713834348906,
+            "ap": 0.06151443515324821,
+            "brier": 0.04488925264016727
+          }
+        }
+      },
+      "undefined": [
+        [
+          "qwen7",
+          "capital"
+        ],
+        [
+          "qwen7",
+          "country"
+        ],
+        [
+          "smol",
+          "place of birth"
+        ]
+      ],
+      "macro": {
+        "useful": {
+          "mean": 0.5129765451270158,
+          "low": 0.4385258549045608,
+          "high": 0.5875882665506612,
+          "valid": 2713
+        }
+      },
+      "differences": {}
+    }
+  }
 }
