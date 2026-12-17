@@ -1,0 +1,14 @@
+{
+  "prompts": 1536,
+  "input_tokens": 220656,
+  "output_tokens": 64512,
+  "max_step_error": 0.046875,
+  "samples": 9216,
+  "seconds": 200.20741345873103,
+  "peak_bytes": 1070710580,
+  "audit_cosines": [
+    0.9999985218128533,
+    0.9999985601699956
+  ],
+  "smoke": false
+}
